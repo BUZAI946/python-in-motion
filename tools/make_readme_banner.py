@@ -36,6 +36,8 @@ C = {
     "text": "#E8ECF4",
     "text2": "#B4BDD0",
     "muted": "#8A94A8",
+    "foot": "#5C6884",
+    "foot_cn": "#8FA0BE",
     "gold": "#F5C542",
     "ok": "#3DDC84",
     "info": "#6EC1FF",
@@ -88,11 +90,13 @@ def build_svg():
       % (L, SANS, C["text2"], SUB))
     a('<text x="%d" y="296" font-family="%s" font-size="17" fill="%s">%s</text>'
       % (L, SANS, C["muted"], SUB2))
-    # 双平台地址：GitHub 主站 + GitCode 国内镜像，两行并列便于国内读者复制
-    a('<text x="%d" y="330" font-family="%s" font-size="13" fill="%s">'
-      'GH  %s</text>' % (L, MONO, "#5C6884", REPO_GH))
-    a('<text x="%d" y="352" font-family="%s" font-size="13" fill="%s">'
-      'GC  %s</text>' % (L, MONO, "#5C6884", REPO_GC))
+    # 双平台地址：国内镜像在上（受众主要在国内），国际镜像在下。
+    # 用中文标签而非缩写，避免读者分不清哪个是国内。
+    for _y, _label, _url in ((330, "国内镜像", REPO_GC), (352, "国际镜像", REPO_GH)):
+        a('<text x="%d" y="%d" font-family="%s" font-size="13" fill="%s">%s</text>'
+          % (L, _y, SANS, C["foot_cn"], _label))
+        a('<text x="%d" y="%d" font-family="%s" font-size="13" fill="%s">%s</text>'
+          % (L + 62, _y, MONO, C["foot"], _url))
 
     # ---------- 右侧：12 关进度条 ----------
     rx = 700

@@ -53,8 +53,10 @@
 <rect x="60" y="200" width="86" height="4" fill="#F5C542"/>
 <text x="60" y="254" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="23" fill="#B4BDD0">不用装环境，12 关把 Python 跑明白</text>
 <text x="60" y="296" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" fill="#8A94A8">逐行看代码执行 · 写完当场判题 · 攒 XP 打 Boss</text>
-<text x="60" y="330" font-family="Consolas,'Cascadia Mono',monospace" font-size="13" fill="#5C6884">GH  github.com/BUZAI946/python-in-motion</text>
-<text x="60" y="352" font-family="Consolas,'Cascadia Mono',monospace" font-size="13" fill="#5C6884">GC  gitcode.com/SUXI946/python-in-motion</text>
+<text x="60" y="330" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="13" fill="#8FA0BE">国内镜像</text>
+<text x="122" y="330" font-family="Consolas,'Cascadia Mono',monospace" font-size="13" fill="#5C6884">gitcode.com/SUXI946/python-in-motion</text>
+<text x="60" y="352" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="13" fill="#8FA0BE">国际镜像</text>
+<text x="122" y="352" font-family="Consolas,'Cascadia Mono',monospace" font-size="13" fill="#5C6884">github.com/BUZAI946/python-in-motion</text>
 <text x="700" y="72" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="13" letter-spacing="1.6" fill="#8A94A8">12 关 · 零基础篇 M0-M6 ＋ 进阶实战篇 M7-M11</text>
 <rect x="700" y="96" width="76" height="46" rx="6" fill="rgba(245,197,66,0.12)" stroke="rgba(255,255,255,0.18)"/>
 <text x="738" y="124" font-family="Consolas,'Cascadia Mono',monospace" font-size="14" font-weight="600" fill="#F5C542" text-anchor="middle">M0</text>
