@@ -150,3 +150,24 @@ python tools/build.py --build   # 按数据源重新生成 12 页
 | :--- | :--- |
 | **代码**：脚本、样式、构建工具、配置文件 | [MIT](./LICENSE) |
 | **讲解文字与内容**：正文、题面、解析、说明文档 | [CC BY-NC-SA 4.0](./LICENSE-CONTENT.md) |
+
+## 🤝 致谢
+
+- **BUZAI946** —— 设计与开发
+- 技术支撑：[Pyodide](https://pyodide.org/)（在浏览器里运行真正的 CPython）
+- 测试环境：Python 3.13 · Edge / Chrome
+- 鸣谢：所有开源贡献者与提出问题、帮忙纠错的朋友
+
+## 🆘 反馈 / 纠错
+
+| 渠道 | 适用场景 | 响应时间 |
+| :---: | :--- | :---: |
+| **[Issue](https://github.com/BUZAI946/python-in-motion/issues/new)** | 错别字 · 内容错误 · 改进建议（**最推荐**） | 1-3 天 |
+| **[Pull Request](https://github.com/BUZAI946/python-in-motion/pulls)** | 直接贡献内容或代码 | 2-5 天 |
+| **QQ：3214270981** | 私密沟通 · 紧急勘误 · 合作邀请 | 1-3 天 |
+
+> ⚠️ 加 QQ 前请务必在验证消息里注明「`python-in-motion + 反馈/纠错`」——不写明来意可能被忽略；广告 / 无关申请一律忽略。
+>
+> 💡 涉及具体关卡 / 代码行号 / 复现步骤时，**优先用 Issue**，这样也能帮到后来遇到同样问题的人。
+>
+> 🔒 **隐私承诺**：QQ 仅用于必要沟通，不会被加入任何群、不会分享给第三方。
