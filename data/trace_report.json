@@ -1041,7 +1041,7 @@
     {
      "line": 2,
      "vars": {
-      "add": "<function add at 0x000001A7BB896C00>"
+      "add": "<function add>"
      },
      "out": [],
      "note": ""
@@ -1058,7 +1058,7 @@
     {
      "line": 3,
      "vars": {
-      "add": "<function add at 0x000001A7BB896C00>",
+      "add": "<function add>",
       "r": "8"
      },
      "out": [],
@@ -1102,7 +1102,7 @@
     {
      "line": 2,
      "vars": {
-      "f": "<function f at 0x000001A7BB897060>"
+      "f": "<function f>"
      },
      "out": [],
      "note": ""
@@ -1120,7 +1120,7 @@
     {
      "line": 3,
      "vars": {
-      "f": "<function f at 0x000001A7BB897060>"
+      "f": "<function f>"
      },
      "out": [
       "11"
@@ -1185,7 +1185,7 @@
      "line": 4,
      "vars": {
       "count": "0",
-      "bump": "<function bump at 0x000001A7BB8971A0>"
+      "bump": "<function bump>"
      },
      "out": [],
      "note": ""
@@ -1200,7 +1200,7 @@
      "line": 5,
      "vars": {
       "count": "1",
-      "bump": "<function bump at 0x000001A7BB8971A0>"
+      "bump": "<function bump>"
      },
      "out": [],
      "note": ""
@@ -1215,7 +1215,7 @@
      "line": 6,
      "vars": {
       "count": "2",
-      "bump": "<function bump at 0x000001A7BB8971A0>"
+      "bump": "<function bump>"
      },
      "out": [],
      "note": ""
@@ -1634,7 +1634,7 @@
     {
      "line": 5,
      "vars": {
-      "gen": "<function gen at 0x000001A7BB8972E0>"
+      "gen": "<function gen>"
      },
      "out": [],
      "note": ""
@@ -1642,8 +1642,8 @@
     {
      "line": 6,
      "vars": {
-      "gen": "<function gen at 0x000001A7BB8972E0>",
-      "g": "<generator object gen at 0x000001A7BB8572A0>"
+      "gen": "<function gen>",
+      "g": "<generator object gen>"
      },
      "out": [],
      "note": ""
@@ -1767,7 +1767,7 @@
     {
      "line": 4,
      "vars": {
-      "make_adder": "<function make_adder at 0x000001A7BB8979C0>"
+      "make_adder": "<function make_adder>"
      },
      "out": [],
      "note": ""
@@ -1784,7 +1784,7 @@
      "line": 3,
      "vars": {
       "n": "5",
-      "add": "<function make_adder.<locals>.add at 0x000001A7BB897A60>"
+      "add": "<function make_adder.<locals>.add>"
      },
      "out": [],
      "note": ""
@@ -1792,8 +1792,8 @@
     {
      "line": 5,
      "vars": {
-      "make_adder": "<function make_adder at 0x000001A7BB8979C0>",
-      "add5": "<function make_adder.<locals>.add at 0x000001A7BB897A60>"
+      "make_adder": "<function make_adder>",
+      "add5": "<function make_adder.<locals>.add>"
      },
      "out": [],
      "note": ""
@@ -1810,7 +1810,7 @@
      "line": 3,
      "vars": {
       "n": "9",
-      "add": "<function make_adder.<locals>.add at 0x000001A7BB897B00>"
+      "add": "<function make_adder.<locals>.add>"
      },
      "out": [],
      "note": ""
@@ -1818,9 +1818,9 @@
     {
      "line": 6,
      "vars": {
-      "make_adder": "<function make_adder at 0x000001A7BB8979C0>",
-      "add5": "<function make_adder.<locals>.add at 0x000001A7BB897A60>",
-      "add9": "<function make_adder.<locals>.add at 0x000001A7BB897B00>"
+      "make_adder": "<function make_adder>",
+      "add5": "<function make_adder.<locals>.add>",
+      "add9": "<function make_adder.<locals>.add>"
      },
      "out": [],
      "note": ""
@@ -1885,7 +1885,7 @@
     {
      "line": 4,
      "vars": {
-      "shout": "<function shout at 0x000001A7BB897C40>"
+      "shout": "<function shout>"
      },
      "out": [],
      "note": ""
@@ -1893,7 +1893,7 @@
     {
      "line": 5,
      "vars": {
-      "shout": "<function shout at 0x000001A7BB897C40>"
+      "shout": "<function shout>"
      },
      "out": [],
      "note": ""
@@ -1901,7 +1901,7 @@
     {
      "line": 4,
      "vars": {
-      "shout": "<function shout at 0x000001A7BB897C40>"
+      "shout": "<function shout>"
      },
      "out": [],
      "note": ""
@@ -1909,7 +1909,7 @@
     {
      "line": 1,
      "vars": {
-      "func": "<function greet at 0x000001A7BB897CE0>"
+      "func": "<function greet>"
      },
      "out": [],
      "note": ""
@@ -1917,8 +1917,8 @@
     {
      "line": 3,
      "vars": {
-      "func": "<function greet at 0x000001A7BB897CE0>",
-      "wrapper": "<function shout.<locals>.wrapper at 0x000001A7BB897D80>"
+      "func": "<function greet>",
+      "wrapper": "<function shout.<locals>.wrapper>"
      },
      "out": [],
      "note": ""
@@ -1926,7 +1926,7 @@
     {
      "line": 5,
      "vars": {
-      "shout": "<function shout at 0x000001A7BB897C40>"
+      "shout": "<function shout>"
      },
      "out": [],
      "note": ""
@@ -1934,8 +1934,8 @@
     {
      "line": 7,
      "vars": {
-      "shout": "<function shout at 0x000001A7BB897C40>",
-      "greet": "<function shout.<locals>.wrapper at 0x000001A7BB897D80>"
+      "shout": "<function shout>",
+      "greet": "<function shout.<locals>.wrapper>"
      },
      "out": [],
      "note": ""
@@ -1944,7 +1944,7 @@
      "line": 2,
      "vars": {
       "s": "'bob'",
-      "func": "<function greet at 0x000001A7BB897CE0>"
+      "func": "<function greet>"
      },
      "out": [],
      "note": ""
@@ -2026,7 +2026,7 @@
     {
      "line": 2,
      "vars": {
-      "self": "<__main__.Tag object at 0x000001A7BB7A7380>"
+      "self": "<__main__.Tag object>"
      },
      "out": [],
      "note": ""
@@ -2034,7 +2034,7 @@
     {
      "line": 3,
      "vars": {
-      "self": "<__main__.Tag object at 0x000001A7BB7A7380>"
+      "self": "<__main__.Tag object>"
      },
      "out": [
       "<html>"
@@ -2065,7 +2065,7 @@
     {
      "line": 5,
      "vars": {
-      "self": "<__main__.Tag object at 0x000001A7BB7A7380>",
+      "self": "<__main__.Tag object>",
       "e": "(None, None, None)"
      },
      "out": [
@@ -2116,7 +2116,7 @@
     {
      "line": 1,
      "vars": {
-      "dataclass": "<function dataclass at 0x000001A7BC24CF40>"
+      "dataclass": "<function dataclass>"
      },
      "out": [],
      "note": ""
@@ -2124,7 +2124,7 @@
     {
      "line": 2,
      "vars": {
-      "dataclass": "<function dataclass at 0x000001A7BC24CF40>"
+      "dataclass": "<function dataclass>"
      },
      "out": [],
      "note": ""
@@ -2152,7 +2152,7 @@
     {
      "line": 1,
      "vars": {
-      "dataclass": "<function dataclass at 0x000001A7BC24CF40>"
+      "dataclass": "<function dataclass>"
      },
      "out": [],
      "note": ""
@@ -2160,7 +2160,7 @@
     {
      "line": 2,
      "vars": {
-      "dataclass": "<function dataclass at 0x000001A7BC24CF40>"
+      "dataclass": "<function dataclass>"
      },
      "out": [],
      "note": ""
@@ -2168,7 +2168,7 @@
     {
      "line": 5,
      "vars": {
-      "dataclass": "<function dataclass at 0x000001A7BC24CF40>",
+      "dataclass": "<function dataclass>",
       "Point": "<class '__main__.Point'>"
      },
      "out": [],
@@ -2177,7 +2177,7 @@
     {
      "line": 6,
      "vars": {
-      "dataclass": "<function dataclass at 0x000001A7BC24CF40>",
+      "dataclass": "<function dataclass>",
       "Point": "<class '__main__.Point'>",
       "p": "Point(x=3, y=4)"
      },
@@ -2187,7 +2187,7 @@
     {
      "line": 7,
      "vars": {
-      "dataclass": "<function dataclass at 0x000001A7BC24CF40>",
+      "dataclass": "<function dataclass>",
       "Point": "<class '__main__.Point'>",
       "p": "Point(x=3, y=4)"
      },
@@ -2291,7 +2291,7 @@
     {
      "line": 1,
      "vars": {
-      "lru_cache": "<function lru_cache at 0x000001A7BB291A80>"
+      "lru_cache": "<function lru_cache>"
      },
      "out": [],
      "note": ""
@@ -2299,7 +2299,7 @@
     {
      "line": 2,
      "vars": {
-      "lru_cache": "<function lru_cache at 0x000001A7BB291A80>"
+      "lru_cache": "<function lru_cache>"
      },
      "out": [],
      "note": ""
@@ -2307,7 +2307,7 @@
     {
      "line": 1,
      "vars": {
-      "lru_cache": "<function lru_cache at 0x000001A7BB291A80>"
+      "lru_cache": "<function lru_cache>"
      },
      "out": [],
      "note": ""
@@ -2315,7 +2315,7 @@
     {
      "line": 2,
      "vars": {
-      "lru_cache": "<function lru_cache at 0x000001A7BB291A80>"
+      "lru_cache": "<function lru_cache>"
      },
      "out": [],
      "note": ""
@@ -2323,8 +2323,8 @@
     {
      "line": 5,
      "vars": {
-      "lru_cache": "<function lru_cache at 0x000001A7BB291A80>",
-      "fib": "<functools._lru_cache_wrapper object at 0x000001A7BB8CD900>"
+      "lru_cache": "<function lru_cache>",
+      "fib": "<functools._lru_cache_wrapper object>"
      },
      "out": [],
      "note": ""
@@ -2396,8 +2396,8 @@
     {
      "line": 6,
      "vars": {
-      "lru_cache": "<function lru_cache at 0x000001A7BB291A80>",
-      "fib": "<functools._lru_cache_wrapper object at 0x000001A7BB8CD900>"
+      "lru_cache": "<function lru_cache>",
+      "fib": "<functools._lru_cache_wrapper object>"
      },
      "out": [
       "3"
@@ -2407,8 +2407,8 @@
     {
      "line": 7,
      "vars": {
-      "lru_cache": "<function lru_cache at 0x000001A7BB291A80>",
-      "fib": "<functools._lru_cache_wrapper object at 0x000001A7BB8CD900>"
+      "lru_cache": "<function lru_cache>",
+      "fib": "<functools._lru_cache_wrapper object>"
      },
      "out": [
       "3",
@@ -2487,7 +2487,7 @@
      "line": 4,
      "vars": {
       "Dog": "<class '__main__.Dog'>",
-      "d": "<__main__.Dog object at 0x000001A7BC17EE40>"
+      "d": "<__main__.Dog object>"
      },
      "out": [
       "<class 'type'>"
@@ -2498,7 +2498,7 @@
      "line": 5,
      "vars": {
       "Dog": "<class '__main__.Dog'>",
-      "d": "<__main__.Dog object at 0x000001A7BC17EE40>"
+      "d": "<__main__.Dog object>"
      },
      "out": [
       "<class 'type'>",
@@ -3061,7 +3061,7 @@
      "line": 6,
      "vars": {
       "parent": "[0, 1, 2, 3, 4, 5]",
-      "find": "<function find at 0x000001A7BC24EF20>"
+      "find": "<function find>"
      },
      "out": [],
      "note": ""
@@ -3070,8 +3070,8 @@
      "line": 10,
      "vars": {
       "parent": "[0, 1, 2, 3, 4, 5]",
-      "find": "<function find at 0x000001A7BC24EF20>",
-      "union": "<function union at 0x000001A7BC24EFC0>"
+      "find": "<function find>",
+      "union": "<function union>"
      },
      "out": [],
      "note": ""
@@ -3143,8 +3143,8 @@
      "line": 11,
      "vars": {
       "parent": "[0, 1, 1, 3, 4, 5]",
-      "find": "<function find at 0x000001A7BC24EF20>",
-      "union": "<function union at 0x000001A7BC24EFC0>"
+      "find": "<function find>",
+      "union": "<function union>"
      },
      "out": [],
      "note": ""
@@ -3240,8 +3240,8 @@
      "line": 12,
      "vars": {
       "parent": "[0, 1, 1, 1, 4, 5]",
-      "find": "<function find at 0x000001A7BC24EF20>",
-      "union": "<function union at 0x000001A7BC24EFC0>"
+      "find": "<function find>",
+      "union": "<function union>"
      },
      "out": [],
      "note": ""
@@ -3306,8 +3306,8 @@
      "line": 13,
      "vars": {
       "parent": "[0, 1, 1, 1, 4, 5]",
-      "find": "<function find at 0x000001A7BC24EF20>",
-      "union": "<function union at 0x000001A7BC24EFC0>"
+      "find": "<function find>",
+      "union": "<function union>"
      },
      "out": [
       "True"
@@ -4959,7 +4959,7 @@
     {
      "line": 5,
      "vars": {
-      "slow_power": "<function slow_power at 0x000001A7BB897E20>"
+      "slow_power": "<function slow_power>"
      },
      "out": [],
      "note": ""
@@ -4967,8 +4967,8 @@
     {
      "line": 13,
      "vars": {
-      "slow_power": "<function slow_power at 0x000001A7BB897E20>",
-      "fast_power": "<function fast_power at 0x000001A7BC24F1A0>"
+      "slow_power": "<function slow_power>",
+      "fast_power": "<function fast_power>"
      },
      "out": [],
      "note": ""
@@ -5226,8 +5226,8 @@
     {
      "line": 14,
      "vars": {
-      "slow_power": "<function slow_power at 0x000001A7BB897E20>",
-      "fast_power": "<function fast_power at 0x000001A7BC24F1A0>"
+      "slow_power": "<function slow_power>",
+      "fast_power": "<function fast_power>"
      },
      "out": [
       "1024"
@@ -5803,7 +5803,7 @@
     {
      "line": 1,
      "vars": {
-      "lru_cache": "<function lru_cache at 0x000001A7BB291A80>"
+      "lru_cache": "<function lru_cache>"
      },
      "out": [],
      "note": ""
@@ -5811,7 +5811,7 @@
     {
      "line": 2,
      "vars": {
-      "lru_cache": "<function lru_cache at 0x000001A7BB291A80>",
+      "lru_cache": "<function lru_cache>",
       "calls": "[0]"
      },
      "out": [],
@@ -5820,7 +5820,7 @@
     {
      "line": 3,
      "vars": {
-      "lru_cache": "<function lru_cache at 0x000001A7BB291A80>",
+      "lru_cache": "<function lru_cache>",
       "calls": "[0]"
      },
      "out": [],
@@ -5829,7 +5829,7 @@
     {
      "line": 2,
      "vars": {
-      "lru_cache": "<function lru_cache at 0x000001A7BB291A80>",
+      "lru_cache": "<function lru_cache>",
       "calls": "[0]"
      },
      "out": [],
@@ -5838,7 +5838,7 @@
     {
      "line": 3,
      "vars": {
-      "lru_cache": "<function lru_cache at 0x000001A7BB291A80>",
+      "lru_cache": "<function lru_cache>",
       "calls": "[0]"
      },
      "out": [],
@@ -5847,9 +5847,9 @@
     {
      "line": 8,
      "vars": {
-      "lru_cache": "<function lru_cache at 0x000001A7BB291A80>",
+      "lru_cache": "<function lru_cache>",
       "calls": "[0]",
-      "fib": "<functools._lru_cache_wrapper object at 0x000001A7BC11D170>"
+      "fib": "<functools._lru_cache_wrapper object>"
      },
      "out": [],
      "note": ""
@@ -6121,9 +6121,9 @@
     {
      "line": 9,
      "vars": {
-      "lru_cache": "<function lru_cache at 0x000001A7BB291A80>",
+      "lru_cache": "<function lru_cache>",
       "calls": "[11]",
-      "fib": "<functools._lru_cache_wrapper object at 0x000001A7BC11D170>"
+      "fib": "<functools._lru_cache_wrapper object>"
      },
      "out": [
       "55"

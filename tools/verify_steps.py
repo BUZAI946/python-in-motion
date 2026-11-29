@@ -12,6 +12,7 @@
 import os
 import sys
 import io
+import re
 import json
 import subprocess
 import tempfile
@@ -149,8 +150,14 @@ def main():
                                for t in trail[:80]]
             })
 
+    # 内存地址脱敏：<function f at 0x000001B4...> 每次运行都不同，
+    # 不处理会让本文件每次生成都产生无意义 diff，污染 git 历史。
+    _txt = json.dumps(report, ensure_ascii=False, indent=1)
+    # 覆盖 function / generator / class 等所有类型；
+    # 注意 <function a.<locals>.b at 0x..> 内部含 >，不能用 [^>]* 限制。
+    _txt = re.sub(r" at 0x[0-9A-Fa-f]{6,}>", ">", _txt)
     with open(REPORT, "w", encoding="utf-8", newline="") as f:
-        f.write(json.dumps(report, ensure_ascii=False, indent=1) + "\n")
+        f.write(_txt + "\n")
 
     print("\n=== sys.settrace 轨迹校验（共 %d 个 VP）===" % vp_count)
     for x in infos:
