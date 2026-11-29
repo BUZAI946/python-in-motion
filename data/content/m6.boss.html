@@ -1,0 +1,92 @@
+<!-- ========== BOSS 战 ========== -->
+<!-- Boss 三题 qid 写死为历史存档键：增删正文选择题不会让它们整体平移，
+     旧存档里的 quizDone 记录也不会失配 -->
+  <div class="boss" id="boss">
+    <div class="boss-t">⚔ BOSS 战 · 工具箱毕业试炼
+      <span class="timer" id="bossTimer">30:00</span>
+    </div>
+    <p class="hint">规则：30 分钟内完成 3 道选择 + 2 道编程。编程题 <strong>2 道 AC</strong> 且选择全对即通关，+100 XP。零基础篇到此<strong>全部通关</strong>，进阶实战篇 M7-M11 已开放。</p>
+    <button class="submit-btn" id="bossStart" style="margin-bottom:16px">🚀 开战（开始计时）</button>
+
+    <div class="quiz" data-right="C" data-bossq="1" data-quiz-id="q4">
+      <div class="quiz-q">B1. <code>combinations("abc", 2)</code> 一共产出几个配对？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 6</button>
+        <button class="quiz-opt">B. 2</button>
+        <button class="quiz-opt">C. 3</button>
+        <button class="quiz-opt">D. 9</button>
+      </div>
+      <div class="quiz-expl">无序组合：ab、ac、bc 共 3 个（= math.comb(3, 2)）。有序的 permutations 才是 6 个。</div>
+    </div>
+
+    <div class="quiz" data-right="A" data-bossq="2" data-quiz-id="q5">
+      <div class="quiz-q">B2. <code>reduce(lambda a, b: a * b, [1, 2, 3, 4], 1)</code> 的值？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 24</button>
+        <button class="quiz-opt">B. 10</button>
+        <button class="quiz-opt">C. [1, 2, 3, 4]</button>
+        <button class="quiz-opt">D. 1</button>
+      </div>
+      <div class="quiz-expl">连乘滚压：1×1=1，×2=2，×3=6，×4=24。这就是 4! 阶乘。</div>
+    </div>
+
+    <div class="quiz" data-right="A" data-bossq="3" data-quiz-id="q6">
+      <div class="quiz-q">B3. @dataclass 字段想用<strong>可变默认值</strong>（比如空列表），正确写法？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. bag: list = field(default_factory=list)</button>
+        <button class="quiz-opt">B. bag: list = []（直接写）</button>
+        <button class="quiz-opt">C. bag = list()</button>
+        <button class="quiz-opt">D. 不支持，只能用元组</button>
+      </div>
+      <div class="quiz-expl">直接写 [] 会报 ValueError：怕所有实例共享同一个列表。default_factory 给每个实例开新仓。</div>
+    </div>
+
+    <div class="prog" data-prog-id="b1" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B4 · 赛程解析器<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>parse_ranges(s)</code>：把形如 <code>"1-3,5"</code> 的赛程字符串解析成整数列表（含端点）：<code>[1, 2, 3, 5]</code>。单数字直接放入。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>parse_ranges("1-3,5") → [1, 2, 3, 5]</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"parse_ranges(\"1-3,5\")","expect":"[1, 2, 3, 5]"},{"call":"parse_ranges(\"2\")","expect":"[2]"},{"call":"parse_ranges(\"1-2,4-5\")","expect":"[1, 2, 4, 5]"},{"call":"parse_ranges(\"10-12\")","expect":"[10, 11, 12]"}]'>def parse_ranges(s):
+    # 按 , 切开；含 - 的拆成 a、b 后 extend(range(a, b+1))
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="b2" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B5 · 战力榜 Top K<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>top_k(nums, k)</code>：返回<strong>最大的 k 个数</strong>，按从大到小排（用 heapq.nlargest 或 sorted 切片都行）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>top_k([1,5,2,9,3], 2) → [9, 5]</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"top_k([1,5,2,9,3], 2)","expect":"[9, 5]"},{"call":"top_k([4,1,7], 3)","expect":"[7, 4, 1]"},{"call":"top_k([8], 1)","expect":"[8]"}]'>import heapq
+
+def top_k(nums, k):
+    # heapq.nlargest(k, nums)
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <button class="submit-btn" id="bossClaim" style="margin-top:14px">🏁 通关判定</button>
+    <div class="boss-unlock" id="bossUnlock">🏆 BOSS 战通关！零基础篇 M0-M6 <strong>全部制霸</strong>——进阶实战篇 M7-M11 已开放，<a href="m7.html" style="color:inherit;text-decoration:underline">进入 M7 →</a> · <a href="index.html" style="color:inherit;text-decoration:underline">回地图 →</a> 看看整体进度</div>
+  </div>
+
+  <div class="box box-plus">
+    <div class="bt">M6 学完的标志</div>
+    能不查资料写出：dataclass 类 + default_factory、combinations/product 枚举、lru_cache 记忆化递归、reduce 连乘、type(类) 三层关系。
+    还卡的话就回去重做对应编程题——判题是匿名的，丢人不丢 XP。
+    <div style="margin-top:12px">
+      <button class="reset-btn" data-reset-page="m6">🧹 重置本关进度</button>
+      <span style="font-size:11.5px;color:var(--muted);margin-left:8px">本关 XP 从总分里扣回，勾选/答题/AC/Boss 全部清零</span>
+    </div>
+  </div>

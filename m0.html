@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python 第一行代码｜变量、类型与运算符 · M0 起步上路 — Python 动起来</title>
+<meta name="description" content="Python 第一行代码：print、注释、变量命名、四大数据类型与转换、运算符——零基础第一站。逐行看代码怎么跑，写完当场判题，不用装环境。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Python 动起来">
+<meta property="og:title" content="Python 第一行代码｜变量、类型与运算符 · M0 起步上路 — Python 动起来">
+<meta property="og:description" content="Python 第一行代码：print、注释、变量命名、四大数据类型与转换、运算符——零基础第一站。逐行看代码怎么跑，写完当场判题，不用装环境。">
+<meta property="og:url" content="https://buzai946.github.io/python-in-motion/m0.html">
+<meta property="og:image" content="https://buzai946.github.io/python-in-motion/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Python 第一行代码｜变量、类型与运算符 · M0 起步上路 — Python 动起来">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://buzai946.github.io/python-in-motion/assets/og-image.png">
+<meta name="twitter:image:alt" content="Python 第一行代码｜变量、类型与运算符 · M0 起步上路 — Python 动起来">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body style="--acc:#F5A623; --acc-2:#FFC85C">
+
+<header class="hud">
+  <a class="logo" href="index.html">Python 动起来<span class="sub">零基础闯关 · 代码可视化</span></a>
+  <span class="lvl-badge" data-hud="lvl">Lv0 见习</span>
+  <div class="xp-wrap">
+    <div class="xp-label"><span>经验</span><span data-hud="xptext">0 / 50 XP</span></div>
+    <div class="xp-bar"><div class="xp-fill" data-hud="xpfill"></div></div>
+  </div>
+  <span class="streak-chip" data-hud="streak">🔥 连击 0 天</span>
+  <span class="spacer"></span>
+  <button class="theme-btn">切换纸媒风</button>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title">M0 · 起步上路</h1>
+  <p class="page-sub">假设你一行代码都没写过。这一关只干三件事：让程序开口说话、把数据装进盒子、学会对数据做算术。地基里的地基。</p>
+
+  <!-- ========== 0.1 第一行代码 ========== -->
+  <div class="sec" id="s1">
+    <div class="sec-h"><span class="n">0.1</span><h3>第一行代码：print 与注释</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      学编程就像学做菜：<strong>print 就是"端上桌"</strong>——菜在锅里（内存里）做好了，只有端出来你才看得见；<strong>注释就是"菜谱边上的笔记"</strong>——写给厨师自己看的，锅不管（Python 无视它）。
+    </div>
+
+    <div class="sub-h">① print：程序开口说话</div>
+    <div id="vp01"></div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">first_print.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="f">print</span>(<span class="s">"Hello, Python!"</span>)       <span class="c"># 双引号里的是"字符串"，原样输出</span>
+<span class="f">print</span>(<span class="n">1</span> + <span class="n">2</span>)                     <span class="c"># 不加引号 → 先算 1+2 再输出 3</span>
+<span class="f">print</span>(<span class="s">"1 + 2"</span>)                  <span class="c"># 加了引号 → 原样输出 1 + 2（没算！）</span>
+<span class="f">print</span>(<span class="s">"得分："</span>, <span class="n">95</span>)             <span class="c"># 逗号 = 空格连接，可一次输出多个</span>
+<span class="f">print</span>(<span class="s">"a"</span>, <span class="s">"b"</span>, sep=<span class="s">"-"</span>)        <span class="c"># sep 指定分隔符 → a-b</span>
+<span class="f">print</span>(<span class="s">"同一行"</span>, end=<span class="s">""</span>)         <span class="c"># end 默认换行，改成空串就不换行</span>
+<span class="f">print</span>(<span class="s">"，接着说"</span>)</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="sub-h">② 注释：写给"人"看的部分</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">first_comment.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="c"># 井号后面到行尾都是注释，Python 直接无视这行</span>
+score = <span class="n">60</span>   <span class="c"># 行尾也能跟注释：这是及格线</span>
+
+<span class="s">"""三引号中间不管换多少行，
+Python 都只当一段说明文字（文档字符串）。
+现在先把它当"多行注释"用"""</span>
+<span class="f">print</span>(score)</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="sub-h">③ 报错了别慌：三段读法</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">first_error.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="c"># 故意写错，看 Python 怎么"告状"：</span>
+<span class="f">print</span>(<span class="s">"hello"</span> + <span class="n">1</span>)
+
+<span class="c"># Traceback (most recent call last):   ← 第 1 段：错在哪条链路上</span>
+<span class="c">#   File "first_error.py", line 2       ← 第 2 段：哪个文件第几行 ← 看这行！</span>
+<span class="c"># TypeError: can only concatenate str ← 第 3 段：什么类型的错 ← 看这行！</span>
+<span class="c"># 读报错口诀：先看最后一行的错误类型，再看指向的行号，80% 的 bug 当场锁定</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="B" data-quiz-id="q0">
+      <div class="quiz-q">1️⃣ <code>print("3" + "5")</code> 输出什么？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 8</button>
+        <button class="quiz-opt">B. 35</button>
+        <button class="quiz-opt">C. 3 5</button>
+        <button class="quiz-opt">D. 报错</button>
+      </div>
+      <div class="quiz-expl">两个都是字符串，+ 变成"拼接"，把 "3" 和 "5" 粘成 "35"。数字相加才是 8。引号决定一切。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p1" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 喊出来<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>shout(s)</code>：接收字符串，返回它的大写版本（用 <code>.upper()</code> 方法）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>shout("hi")   → "HI"
+shout("Py")   → "PY"</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"shout(\"hi\")","expect":"&#39;HI&#39;"},{"call":"shout(\"Py\")","expect":"&#39;PY&#39;"},{"call":"shout(\"\")","expect":"&#39;&#39;"}]'>def shout(s):
+    # 你的代码
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== 0.2 变量与命名 ========== -->
+  <div class="sec" id="s2">
+    <div class="sec-h"><span class="n">0.2</span><h3>变量：贴了标签的盒子</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      变量是<strong>贴了标签的保鲜盒</strong>：盒子里装什么（值）随时可以换，标签（名字）不变。<strong>等号 = 不是"相等"，是"装进去"</strong>——<code>score = 95</code> 读作"把 95 装进 score 这个盒子"。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 盒子换值：变量随时可以"倒掉重装"</div>
+    <div id="vp02"></div>
+
+    <div class="sub-h">① 赋值的三种常见写法</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">var_assign.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>score = <span class="n">95</span>              <span class="c"># 基本：装值</span>
+score = <span class="n">98</span>              <span class="c"># 覆盖：旧值 95 被扔掉</span>
+score += <span class="n">2</span>              <span class="c"># 累加：等价 score = score + 2 → 100</span>
+score -= <span class="n">10</span>             <span class="c"># 减等、*= 乘等、//= 整除等、%= 余数等 同理</span>
+<span class="f">print</span>(score)              <span class="c"># 90</span>
+
+x, y = <span class="n">3</span>, <span class="n">4</span>             <span class="c"># 一行装两个盒子</span>
+<span class="f">print</span>(x, y)</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="sub-h">② 命名三条规则（违反直接报错）</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">var_name.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="c"># ① 只能字母/数字/下划线，且不能数字开头：</span>
+<span class="c">#    2fast  ✗（数字开头）   bad_2 ✓   _tmp ✓</span>
+<span class="c"># ② 不能用 Python 保留字：if for class def while return …</span>
+<span class="c"># ③ 区分大小写：Score 和 score 是两个不同的盒子</span>
+
+my_name = <span class="s">"老大"</span>       <span class="c"># 好名字：看名知义</span>
+x1 = <span class="n">100</span>               <span class="c"># 能跑，但三天后你自己都不知道 x1 是啥</span>
+<span class="f">print</span>(my_name, x1)
+
+<span class="c"># 老手习惯：变量全小写下划线（snake_case）</span>
+<span class="c"># student_score ✓   studentScore 是别的语言的风格</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="C" data-quiz-id="q1">
+      <div class="quiz-q">1️⃣ 下面哪个变量名是<strong>合法</strong>的？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 2fast</button>
+        <button class="quiz-opt">B. my-name</button>
+        <button class="quiz-opt">C. my_name</button>
+        <button class="quiz-opt">D. for</button>
+      </div>
+      <div class="quiz-expl">数字不能开头（2fast ✗）；横线不是命名合法字符，会被当成减法（my-name ✗）；for 是保留字（✗）；只有字母数字下划线组合的 my_name ✓。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p2" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 三次方<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>cube(n)</code>：返回 n 的三次方（用幂运算符 <code>**</code>）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>cube(3) → 27    cube(0) → 0    cube(-2) → -8</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"cube(3)","expect":"27"},{"call":"cube(0)","expect":"0"},{"call":"cube(-2)","expect":"-8"},{"call":"cube(10)","expect":"1000"}]'>def cube(n):
+    # 你的代码
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== 0.3 数据类型与转换 ========== -->
+  <div class="sec" id="s3">
+    <div class="sec-h"><span class="n">0.3</span><h3>数据类型与转换</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      数据类型就是<strong>保鲜盒的规格</strong>：int 是"整数格"、float 是"小数格"、str 是"文字格"、bool 是"开关格"（只有 True/False 两档）。<br>
+      格子之间可以<strong>倒来倒去</strong>（转换），但倒之前想清楚：往文字格倒数字没问题（<code>str(18)</code>），从文字格往数字格倒时里面必须是纯数字（<code>int("18")</code> ✓，<code>int("abc")</code> 💥）。
+    </div>
+
+    <div class="sub-h">① 四大基础类型，type() 一查便知</div>
+    <div id="vp03"></div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">types_basic.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>a = <span class="n">18</span>            <span class="c"># int   整数（没有大小上限，多大都装得下）</span>
+b = <span class="n">3.14</span>          <span class="c"># float 小数（正式名叫"浮点"，有精度陷阱↓）</span>
+c = <span class="s">"老大"</span>          <span class="c"># str   字符串（单双引号都行）</span>
+d = <span class="n">True</span>           <span class="c"># bool  布尔（注意首字母大写！）</span>
+<span class="k">for</span> v <span class="k">in</span> [a, b, c, d]:
+    <span class="f">print</span>(<span class="f">type</span>(v).__name__, v)
+
+<span class="c"># 精度陷阱：float 不是精确的小数！</span>
+<span class="f">print</span>(<span class="n">0.1</span> + <span class="n">0.2</span>)           <span class="c"># 0.30000000000000004 ← 不是 bug，是二进制存小数的代价</span>
+<span class="f">print</span>(<span class="f">round</span>(<span class="n">0.1</span> + <span class="n">0.2</span>, <span class="n">1</span>))     <span class="c"># 显示/比较前先 round 一下</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="sub-h">② 转换三兄弟：int / float / str</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">types_cast.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="f">print</span>(<span class="f">int</span>(<span class="s">"42"</span>))        <span class="c"># 字符串 → 整数 42</span>
+<span class="f">print</span>(<span class="f">int</span>(<span class="n">3.9</span>))          <span class="c"># 浮点 → 整数：直接砍掉小数（3，不是四舍五入！）</span>
+<span class="f">print</span>(<span class="f">float</span>(<span class="s">"3.5"</span>))      <span class="c"># → 3.5</span>
+<span class="f">print</span>(<span class="f">str</span>(<span class="n">99</span>))           <span class="c"># 数字 → 字符串 "99"</span>
+<span class="f">print</span>(<span class="f">int</span>(<span class="n">True</span>), <span class="f">int</span>(<span class="n">False</span>))  <span class="c"># True→1  False→0（bool 本质是 0/1）</span>
+
+<span class="c"># 隐式转换：int 遇上 float，会被"升格"成 float</span>
+<span class="f">print</span>(<span class="n">1</span> + <span class="n">2.5</span>)              <span class="c"># 3.5（int 自动升 float）</span>
+<span class="c"># 但 str 不参与隐式数字运算："a" + 1 报错</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="box box-key">
+      <div class="bt">速记</div>
+      <code>int(3.9) → 3</code>（向零砍，不是四舍五入）· <code>int("3.5")</code> 直接报错（先 float 再 int）·
+      "空与零即假"：<code>bool("")</code>、<code>bool(0)</code> 是 False，其余常用值是 True。
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q2">
+      <div class="quiz-q">1️⃣ <code>int("3.5")</code> 的结果是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 报错 ValueError</button>
+        <button class="quiz-opt">B. 3</button>
+        <button class="quiz-opt">C. 3.5</button>
+        <button class="quiz-opt">D. 4</button>
+      </div>
+      <div class="quiz-expl">int() 只认"长得像整数"的字符串，"3.5" 里有点，直接 ValueError。正确姿势：int(float("3.5")) → 3。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p3" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 字符串算术<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>add_str_nums(a, b)</code>：a、b 是<strong>数字字符串</strong>，把它们转成整数相加并返回。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>add_str_nums("3", "5")   → 8
+add_str_nums("10", "-2") → 8</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"add_str_nums(\"3\", \"5\")","expect":"8"},{"call":"add_str_nums(\"10\", \"-2\")","expect":"8"},{"call":"add_str_nums(\"0\", \"0\")","expect":"0"}]'>def add_str_nums(a, b):
+    # 你的代码：转成 int 再相加
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== 0.4 运算符 ========== -->
+  <div class="sec" id="s4">
+    <div class="sec-h"><span class="n">0.4</span><h3>运算符全家桶</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      运算符就是<strong>厨房工具</strong>——对食材（数据）做加工。最容易搞混的三把刀：<br>
+      <code>/</code> 是"真除法"（永远得小数）；<code>//</code> 是"切整块"（只要整数部分）；<code>%</code> 是"看余数"（切完整块剩几片）。<br>
+      <strong>余数超高频</strong>：<code>n % 2 == 0</code> 判断偶数、<code>n % 10</code> 取个位、<code>n // 10</code> 去掉个位。
+    </div>
+
+    <div class="sub-h">① 算术运算符：重点吃透 // 和 %</div>
+    <div id="vp04"></div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">ops_arith.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="f">print</span>(<span class="n">7</span> / <span class="n">2</span>)      <span class="c"># 3.5    真除法，结果永远是 float</span>
+<span class="f">print</span>(<span class="n">7</span> // <span class="n">2</span>)     <span class="c"># 3      整除（地板除）：往小的方向取整</span>
+<span class="f">print</span>(<span class="n">7</span> % <span class="n">2</span>)      <span class="c"># 1      余数：7 = 2×3 + 1</span>
+<span class="f">print</span>(<span class="n">2</span> ** <span class="n">10</span>)    <span class="c"># 1024   幂运算</span>
+
+<span class="c"># ⚠ 负数的地板除，考试最爱坑：</span>
+<span class="f">print</span>(-<span class="n">7</span> // <span class="n">2</span>)    <span class="c"># -4 不是 -3！地板除"往小的方向走"，-3.5 的地板是 -4</span>
+<span class="f">print</span>(-<span class="n">7</span> % <span class="n">2</span>)     <span class="c"># 1  负数取余，结果符号跟除数（2）走</span>
+
+<span class="c"># 经典用法：</span>
+n = <span class="n">1234</span>
+<span class="f">print</span>(n % <span class="n">10</span>)    <span class="c"># 4   取个位</span>
+<span class="f">print</span>(n // <span class="n">10</span>)   <span class="c"># 123 去掉个位</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="sub-h">② 比较 + 逻辑 + 成员：条件的积木</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">ops_logic.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="c"># 比较运算符：结果都是 bool</span>
+<span class="f">print</span>(<span class="n">3</span> &gt; <span class="n">2</span>, <span class="n">3</span> == <span class="s">"3"</span>)          <span class="c"># True False（== 是判断相等，一个 = 是赋值！）</span>
+weight = <span class="n">76</span>
+<span class="f">print</span>(<span class="n">60</span> &lt; weight &lt; <span class="n">100</span>)       <span class="c"># True —— 链式比较：数学写法直接用</span>
+
+<span class="c"># 逻辑运算符：and 全真才真 / or 有真就真 / not 取反</span>
+age, vip = <span class="n">16</span>, <span class="n">True</span>
+<span class="f">print</span>(age &gt;= <span class="n">18</span> <span class="k">or</span> vip)    <span class="c"># True（vip 放行）</span>
+
+<span class="c"># 成员运算符 in："在不在里面"</span>
+<span class="f">print</span>(<span class="s">"py"</span> <span class="k">in</span> <span class="s">"python"</span>)       <span class="c"># True</span>
+<span class="f">print</span>(<span class="n">3</span> <span class="k">in</span> [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>])          <span class="c"># True</span>
+<span class="f">print</span>(<span class="s">"x"</span> <span class="k">not in</span> <span class="s">"abc"</span>)      <span class="c"># True</span>
+
+<span class="c"># 短路求值：and 左边假，右边看都不看；or 左边真，右边也不看</span>
+<span class="f">print</span>(<span class="n">False</span> <span class="k">and</span> <span class="n">1</span>/<span class="n">0</span>)          <span class="c"># False（右边 1/0 没执行，所以没报错！）</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="box box-key">
+      <div class="bt">优先级速记（高 → 低）</div>
+      <code>()</code> → <code>**</code> → 一元 <code>-</code> → <code>* / // %</code> → <code>+ -</code> → 比较 → <code>not</code> → <code>and</code> → <code>or</code>。<br>
+      记不住就加括号——括号不要钱，bug 才要钱。
+    </div>
+
+    <div class="quiz" data-right="C" data-quiz-id="q3">
+      <div class="quiz-q">1️⃣ <code>-7 // 2</code> 的结果是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. -3</button>
+        <button class="quiz-opt">B. -3.5</button>
+        <button class="quiz-opt">C. -4</button>
+        <button class="quiz-opt">D. 3</button>
+      </div>
+      <div class="quiz-expl">// 是"地板除"：取不大于结果的整数。-3.5 的地板（往小的方向）是 -4。想"向零取整"用 int(-7/2) = -3。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p4" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 奇偶判断<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>odd_or_even(n)</code>：偶数返回字符串 <code>"偶数"</code>，奇数返回 <code>"奇数"</code>（提示：<code>n % 2</code>）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>odd_or_even(4) → "偶数"    odd_or_even(7) → "奇数"</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"odd_or_even(4)","expect":"&#39;偶数&#39;"},{"call":"odd_or_even(7)","expect":"&#39;奇数&#39;"},{"call":"odd_or_even(0)","expect":"&#39;偶数&#39;"},{"call":"odd_or_even(-3)","expect":"&#39;奇数&#39;"}]'>def odd_or_even(n):
+    # 你的代码
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== BOSS 战 ========== -->
+<!-- Boss 三题 qid 写死为历史存档键：增删正文选择题不会让它们整体平移，
+     旧存档里的 quizDone 记录也不会失配 -->
+  <div class="boss" id="boss">
+    <div class="boss-t">⚔ BOSS 战 · 起步上路毕业试炼
+      <span class="timer" id="bossTimer">20:00</span>
+    </div>
+    <p class="hint">规则：20 分钟内完成 3 道选择 + 2 道编程。编程题 <strong>2 道 AC</strong> 且选择全对即通关，+100 XP 并解锁 M1《流程控制》。</p>
+    <button class="submit-btn" id="bossStart" style="margin-bottom:16px">🚀 开战（开始计时）</button>
+
+    <div class="quiz" data-right="B" data-bossq="1" data-quiz-id="q4">
+      <div class="quiz-q">B1. <code>x = 5</code> 之后执行 <code>x = x * 2 + 1</code>，x 变成？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 5</button>
+        <button class="quiz-opt">B. 11</button>
+        <button class="quiz-opt">C. 16</button>
+        <button class="quiz-opt">D. 报错</button>
+      </div>
+      <div class="quiz-expl">先算右边 5*2+1=11，再装回 x。右边用的还是旧值，装完才更新。</div>
+    </div>
+
+    <div class="quiz" data-right="A" data-bossq="2" data-quiz-id="q5">
+      <div class="quiz-q">B2. <code>type(3 / 1)</code> 是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. float</button>
+        <button class="quiz-opt">B. int</button>
+        <button class="quiz-opt">C. str</button>
+        <button class="quiz-opt">D. bool</button>
+      </div>
+      <div class="quiz-expl">真除法 / 的结果永远是 float——3/1 = 3.0，type 是 float。想要 int 用 //。</div>
+    </div>
+
+    <div class="quiz" data-right="D" data-bossq="3" data-quiz-id="q6">
+      <div class="quiz-q">B3. <code>123 % 10</code> 和 <code>123 // 10</code> 分别是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 3 和 3</button>
+        <button class="quiz-opt">B. 12 和 3</button>
+        <button class="quiz-opt">C. 3 和 12.3</button>
+        <button class="quiz-opt">D. 3 和 12</button>
+      </div>
+      <div class="quiz-expl">% 取余给个位 3；// 整除去掉个位剩 12。拆数字的左右手。</div>
+    </div>
+
+    <div class="prog" data-prog-id="b1" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B4 · 摄氏转华氏<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>celsius_to_f(c)</code>：返回华氏温度，公式 <code>c * 9 / 5 + 32</code>（先乘 9 再除 5，顺序别改）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>celsius_to_f(0)  → 32.0
+celsius_to_f(10) → 50.0
+celsius_to_f(25) → 77.0</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"celsius_to_f(0)","expect":"32.0"},{"call":"celsius_to_f(10)","expect":"50.0"},{"call":"celsius_to_f(25)","expect":"77.0"},{"call":"celsius_to_f(100)","expect":"212.0"}]'>def celsius_to_f(c):
+    # 你的代码
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="b2" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B5 · 末位数<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>last_digit(n)</code>：返回正整数 n 的<strong>个位数</strong>。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>last_digit(123)  → 3
+last_digit(1000) → 0</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"last_digit(123)","expect":"3"},{"call":"last_digit(1000)","expect":"0"},{"call":"last_digit(7)","expect":"7"}]'>def last_digit(n):
+    # 一行
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <button class="submit-btn" id="bossClaim" style="margin-top:14px">🏁 通关判定</button>
+    <div class="boss-unlock" id="bossUnlock">🏆 BOSS 战通关！M1《流程控制》已解锁 — <a href="m1.html" style="color:inherit;text-decoration:underline">进入下一关 →</a></div>
+  </div>
+
+  <div class="box box-plus">
+    <div class="bt">M0 学完的标志</div>
+    能不查资料说清：print 的 sep/end 参数、= 是赋值不是相等、四大类型怎么互相转、// 和 % 在正数负数下各是什么结果。
+    还卡的话就回去重做对应编程题——判题是匿名的，丢人不丢 XP。
+    <div style="margin-top:12px">
+      <button class="reset-btn" data-reset-page="m0">🧹 重置本关进度</button>
+      <span style="font-size:11.5px;color:var(--muted);margin-left:8px">本关 XP 从总分里扣回，勾选/答题/AC/Boss 全部清零</span>
+    </div>
+  </div>
+</main>
+
+<!-- PAGENAV -->
+<nav class="page-nav" aria-label="关卡导航">
+  <span class="pn-item pn-prev pn-disabled"><span class="pn-k">← 上一关</span><span class="pn-t">已经是第一关</span></span>
+  <a class="pn-item pn-map" href="index.html"><span class="pn-k">🗺 关卡地图</span><span class="pn-t">返回首页</span></a>
+  <a class="pn-item pn-next" href="m1.html"><span class="pn-k">下一关 →</span><span class="pn-t">M1 · 流程控制</span></a>
+</nav>
+<!-- /PAGENAV -->
+<script src="assets/engine.js"></script>
+<script src="assets/boss.js"></script>
+<script src="assets/judge.js"></script>
+<script src="assets/vp.js"></script>
+<script src="assets/highlight.js"></script>
+<script>
+/* ===== 0.1 执行动画：print 三连 ===== */
+VP.mount(document.getElementById("vp01"), {
+  title: "print：程序开口说话",
+  sub: "看点：Python 从上往下一行行执行；print 说出去的内容不进变量盒子",
+  code: [
+    'print("Hello, Python!")',
+    'print("我在学 Python")',
+    'print("今年", 2026)'
+  ],
+  steps: [
+    { line: 0, vars: {}, out: ['Hello, Python!'], note: '第 1 行执行完：<b>Hello, Python!</b> 被端上输出区。注意它<b>没有进任何变量盒子</b>——print 说出去就完事了。' },
+    { line: 1, vars: {}, out: ['Hello, Python!', '我在学 Python'], note: '第 2 行执行完：第二句也打出去了。Python 就这样<b>从上往下一行一行执行</b>。' },
+    { line: 2, vars: {}, out: ['Hello, Python!', '我在学 Python', '今年 2026'], note: '第 3 行执行完：逗号 = <b>空格连接</b>，一次输出多个东西 →「今年 2026」。程序结束 ✔ 变量区始终是空的——print 只管说，不管存。' }
+  ]
+});
+
+/* ===== 0.2 执行动画：盒子换值 ===== */
+VP.mount(document.getElementById("vp02"), {
+  title: "盒子换值：变量随时可以倒掉重装",
+  sub: "看点：等号 = 是「装进去」不是「相等」；score = score + 2 先算右边再装回",
+  code: [
+    'score = 95',
+    'score = 98',
+    'score = score + 2',
+    'name = score',
+    'print(name)'
+  ],
+  steps: [
+    { line: 0, vars: { score: '95' }, out: [], note: '第 1 行执行完：<b>score 盒子创建</b>，装入 95。= 不是"相等"，是<b>"先算右边，再装进左边的盒子"</b>。' },
+    { line: 1, vars: { score: '98' }, out: [], note: '第 2 行执行完：95 被<b>倒掉</b>，装 98。盒子还是那个盒子（标签不变），内容随时可换。' },
+    { line: 2, vars: { score: '100' }, out: [], note: '第 3 行是重点：<b>先算右边</b> 98+2=100，<b>再装回盒子</b>。"自我更新"是计数器、累加的根基。' },
+    { line: 3, vars: { score: '100', name: '100' }, out: [], note: '第 4 行执行完：name 盒子创建，<b>复制</b>了一份 100（两个盒子各自独立，改 name 不影响 score）。' },
+    { line: 4, vars: { score: '100', name: '100' }, out: ['100'], note: '第 5 行执行完：print(name) → <b>100</b>。程序结束 ✔' }
+  ]
+});
+
+/* ===== 0.3 执行动画：类型与转换 ===== */
+VP.mount(document.getElementById("vp03"), {
+  title: "类型与转换：'3' 和 3 是两种生物",
+  sub: "看点：字符串带引号、数字不带；int() 才能把 '3' 变成能算的 3",
+  code: [
+    'a = "3"',
+    'b = int(a)',
+    'c = float("3.5")',
+    'd = str(99)',
+    'print(b + 1, c, d + "分")'
+  ],
+  steps: [
+    { line: 0, vars: { a: '"3"（字符串）' }, out: [], note: '第 1 行执行完：<b>a 盒子创建</b>：装的是字符串 "3"——看盒子里的引号！它是"长得像数字的文字"，不能参与算术。' },
+    { line: 1, vars: { a: '"3"（字符串）', b: '3（整数）' }, out: [], note: '第 2 行执行完：int(a) 把字符串 "3" <b>锻造</b>成真正的整数 3 装进 b。现在 b 能参与算术了。' },
+    { line: 2, vars: { a: '"3"（字符串）', b: '3（整数）', c: '3.5（浮点）' }, out: [], note: '第 3 行执行完：float("3.5") 同理，变浮点数 3.5。' },
+    { line: 3, vars: { a: '"3"（字符串）', b: '3（整数）', c: '3.5（浮点）', d: '"99"（字符串）' }, out: [], note: '第 4 行执行完：反过来 str(99)：数字 99 变字符串 "99"（又带上引号了）。<b>四种类型各回各家</b>。' },
+    { line: 4, vars: { a: '"3"（字符串）', b: '3（整数）', c: '3.5（浮点）', d: '"99"（字符串）' }, out: ['4 3.5 99分'], note: '第 5 行执行完：b+1=4（数字加数字）；d+"分" 是字符串拼接 →「99分」。程序结束 ✔ 类型不同，玩法不同——这就是本节的核心。' }
+  ]
+});
+
+/* ===== 0.4 执行动画：短路求值 ===== */
+VP.mount(document.getElementById("vp04"), {
+  title: "地板除 + 短路求值：Python 的两个冷知识",
+  sub: "看点：-10 // 3 是 -4 不是 -3；False and 1/0 连算都不算（否则早炸了）",
+  code: [
+    'print(10 // 3, -10 // 3)',
+    'print(10 % 3, 2 ** 4)',
+    'x = False and 1 / 0',
+    'y = True or 1 / 0',
+    'print(x, y)'
+  ],
+  steps: [
+    { line: 0, vars: {}, out: ['3 -4'], note: '第 1 行执行完：10//3 = <b>3</b> 没争议；但 -10//3 = <b>-4</b> 不是 -3！<b>往小的方向取整</b>，不是"去掉小数"（-3.33 → -4）。' },
+    { line: 1, vars: {}, out: ['3 -4', '1 16'], note: '第 2 行执行完：% 是余数：10 = 3×3 + 1；** 是幂：2 的 4 次方 = 16。' },
+    { line: 2, vars: { x: 'False' }, out: ['3 -4', '1 16'], note: '第 3 行精彩了：and 左边已是 False，<b>右边看都不看</b>——1/0 没执行（否则这里就 ZeroDivisionError 炸了）。x = False。这就是<b>短路求值</b>。' },
+    { line: 3, vars: { x: 'False', y: 'True' }, out: ['3 -4', '1 16'], note: '第 4 行同理：or 见 True 就短路，右边 1/0 同样被跳过。y = True。' },
+    { line: 4, vars: { x: 'False', y: 'True' }, out: ['3 -4', '1 16', 'False True'], note: '第 5 行执行完：输出 <b>False True</b>，程序结束 ✔ 记住：and 见 False 就短路，or 见 True 就短路。' }
+  ]
+});
+
+</script>
+</body>
+</html>

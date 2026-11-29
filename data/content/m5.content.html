@@ -1,0 +1,360 @@
+<!-- ========== 5.1 迭代器与生成器 ========== -->
+  <div class="sec" id="s1">
+    <div class="sec-h"><span class="n">5.1</span><h3>迭代器与生成器</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      普通函数是<strong>一次性餐厅</strong>：进去、吃完、结账走人（return 一次就完）。<br>
+      生成器是<strong>自助餐传送带</strong>：yield 端出一盘，你就停在那儿<strong>冻结挂起</strong>；客人喊一次 next，传送带再转一格。<strong>要一盘做一盘</strong>，一亿个数也不撑内存。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 生成器传送带：next 一次出一盘</div>
+    <div id="vp51"></div>
+
+    <div class="sub-h">for 的真面目：next + StopIteration</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">iter_next.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>xs = [<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>]
+it = <span class="f">iter</span>(xs)                    <span class="c"># 列表 → 迭代器（发牌员上岗）</span>
+<span class="f">print</span>(<span class="f">next</span>(it), <span class="f">next</span>(it), <span class="f">next</span>(it))   <span class="c"># 10 20 30 —— 发一张喊一声</span>
+<span class="c"># 再 next(it) 就抛 StopIteration —— for 循环就是靠这个信号知道"发完了，该停了"</span>
+<span class="c"># 所以 for x in xs 的本质 ≈ 拿迭代器 + 反复 next + 接住 StopIteration</span>
+
+<span class="f">print</span>(<span class="f">iter</span>(<span class="s">"ab"</span>) <span class="k">is</span> <span class="f">iter</span>(<span class="s">"ab"</span>))  <span class="c"># False —— 每次发牌员都是新雇的</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="sub-h">yield：把函数变成传送带</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">gen_basic.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="k">def</span> <span class="f">fib_gen</span>(n):
+    a, b = <span class="n">0</span>, <span class="n">1</span>
+    <span class="k">for</span> _ <span class="k">in</span> <span class="f">range</span>(n):
+        <span class="k">yield</span> a                <span class="c"># 产出 a，原地冻结</span>
+        a, b = b, a + b        <span class="c"># 解冻后从这行继续跑（不是从头！）</span>
+
+g = fib_gen(<span class="n">3</span>)
+<span class="f">print</span>(<span class="f">next</span>(g), <span class="f">next</span>(g))      <span class="c"># 0 1</span>
+<span class="f">print</span>(<span class="f">list</span>(g))                <span class="c"># [1] —— 只剩一个了，list 把剩下的收割完</span>
+<span class="f">print</span>(<span class="f">list</span>(fib_gen(<span class="n">6</span>)))     <span class="c"># [0, 1, 1, 2, 3, 5]</span>
+
+<span class="c"># 惰性的价值：读 10 亿行日志，一行一行来，内存里永远只有一行</span>
+<span class="c"># 生成器只能往后走，不能回头；耗尽后再 next 抛 StopIteration</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="B" data-quiz-id="q0">
+      <div class="quiz-q">1️⃣ 调用一个含 yield 的函数 <code>g = fib_gen(3)</code>，得到的是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 一个列表</button>
+        <button class="quiz-opt">B. 一个生成器对象（还没开始执行函数体）</button>
+        <button class="quiz-opt">C. 第一个 yield 的值</button>
+        <button class="quiz-opt">D. None</button>
+      </div>
+      <div class="quiz-expl">带 yield 的函数调用后只"造传送带"，函数体一行都没跑——第一次 next 才开始执行到第一个 yield。所以生成器天生惰性。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p1" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 斐波那契生成器<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现生成器 <code>fib_gen(n)</code>：依次 yield 前 n 个斐波那契数（0、1、1、2、3、5…）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>list(fib_gen(6)) → [0, 1, 1, 2, 3, 5]    list(fib_gen(0)) → []</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"list(fib_gen(6))","expect":"[0, 1, 1, 2, 3, 5]"},{"call":"list(fib_gen(0))","expect":"[]"},{"call":"list(fib_gen(2))","expect":"[0, 1]"},{"call":"list(fib_gen(10))","expect":"[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]"}]'>def fib_gen(n):
+    # a, b = 0, 1 起手；循环 n 次，每次 yield a 后 a, b = b, a + b
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== 5.2 闭包与 LEGB ========== -->
+  <div class="sec" id="s2">
+    <div class="sec-h"><span class="n">5.2</span><h3>闭包与 LEGB 作用域</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      闭包 = 内函数<strong>把出生地的环境打包带走</strong>。外函数早就执行完了，但内函数兜里还揣着那份"外层变量"——走到哪用到哪。<br>
+      Python 找一个名字，按 <strong>L → E → G → B</strong> 的顺序由近到远：本函数（Local）→ 外层函数（Enclosing）→ 模块顶层（Global）→ 内置（Builtins），一层层往外剥洋葱。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 闭包：函数出厂自带行李</div>
+    <div id="vp52"></div>
+
+    <div class="sub-h">闭包：函数出厂时自带行李</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">closure_basic.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="k">def</span> <span class="f">outer</span>():
+    x = <span class="n">10</span>                    <span class="c"># 外层函数的局部变量</span>
+    <span class="k">def</span> <span class="f">inner</span>():
+        <span class="k">return</span> x                <span class="c"># 自己没有 x → 去兜里翻外层环境</span>
+    <span class="k">return</span> inner               <span class="c"># 把函数连同它记住的环境一起交出去</span>
+
+f = outer()                    <span class="c"># outer 早执行完了，x 本该消失……</span>
+<span class="f">print</span>(f())                     <span class="c"># 10 —— inner 还攥着出生环境：这就是闭包</span>
+
+<span class="c"># 经典应用：函数工厂（按需造函数）</span>
+<span class="k">def</span> <span class="f">make_greet</span>(name):
+    <span class="k">def</span> <span class="f">greet</span>():
+        <span class="k">return</span> <span class="s">"你好, "</span> + name
+    <span class="k">return</span> greet
+
+hi_a = make_greet(<span class="s">"阿明"</span>)
+hi_b = make_greet(<span class="s">"小红"</span>)
+<span class="f">print</span>(hi_a(), hi_b())          <span class="c"># 你好, 阿明 你好, 小红 —— 两个闭包互不打架</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="sub-h">LEGB 逐层实测 + nonlocal 改装外层</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">legb_demo.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>x = <span class="s">"全局 G"</span>                     <span class="c"># Global：模块顶层</span>
+<span class="k">def</span> <span class="f">outer</span>():
+    x = <span class="s">"外层 E"</span>                 <span class="c"># Enclosing：外层函数</span>
+    <span class="k">def</span> <span class="f">inner</span>():
+        x = <span class="s">"局部 L"</span>             <span class="c"># Local：本函数（遮住了外面的同名）</span>
+        <span class="f">print</span>(x)
+    inner()
+    <span class="f">print</span>(x)                     <span class="c"># outer 自己还是看到 E</span>
+outer()
+<span class="f">print</span>(x)                         <span class="c"># 顶层看到 G</span>
+
+count = <span class="n">0</span>                           <span class="c"># Global</span>
+<span class="k">def</span> <span class="f">bump</span>():
+    <span class="k">global</span> count                  <span class="c"># global：声明我要改的是全局那个（只读不用声明，要改必须声明）</span>
+    count += <span class="n">1</span>
+bump(); bump()
+<span class="f">print</span>(count)                     <span class="c"># 2</span>
+
+<span class="k">def</span> <span class="f">make_counter</span>():
+    n = <span class="n">0</span>                       <span class="c"># Enclosing</span>
+    <span class="k">def</span> <span class="f">count</span>():
+        <span class="k">nonlocal</span> n               <span class="c"># nonlocal：声明我要改的是外层函数那个（闭包改装必备）</span>
+        n += <span class="n">1</span>
+        <span class="k">return</span> n
+    <span class="k">return</span> count
+
+c = make_counter()
+<span class="f">print</span>(c(), c(), c())            <span class="c"># 1 2 3 —— nonlocal 改装的是闭包环境里的 n</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="box box-key">
+      <div class="bt">🧠 三连对比（一句话记住）</div>
+      ① 在函数里<strong>读</strong>外层变量：不用声明，直接读（LEGB 洋葱）；<br>
+      ② 要<strong>改全局</strong>：函数开头 <code>global count</code>；<br>
+      ③ 要<strong>改外层函数的变量</strong>（闭包改装）：函数开头 <code>nonlocal n</code>。<br>
+      没声明就 += ？Python 把 += 左边当新局部变量 → <strong>UnboundLocalError</strong>（绑定前使用）。
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q1">
+      <div class="quiz-q">2️⃣ <code>f = outer()</code> 之后 <code>print(f())</code>（outer 里的 x=10，inner 返回 x）输出？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 10</button>
+        <button class="quiz-opt">B. NameError: x 没定义</button>
+        <button class="quiz-opt">C. None</button>
+        <button class="quiz-opt">D. 0</button>
+      </div>
+      <div class="quiz-expl">outer 执行完局部变量本该销毁，但 inner 被返回时把 x 打包进了闭包——环境跟着函数一起活着。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p2" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 加法工厂<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>make_adder(n)</code>：返回一个函数，调用它传 x，返回 x + n（用闭包记住 n）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>make_adder(5)(10) → 15    make_adder(-3)(3) → 0</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"make_adder(5)(10)","expect":"15"},{"call":"make_adder(0)(0)","expect":"0"},{"call":"make_adder(-3)(3)","expect":"0"},{"call":"make_adder(100)(1)","expect":"101"}]'>def make_adder(n):
+    # 里面 def add(x): return x + n，然后 return add
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== 5.3 装饰器 ========== -->
+  <div class="sec" id="s3">
+    <div class="sec-h"><span class="n">5.3</span><h3>装饰器：函数的快递盒</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      装饰器 = <strong>不改原函数一个字，给它套一层加工</strong>。像给礼物套快递盒：礼物（原函数）原封不动，盒子（wrapper）负责加垫、贴单、增值。<br>
+      <code>@shout</code> 放在 def 头上，就一句话：<code>greet = shout(greet)</code>——把函数递给加工厂，拿回包装版，还用原名。函数能当参数传、当返回值返，全靠 M5 开头那句"函数是值"。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 洋葱包装：@shout 套上之后发生什么</div>
+    <div id="vp53"></div>
+
+    <div class="sub-h">一个装饰器的完整解剖</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">deco_basic.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="k">def</span> <span class="f">shout</span>(func):                        <span class="c"># 装饰器工厂：吃函数，吐函数</span>
+    <span class="k">def</span> <span class="f">wrapper</span>(s):
+        <span class="k">return</span> func(s).upper() + <span class="s">"!"</span>   <span class="c"># 调核心 + 加工结果</span>
+    <span class="k">return</span> wrapper
+
+<span class="nd">@shout</span>                                 <span class="c"># 等价于：greet = shout(greet)</span>
+<span class="k">def</span> <span class="f">greet</span>(name):
+    <span class="k">return</span> <span class="s">"hi, "</span> + name
+
+<span class="f">print</span>(greet(<span class="s">"bob"</span>))                    <span class="c"># HI, BOB! —— 走的是 wrapper，不是原 greet</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="sub-h">实用款：计时装饰器（wrapper 通用模板）</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">deco_timed.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="k">import</span> time
+
+<span class="k">def</span> <span class="f">timed</span>(func):
+    <span class="k">def</span> <span class="f">wrapper</span>(*args, **kwargs):       <span class="c"># *args/**kwargs：什么参数都能接（万能插口）</span>
+        t0 = time.perf_counter()
+        r = func(*args, **kwargs)     <span class="c"># 拆包原样传给核心</span>
+        <span class="f">print</span>(<span class="s">"[耗时]"</span>, <span class="f">round</span>(time.perf_counter() - t0, <span class="n">5</span>))
+        <span class="k">return</span> r                       <span class="c"># 别忘了把核心结果交还，不然调用方拿到 None</span>
+    <span class="k">return</span> wrapper
+
+<span class="nd">@timed</span>
+<span class="k">def</span> <span class="f">slow_sum</span>(n):
+    <span class="k">return</span> <span class="f">sum</span>(<span class="f">range</span>(n))
+
+<span class="f">print</span>(slow_sum(<span class="n">10</span>**<span class="n">6</span>))              <span class="c"># 499999500000（耗时那行数字每次略有不同，正常）</span>
+
+<span class="c"># 常见内置装饰器先混个脸熟（M6 细讲）：</span>
+<span class="c"># @functools.lru_cache —— 自动缓存结果，重复调用秒回</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="box box-warn">
+      <div class="bt">⚠ 装饰器两个坑</div>
+      ① wrapper 里<strong>忘写 return</strong> → 被装饰的函数全变成"返回 None"，查半天；<br>
+      ② wrapper 签名写死 <code>def wrapper(n)</code> → 只能装饰单参数函数。通用模板：*args, **kwargs 进、原样出。
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q2">
+      <div class="quiz-q">3️⃣ <code>@shout</code> 放在 <code>def greet(): ...</code> 头上，等价于？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. greet = shout(greet)</button>
+        <button class="quiz-opt">B. shout = greet(shout)</button>
+        <button class="quiz-opt">C. 删除原 greet，只留 shout</button>
+        <button class="quiz-opt">D. greet() 每次调用自动执行 shout()</button>
+      </div>
+      <div class="quiz-expl">@ 只是语法糖：装饰器吃掉下面这个函数、吐出包装版，再用原名接住。调用方完全无感。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p3" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 大喊装饰器<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现装饰器 <code>shout(func)</code>：func 接收一个字符串参数并返回字符串；返回包装函数 <code>wrapper(s)</code> = 把 func 的结果<strong>变大写并追加一个感叹号</strong>。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>shout(lambda s: "hi " + s)("bob") → "HI BOB!"</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"shout(lambda s: \"hi \" + s)(\"bob\")","expect":"&#39;HI BOB!&#39;"},{"call":"shout(lambda s: \"x\")(\"\")","expect":"&#39;X!&#39;"}]'>def shout(func):
+    # def wrapper(s): return func(s).upper() + "!"
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== 5.4 自定义 with ========== -->
+  <div class="sec" id="s4">
+    <div class="sec-h"><span class="n">5.4</span><h3>自定义 with：自己造房卡</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      M4 用过 with open 的房卡——现在自己<strong>造一张</strong>。任何类只要有 <code>__enter__</code>（进门干啥）和 <code>__exit__</code>（出门干啥）两个方法，就能配 with。<br>
+      不想写类？<code>@contextmanager</code> 让你用<strong>一个生成器</strong>搞定：yield 前面 = 进门，yield 后面 = 出门。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 房卡原理：进门、干活、出门</div>
+    <div id="vp54"></div>
+
+    <div class="sub-h">类版：__enter__ / __exit__</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">ctx_class.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="k">class</span> <span class="f">Tag</span>:
+    <span class="k">def</span> <span class="f">__init__</span>(self, name):
+        self.name = name
+    <span class="k">def</span> <span class="f">__enter__</span>(self):                  <span class="c"># with 进门时执行</span>
+        <span class="f">print</span>(<span class="s">"&#60;"</span> + self.name + <span class="s">"&#62;"</span>)
+        <span class="k">return</span> self                          <span class="c"># 返回值交给 as 后面的变量</span>
+    <span class="k">def</span> <span class="f">__exit__</span>(self, exc_type, exc_val, exc_tb):   <span class="c"># 出门时执行（炸不炸都执行）</span>
+        <span class="f">print</span>(<span class="s">"&#60;/"</span> + self.name + <span class="s">"&#62;"</span>)
+        <span class="k">return</span> <span class="k" style="color:var(--bad)">False</span>                       <span class="c"># False = 不吞异常</span>
+
+<span class="k">with</span> Tag(<span class="s">"html"</span>):
+    <span class="f">print</span>(<span class="s">"内容"</span>)
+
+<span class="k">try</span>:
+    <span class="k">with</span> Tag(<span class="s">"guard"</span>):
+        <span class="f">print</span>(<span class="n">1</span> / <span class="n">0</span>)                      <span class="c"># 块内炸了</span>
+<span class="k">except</span> ZeroDivisionError:
+    <span class="f">print</span>(<span class="s">"异常被外层接住"</span>)           <span class="c"># 但 &#60;/guard&#62; 关门已经先执行过了</span>
+<span class="c"># 输出顺序：&#60;guard&#62; 开门 → 炸 → __exit__ 照样执行关门 → 异常继续往外抛 → 外层接住</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="sub-h">生成器版：@contextmanager（更常用）</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">ctx_lib.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="k">import</span> time
+<span class="k">from</span> contextlib <span class="k">import</span> contextmanager
+
+<span class="nd">@contextmanager</span>
+<span class="k">def</span> <span class="f">timed_block</span>(label):
+    t0 = time.perf_counter()            <span class="c"># yield 之前 = __enter__（进门）</span>
+    <span class="k">yield</span> label                      <span class="c"># yield 的值 = as 拿到的值；传送带在此冻结</span>
+    <span class="f">print</span>(<span class="s">"["</span> + label + <span class="s">"] 耗时 "</span> + <span class="f">str</span>(<span class="f">round</span>(time.perf_counter() - t0, <span class="n">5</span>)) + <span class="s">"s"</span>)
+                                        <span class="c"># yield 之后 = __exit__（出门，炸不炸都执行）</span>
+<span class="k">with</span> timed_block(<span class="s">"求和"</span>) <span class="k">as</span> lab:
+    <span class="f">print</span>(lab, <span class="f">sum</span>(<span class="f">range</span>(<span class="n">10</span>**<span class="n">6</span>)))   <span class="c"># 先输出：求和 499999500000</span>
+                                        <span class="c"># 块结束后才输出耗时（出门时才打印）</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q3">
+      <div class="quiz-q">4️⃣ with 语句进门 / 出门时自动调用的两个方法是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. __enter__ / __exit__</button>
+        <button class="quiz-opt">B. open / close</button>
+        <button class="quiz-opt">C. __init__ / __del__</button>
+        <button class="quiz-opt">D. begin / end</button>
+      </div>
+      <div class="quiz-expl">__enter__ 的返回值交给 as；__exit__ 雷打不动必执行——这就是 with 的全部秘密。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p4" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 函数合成<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>compose(f, g)</code>：返回一个新函数 <code>h(x)</code>，调用效果等于 <code>f(g(x))</code>（先 g 后 f）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>compose(lambda s: str(s).upper(), lambda x: x + 1)(4) → "5"</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"compose(lambda s: str(s).upper(), lambda x: x + 1)(4)","expect":"&#39;5&#39;"},{"call":"compose(lambda x: x * 2, lambda x: x + 1)(5)","expect":"12"},{"call":"compose(lambda x: x + \"!\", lambda s: s.upper())(\"go\")","expect":"&#39;GO!&#39;"}]'>def compose(f, g):
+    # def h(x): return f(g(x))，然后 return h
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  

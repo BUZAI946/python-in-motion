@@ -1,0 +1,10102 @@
+{
+ "version": 1,
+ "note": "由 sys.settrace 真实执行自动生成；auto_steps 可作为新动画的步骤骨架",
+ "players": [
+  {
+   "page": "m0.html",
+   "index": 0,
+   "title": "print：程序开口说话",
+   "code": [
+    "print(\"Hello, Python!\")",
+    "print(\"我在学 Python\")",
+    "print(\"今年\", 2026)"
+   ],
+   "real_stdout": [
+    "Hello, Python!",
+    "我在学 Python",
+    "今年 2026"
+   ],
+   "hand_last_out": [
+    "Hello, Python!",
+    "我在学 Python",
+    "今年 2026"
+   ],
+   "trace_events": 3,
+   "hand_steps": 3,
+   "vars_seen": [],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {},
+     "out": [
+      "Hello, Python!"
+     ],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {},
+     "out": [
+      "Hello, Python!",
+      "我在学 Python"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m0.html",
+   "index": 1,
+   "title": "盒子换值：变量随时可以倒掉重装",
+   "code": [
+    "score = 95",
+    "score = 98",
+    "score = score + 2",
+    "name = score",
+    "print(name)"
+   ],
+   "real_stdout": [
+    "100"
+   ],
+   "hand_last_out": [
+    "100"
+   ],
+   "trace_events": 5,
+   "hand_steps": 5,
+   "vars_seen": [
+    "name",
+    "score"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "score": "95"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "score": "98"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "score": "100"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "score": "100",
+      "name": "100"
+     },
+     "out": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m0.html",
+   "index": 2,
+   "title": "类型与转换：'3' 和 3 是两种生物",
+   "code": [
+    "a = \"3\"",
+    "b = int(a)",
+    "c = float(\"3.5\")",
+    "d = str(99)",
+    "print(b + 1, c, d + \"分\")"
+   ],
+   "real_stdout": [
+    "4 3.5 99分"
+   ],
+   "hand_last_out": [
+    "4 3.5 99分"
+   ],
+   "trace_events": 5,
+   "hand_steps": 5,
+   "vars_seen": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "a": "'3'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "a": "'3'",
+      "b": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "a": "'3'",
+      "b": "3",
+      "c": "3.5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "a": "'3'",
+      "b": "3",
+      "c": "3.5",
+      "d": "'99'"
+     },
+     "out": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m0.html",
+   "index": 3,
+   "title": "地板除 + 短路求值：Python 的两个冷知识",
+   "code": [
+    "print(10 // 3, -10 // 3)",
+    "print(10 % 3, 2 ** 4)",
+    "x = False and 1 / 0",
+    "y = True or 1 / 0",
+    "print(x, y)"
+   ],
+   "real_stdout": [
+    "3 -4",
+    "1 16",
+    "False True"
+   ],
+   "hand_last_out": [
+    "3 -4",
+    "1 16",
+    "False True"
+   ],
+   "trace_events": 5,
+   "hand_steps": 5,
+   "vars_seen": [
+    "x",
+    "y"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {},
+     "out": [
+      "3 -4"
+     ],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {},
+     "out": [
+      "3 -4",
+      "1 16"
+     ],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "x": "False"
+     },
+     "out": [
+      "3 -4",
+      "1 16"
+     ],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "x": "False",
+      "y": "True"
+     },
+     "out": [
+      "3 -4",
+      "1 16"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m1.html",
+   "index": 0,
+   "title": "字符串 \"Python\" 的索引与切片",
+   "code": [
+    "s = \"Python\"",
+    "print(s[0], s[-1])",
+    "print(s[1:4])",
+    "print(s[:3], s[3:])",
+    "print(s[::-1])"
+   ],
+   "real_stdout": [
+    "P n",
+    "yth",
+    "Pyt hon",
+    "nohtyP"
+   ],
+   "hand_last_out": [
+    "P n",
+    "yth",
+    "Pyt hon",
+    "nohtyP"
+   ],
+   "trace_events": 5,
+   "hand_steps": 5,
+   "vars_seen": [
+    "s"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "s": "'Python'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "s": "'Python'"
+     },
+     "out": [
+      "P n"
+     ],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "s": "'Python'"
+     },
+     "out": [
+      "P n",
+      "yth"
+     ],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "s": "'Python'"
+     },
+     "out": [
+      "P n",
+      "yth",
+      "Pyt hon"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m1.html",
+   "index": 1,
+   "title": "字符串方法：从「  Py Quest  」到干净漂亮的输出",
+   "code": [
+    "s = \"  Py Quest  \"",
+    "t = s.strip()",
+    "print(t.upper())",
+    "print(f\"[{t}]\")"
+   ],
+   "real_stdout": [
+    "PY QUEST",
+    "[Py Quest]"
+   ],
+   "hand_last_out": [
+    "PY QUEST",
+    "[Py Quest]"
+   ],
+   "trace_events": 4,
+   "hand_steps": 4,
+   "vars_seen": [
+    "s",
+    "t"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "s": "'  Py Quest  '"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "s": "'  Py Quest  '",
+      "t": "'Py Quest'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "s": "'  Py Quest  '",
+      "t": "'Py Quest'"
+     },
+     "out": [
+      "PY QUEST"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m1.html",
+   "index": 2,
+   "title": "if / elif / else：72 分走哪条路",
+   "code": [
+    "score = 72",
+    "if score >= 90:",
+    "    print(\"优秀\")",
+    "elif score >= 60:",
+    "    print(\"及格\")",
+    "else:",
+    "    print(\"不及格\")"
+   ],
+   "real_stdout": [
+    "及格"
+   ],
+   "hand_last_out": [
+    "及格"
+   ],
+   "trace_events": 4,
+   "hand_steps": 5,
+   "vars_seen": [
+    "score"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "score": "72"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "score": "72"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "score": "72"
+     },
+     "out": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m1.html",
+   "index": 3,
+   "title": "for 循环：把一列数字加起来",
+   "code": [
+    "total = 0",
+    "nums = [3, 7, 5]",
+    "for n in nums:",
+    "    total = total + n",
+    "print(total)"
+   ],
+   "real_stdout": [
+    "15"
+   ],
+   "hand_last_out": [
+    "15"
+   ],
+   "trace_events": 10,
+   "hand_steps": 10,
+   "vars_seen": [
+    "n",
+    "nums",
+    "total"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "total": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "0",
+      "nums": "[3, 7, 5]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "total": "0",
+      "nums": "[3, 7, 5]",
+      "n": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "3",
+      "nums": "[3, 7, 5]",
+      "n": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "total": "3",
+      "nums": "[3, 7, 5]",
+      "n": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "10",
+      "nums": "[3, 7, 5]",
+      "n": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "total": "10",
+      "nums": "[3, 7, 5]",
+      "n": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "15",
+      "nums": "[3, 7, 5]",
+      "n": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "total": "15",
+      "nums": "[3, 7, 5]",
+      "n": "5"
+     },
+     "out": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m2.html",
+   "index": 0,
+   "title": "列表 CRUD：车厢随时挂、随时摘",
+   "code": [
+    "xs = [3, 7]",
+    "xs.append(5)",
+    "xs[0] = 99",
+    "last = xs.pop()",
+    "print(xs, last)"
+   ],
+   "real_stdout": [
+    "[99, 7] 5"
+   ],
+   "hand_last_out": [
+    "[99, 7] 5"
+   ],
+   "trace_events": 5,
+   "hand_steps": 5,
+   "vars_seen": [
+    "last",
+    "xs"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "xs": "[3, 7]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "xs": "[3, 7, 5]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "xs": "[99, 7, 5]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "xs": "[99, 7]",
+      "last": "5"
+     },
+     "out": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m2.html",
+   "index": 2,
+   "title": "列表推导式：一行顶四行",
+   "code": [
+    "nums = [1, 2, 3, 4]",
+    "sq = [x * x for x in nums]",
+    "evens = [x for x in nums if x % 2 == 0]",
+    "print(sq, evens)"
+   ],
+   "real_stdout": [
+    "[1, 4, 9, 16] [2, 4]"
+   ],
+   "hand_last_out": [
+    "[1, 4, 9, 16] [2, 4]"
+   ],
+   "trace_events": 12,
+   "hand_steps": 4,
+   "vars_seen": [
+    "evens",
+    "nums",
+    "sq",
+    "x"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "nums": "[1, 2, 3, 4]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "x": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "x": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "x": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "x": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "nums": "[1, 2, 3, 4]",
+      "sq": "[1, 4, 9, 16]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "x": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "x": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "x": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "x": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[1, 2, 3, 4]",
+      "sq": "[1, 4, 9, 16]",
+      "evens": "[2, 4]"
+     },
+     "out": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m2.html",
+   "index": 3,
+   "title": "一行交换两个变量（元组打包/解包）",
+   "code": [
+    "a, b = 3, 4",
+    "a, b = b, a",
+    "first, *rest = [10, 20, 30]",
+    "print(a, b, first, rest)"
+   ],
+   "real_stdout": [
+    "4 3 10 [20, 30]"
+   ],
+   "hand_last_out": [
+    "4 3 10 [20, 30]"
+   ],
+   "trace_events": 4,
+   "hand_steps": 4,
+   "vars_seen": [
+    "a",
+    "b",
+    "first",
+    "rest"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "a": "3",
+      "b": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "a": "4",
+      "b": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "a": "4",
+      "b": "3",
+      "first": "10",
+      "rest": "[20, 30]"
+     },
+     "out": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m2.html",
+   "index": 4,
+   "title": "集合三兄弟：并 | 、交 & 、差 -",
+   "code": [
+    "A = {1, 2, 3}",
+    "B = {2, 3, 4}",
+    "print(A | B, A & B, A - B)",
+    "C = {3, 1, 2, 1, 3}",
+    "print(len(C))"
+   ],
+   "real_stdout": [
+    "{1, 2, 3, 4} {2, 3} {1}",
+    "3"
+   ],
+   "hand_last_out": [
+    "{1, 2, 3, 4} {2, 3} {1}",
+    "3"
+   ],
+   "trace_events": 5,
+   "hand_steps": 5,
+   "vars_seen": [
+    "A",
+    "B",
+    "C"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "A": "{1, 2, 3}"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "A": "{1, 2, 3}",
+      "B": "{2, 3, 4}"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "A": "{1, 2, 3}",
+      "B": "{2, 3, 4}"
+     },
+     "out": [
+      "{1, 2, 3, 4} {2, 3} {1}"
+     ],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "A": "{1, 2, 3}",
+      "B": "{2, 3, 4}",
+      "C": "{1, 2, 3}"
+     },
+     "out": [
+      "{1, 2, 3, 4} {2, 3} {1}"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m2.html",
+   "index": 5,
+   "title": "字典计数套路：get 的保命用法",
+   "code": [
+    "counts = {}",
+    "for ch in \"aba\":",
+    "    counts[ch] = counts.get(ch, 0) + 1",
+    "print(counts)"
+   ],
+   "real_stdout": [
+    "{'a': 2, 'b': 1}"
+   ],
+   "hand_last_out": [
+    "{'a': 2, 'b': 1}"
+   ],
+   "trace_events": 9,
+   "hand_steps": 9,
+   "vars_seen": [
+    "ch",
+    "counts"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "counts": "{}"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "counts": "{}",
+      "ch": "'a'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "counts": "{'a': 1}",
+      "ch": "'a'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "counts": "{'a': 1}",
+      "ch": "'b'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "counts": "{'a': 1, 'b': 1}",
+      "ch": "'b'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "counts": "{'a': 1, 'b': 1}",
+      "ch": "'a'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "counts": "{'a': 2, 'b': 1}",
+      "ch": "'a'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "counts": "{'a': 2, 'b': 1}",
+      "ch": "'a'"
+     },
+     "out": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m3.html",
+   "index": 0,
+   "title": "函数机器：r = add(3, 5) 调用一次的完整旅程",
+   "code": [
+    "def add(a, b):",
+    "    return a + b",
+    "r = add(3, 5)",
+    "print(r + 1)"
+   ],
+   "real_stdout": [
+    "9"
+   ],
+   "hand_last_out": [
+    "9"
+   ],
+   "trace_events": 4,
+   "hand_steps": 6,
+   "vars_seen": [
+    "a",
+    "add",
+    "b",
+    "r"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "add": "<function add at 0x000001B4D8146C00>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "a": "3",
+      "b": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "add": "<function add at 0x000001B4D8146C00>",
+      "r": "8"
+     },
+     "out": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m3.html",
+   "index": 1,
+   "title": "参数四式：位置、默认、*args、**kwargs",
+   "code": [
+    "def f(x, y=10, *args):",
+    "    return x + y + sum(args)",
+    "print(f(1))",
+    "print(f(1, 2, 3, 4))"
+   ],
+   "real_stdout": [
+    "11",
+    "10"
+   ],
+   "hand_last_out": [
+    "11",
+    "10"
+   ],
+   "trace_events": 5,
+   "hand_steps": 7,
+   "vars_seen": [
+    "args",
+    "f",
+    "x",
+    "y"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "f": "<function f at 0x000001B4D8147060>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "x": "1",
+      "y": "10",
+      "args": "()"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "f": "<function f at 0x000001B4D8147060>"
+     },
+     "out": [
+      "11"
+     ],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "x": "1",
+      "y": "2",
+      "args": "(3, 4)"
+     },
+     "out": [
+      "11"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m3.html",
+   "index": 2,
+   "title": "全局盒子 vs 局部盒子：函数里能读不能改",
+   "code": [
+    "count = 0",
+    "def bump():",
+    "    global count",
+    "    count += 1",
+    "bump()",
+    "bump()",
+    "print(count)"
+   ],
+   "real_stdout": [
+    "2"
+   ],
+   "hand_last_out": [
+    "2"
+   ],
+   "trace_events": 7,
+   "hand_steps": 6,
+   "vars_seen": [
+    "bump",
+    "count"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "count": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "count": "0",
+      "bump": "<function bump at 0x000001B4D81471A0>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "count": "1",
+      "bump": "<function bump at 0x000001B4D81471A0>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "count": "2",
+      "bump": "<function bump at 0x000001B4D81471A0>"
+     },
+     "out": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m3.html",
+   "index": 3,
+   "title": "三剑客流水线：map 加工、filter 挑货、zip 配对",
+   "code": [
+    "xs = [1, 2, 3, 4]",
+    "print(list(map(lambda v: v * 2, xs)))",
+    "print(list(filter(lambda v: v % 2 == 0, xs)))",
+    "print(list(zip(\"ab\", xs)))"
+   ],
+   "real_stdout": [
+    "[2, 4, 6, 8]",
+    "[2, 4]",
+    "[('a', 1), ('b', 2)]"
+   ],
+   "hand_last_out": [
+    "[2, 4, 6, 8]",
+    "[2, 4]",
+    "[('a', 1), ('b', 2)]"
+   ],
+   "trace_events": 12,
+   "hand_steps": 4,
+   "vars_seen": [
+    "v",
+    "xs"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "xs": "[1, 2, 3, 4]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "v": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "v": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "v": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "v": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "xs": "[1, 2, 3, 4]"
+     },
+     "out": [
+      "[2, 4, 6, 8]"
+     ],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "v": "1"
+     },
+     "out": [
+      "[2, 4, 6, 8]"
+     ],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "v": "2"
+     },
+     "out": [
+      "[2, 4, 6, 8]"
+     ],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "v": "3"
+     },
+     "out": [
+      "[2, 4, 6, 8]"
+     ],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "v": "4"
+     },
+     "out": [
+      "[2, 4, 6, 8]"
+     ],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "xs": "[1, 2, 3, 4]"
+     },
+     "out": [
+      "[2, 4, 6, 8]",
+      "[2, 4]"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m4.html",
+   "index": 0,
+   "title": "文件读写：写进去 → 追加 → 读回来",
+   "code": [
+    "with open(\"note.txt\", \"w\") as f:",
+    "    f.write(\"第一行\\n\")",
+    "with open(\"note.txt\", \"a\") as f:",
+    "    f.write(\"第二行\")",
+    "with open(\"note.txt\") as f:",
+    "    print(f.read())"
+   ],
+   "real_stdout": [
+    "第一行",
+    "第二行"
+   ],
+   "hand_last_out": [
+    "第一行",
+    "第二行"
+   ],
+   "trace_events": 9,
+   "hand_steps": 6,
+   "vars_seen": [
+    "f"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "f": "<_io.TextIOWrapper name='note.txt' mode='w' encoding='utf-8'>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 0,
+     "vars": {
+      "f": "<_io.TextIOWrapper name='note.txt' mode='w' encoding='utf-8'>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "f": "<_io.TextIOWrapper name='note.txt' mode='w' encoding='utf-8'>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "f": "<_io.TextIOWrapper name='note.txt' mode='a' encoding='utf-8'>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "f": "<_io.TextIOWrapper name='note.txt' mode='a' encoding='utf-8'>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "f": "<_io.TextIOWrapper name='note.txt' mode='a' encoding='utf-8'>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "f": "<_io.TextIOWrapper name='note.txt' mode='r' encoding='utf-8'>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "f": "<_io.TextIOWrapper name='note.txt' mode='r' encoding='utf-8'>"
+     },
+     "out": [
+      "第一行",
+      "第二行"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m4.html",
+   "index": 1,
+   "title": "一次异常的完整旅程：int(\"abc\") 炸了之后",
+   "code": [
+    "try:",
+    "    n = int(\"abc\")",
+    "    print(\"到不了这里\")",
+    "except ValueError:",
+    "    print(\"接住了！\")",
+    "print(\"程序还活着\")"
+   ],
+   "real_stdout": [
+    "接住了！",
+    "程序还活着"
+   ],
+   "hand_last_out": [
+    "接住了！",
+    "程序还活着"
+   ],
+   "trace_events": 5,
+   "hand_steps": 6,
+   "vars_seen": [],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {},
+     "out": [
+      "接住了！"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m4.html",
+   "index": 2,
+   "title": "random.seed：把「随机」变成「可复现」",
+   "code": [
+    "import random",
+    "random.seed(42)",
+    "xs = [1, 2, 3, 4, 5]",
+    "random.shuffle(xs)",
+    "print(xs)",
+    "print(random.randint(1, 6))"
+   ],
+   "real_stdout": [
+    "[4, 2, 3, 5, 1]",
+    "2"
+   ],
+   "hand_last_out": [
+    "[4, 2, 3, 5, 1]",
+    "2"
+   ],
+   "trace_events": 6,
+   "hand_steps": 6,
+   "vars_seen": [
+    "random",
+    "xs"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "random": "<module 'random' from 'C:\\\\Users\\\\32142\\\\.workbuddy\\\\binaries\\\\python\\\\versions\\\\3.13.12\\\\Lib\\\\random.py'>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "random": "<module 'random' from 'C:\\\\Users\\\\32142\\\\.workbuddy\\\\binaries\\\\python\\\\versions\\\\3.13.12\\\\Lib\\\\random.py'>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "random": "<module 'random' from 'C:\\\\Users\\\\32142\\\\.workbuddy\\\\binaries\\\\python\\\\versions\\\\3.13.12\\\\Lib\\\\random.py'>",
+      "xs": "[1, 2, 3, 4, 5]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "random": "<module 'random' from 'C:\\\\Users\\\\32142\\\\.workbuddy\\\\binaries\\\\python\\\\versions\\\\3.13.12\\\\Lib\\\\random.py'>",
+      "xs": "[4, 2, 3, 5, 1]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "random": "<module 'random' from 'C:\\\\Users\\\\32142\\\\.workbuddy\\\\binaries\\\\python\\\\versions\\\\3.13.12\\\\Lib\\\\random.py'>",
+      "xs": "[4, 2, 3, 5, 1]"
+     },
+     "out": [
+      "[4, 2, 3, 5, 1]"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m5.html",
+   "index": 0,
+   "title": "生成器传送带：next 一次出一盘",
+   "code": [
+    "def gen():",
+    "    a, b = 0, 1",
+    "    while True:",
+    "        yield a",
+    "        a, b = b, a + b",
+    "g = gen()",
+    "print(next(g), next(g), next(g))"
+   ],
+   "real_stdout": [
+    "0 1 1"
+   ],
+   "hand_last_out": [
+    "0 1 1"
+   ],
+   "trace_events": 12,
+   "hand_steps": 7,
+   "vars_seen": [
+    "a",
+    "b",
+    "g",
+    "gen"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "gen": "<function gen at 0x000001B4D81472E0>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "gen": "<function gen at 0x000001B4D81472E0>",
+      "g": "<generator object gen at 0x000001B4D81072A0>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "a": "0",
+      "b": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "a": "0",
+      "b": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "a": "0",
+      "b": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "a": "1",
+      "b": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "a": "1",
+      "b": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "a": "1",
+      "b": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "a": "1",
+      "b": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "a": "1",
+      "b": "2"
+     },
+     "out": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m5.html",
+   "index": 1,
+   "title": "闭包：函数出厂时自带行李",
+   "code": [
+    "def make_adder(n):",
+    "    def add(x):",
+    "        return x + n",
+    "    return add",
+    "add5 = make_adder(5)",
+    "add9 = make_adder(9)",
+    "print(add5(10), add9(10))"
+   ],
+   "real_stdout": [
+    "15 19"
+   ],
+   "hand_last_out": [
+    "15 19"
+   ],
+   "trace_events": 10,
+   "hand_steps": 5,
+   "vars_seen": [
+    "add",
+    "add5",
+    "add9",
+    "make_adder",
+    "n",
+    "x"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "make_adder": "<function make_adder at 0x000001B4D81479C0>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "n": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "5",
+      "add": "<function make_adder.<locals>.add at 0x000001B4D8147A60>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "make_adder": "<function make_adder at 0x000001B4D81479C0>",
+      "add5": "<function make_adder.<locals>.add at 0x000001B4D8147A60>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "n": "9"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "9",
+      "add": "<function make_adder.<locals>.add at 0x000001B4D8147B00>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "make_adder": "<function make_adder at 0x000001B4D81479C0>",
+      "add5": "<function make_adder.<locals>.add at 0x000001B4D8147A60>",
+      "add9": "<function make_adder.<locals>.add at 0x000001B4D8147B00>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "x": "10",
+      "n": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "x": "10",
+      "n": "9"
+     },
+     "out": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m5.html",
+   "index": 2,
+   "title": "装饰器：@shout 套上之后调用发生什么",
+   "code": [
+    "def shout(func):",
+    "    def wrapper(s):",
+    "        return func(s).upper() + \"!\"",
+    "    return wrapper",
+    "@shout",
+    "def greet(name):",
+    "    return \"hi, \" + name",
+    "print(greet(\"bob\"))"
+   ],
+   "real_stdout": [
+    "HI, BOB!"
+   ],
+   "hand_last_out": [
+    "HI, BOB!"
+   ],
+   "trace_events": 10,
+   "hand_steps": 5,
+   "vars_seen": [
+    "func",
+    "greet",
+    "name",
+    "s",
+    "shout",
+    "wrapper"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "shout": "<function shout at 0x000001B4D8147C40>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "shout": "<function shout at 0x000001B4D8147C40>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "shout": "<function shout at 0x000001B4D8147C40>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "func": "<function greet at 0x000001B4D8147CE0>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "func": "<function greet at 0x000001B4D8147CE0>",
+      "wrapper": "<function shout.<locals>.wrapper at 0x000001B4D8147D80>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "shout": "<function shout at 0x000001B4D8147C40>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "shout": "<function shout at 0x000001B4D8147C40>",
+      "greet": "<function shout.<locals>.wrapper at 0x000001B4D8147D80>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "s": "'bob'",
+      "func": "<function greet at 0x000001B4D8147CE0>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "name": "'bob'"
+     },
+     "out": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m5.html",
+   "index": 3,
+   "title": "房卡原理：进门、干活、出门",
+   "code": [
+    "class Tag:",
+    "    def __enter__(self):",
+    "        print(\"<html>\")",
+    "        return self",
+    "    def __exit__(self, *e):",
+    "        print(\"</html>\")",
+    "with Tag():",
+    "    print(\"内容\")"
+   ],
+   "real_stdout": [
+    "<html>",
+    "内容",
+    "</html>"
+   ],
+   "hand_last_out": [
+    "<html>",
+    "内容",
+    "</html>"
+   ],
+   "trace_events": 10,
+   "hand_steps": 5,
+   "vars_seen": [
+    "Tag",
+    "e",
+    "self"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "Tag": "<class '__main__.Tag'>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "self": "<__main__.Tag object at 0x000001B4D8057380>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "self": "<__main__.Tag object at 0x000001B4D8057380>"
+     },
+     "out": [
+      "<html>"
+     ],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "Tag": "<class '__main__.Tag'>"
+     },
+     "out": [
+      "<html>"
+     ],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "Tag": "<class '__main__.Tag'>"
+     },
+     "out": [
+      "<html>",
+      "内容"
+     ],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "self": "<__main__.Tag object at 0x000001B4D8057380>",
+      "e": "(None, None, None)"
+     },
+     "out": [
+      "<html>",
+      "内容"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m6.html",
+   "index": 0,
+   "title": "@dataclass：一行声明，三件套全白送",
+   "code": [
+    "from dataclasses import dataclass",
+    "@dataclass",
+    "class Point:",
+    "    x: int = 0",
+    "    y: int = 0",
+    "p = Point(3, 4)",
+    "print(p)",
+    "print(p == Point(3, 4))"
+   ],
+   "real_stdout": [
+    "Point(x=3, y=4)",
+    "True"
+   ],
+   "hand_last_out": [
+    "Point(x=3, y=4)",
+    "True"
+   ],
+   "trace_events": 11,
+   "hand_steps": 5,
+   "vars_seen": [
+    "Point",
+    "dataclass",
+    "p",
+    "x"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "dataclass": "<function dataclass at 0x000001B4D8AECF40>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "dataclass": "<function dataclass at 0x000001B4D8AECF40>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "x": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "dataclass": "<function dataclass at 0x000001B4D8AECF40>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "dataclass": "<function dataclass at 0x000001B4D8AECF40>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "dataclass": "<function dataclass at 0x000001B4D8AECF40>",
+      "Point": "<class '__main__.Point'>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "dataclass": "<function dataclass at 0x000001B4D8AECF40>",
+      "Point": "<class '__main__.Point'>",
+      "p": "Point(x=3, y=4)"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "dataclass": "<function dataclass at 0x000001B4D8AECF40>",
+      "Point": "<class '__main__.Point'>",
+      "p": "Point(x=3, y=4)"
+     },
+     "out": [
+      "Point(x=3, y=4)"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m6.html",
+   "index": 1,
+   "title": "枚举全家桶：product（可重复）vs combinations（不重复）",
+   "code": [
+    "from itertools import product, combinations",
+    "print(list(product(\"ab\", repeat=2)))",
+    "print(list(combinations(\"abc\", 2)))"
+   ],
+   "real_stdout": [
+    "[('a', 'a'), ('a', 'b'), ('b', 'a'), ('b', 'b')]",
+    "[('a', 'b'), ('a', 'c'), ('b', 'c')]"
+   ],
+   "hand_last_out": [
+    "[('a', 'a'), ('a', 'b'), ('b', 'a'), ('b', 'b')]",
+    "[('a', 'b'), ('a', 'c'), ('b', 'c')]"
+   ],
+   "trace_events": 3,
+   "hand_steps": 3,
+   "vars_seen": [
+    "combinations",
+    "product"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "product": "<class 'itertools.product'>",
+      "combinations": "<class 'itertools.combinations'>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "product": "<class 'itertools.product'>",
+      "combinations": "<class 'itertools.combinations'>"
+     },
+     "out": [
+      "[('a', 'a'), ('a', 'b'), ('b', 'a'), ('b', 'b')]"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m6.html",
+   "index": 2,
+   "title": "lru_cache：算过的题贴墙上，再问直接撕",
+   "code": [
+    "from functools import lru_cache",
+    "@lru_cache(maxsize=None)",
+    "def fib(n):",
+    "    if n < 2: return n",
+    "    return fib(n - 1) + fib(n - 2)",
+    "print(fib(4))",
+    "print(fib(4))",
+    "print(fib.cache_info())"
+   ],
+   "real_stdout": [
+    "3",
+    "3",
+    "CacheInfo(hits=3, misses=5, maxsize=None, currsize=5)"
+   ],
+   "hand_last_out": [
+    "3",
+    "3",
+    "CacheInfo(hits=3, misses=5, maxsize=None, currsize=5)"
+   ],
+   "trace_events": 16,
+   "hand_steps": 6,
+   "vars_seen": [
+    "fib",
+    "lru_cache",
+    "n"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "lru_cache": "<function lru_cache at 0x000001B4D7B41A80>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "lru_cache": "<function lru_cache at 0x000001B4D7B41A80>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "lru_cache": "<function lru_cache at 0x000001B4D7B41A80>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "lru_cache": "<function lru_cache at 0x000001B4D7B41A80>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "lru_cache": "<function lru_cache at 0x000001B4D7B41A80>",
+      "fib": "<functools._lru_cache_wrapper object at 0x000001B4D817D900>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "lru_cache": "<function lru_cache at 0x000001B4D7B41A80>",
+      "fib": "<functools._lru_cache_wrapper object at 0x000001B4D817D900>"
+     },
+     "out": [
+      "3"
+     ],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "lru_cache": "<function lru_cache at 0x000001B4D7B41A80>",
+      "fib": "<functools._lru_cache_wrapper object at 0x000001B4D817D900>"
+     },
+     "out": [
+      "3",
+      "3"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m6.html",
+   "index": 3,
+   "title": "实例 ← 类 ← 元类：三层套娃",
+   "code": [
+    "class Dog:",
+    "    sound = \"汪\"",
+    "print(type(Dog))",
+    "d = Dog()",
+    "print(type(d))",
+    "print(type(int))"
+   ],
+   "real_stdout": [
+    "<class 'type'>",
+    "<class '__main__.Dog'>",
+    "<class 'type'>"
+   ],
+   "hand_last_out": [
+    "<class 'type'>",
+    "<class '__main__.Dog'>",
+    "<class 'type'>"
+   ],
+   "trace_events": 7,
+   "hand_steps": 5,
+   "vars_seen": [
+    "Dog",
+    "d"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "Dog": "<class '__main__.Dog'>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "Dog": "<class '__main__.Dog'>"
+     },
+     "out": [
+      "<class 'type'>"
+     ],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "Dog": "<class '__main__.Dog'>",
+      "d": "<__main__.Dog object at 0x000001B4D8A1EE40>"
+     },
+     "out": [
+      "<class 'type'>"
+     ],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "Dog": "<class '__main__.Dog'>",
+      "d": "<__main__.Dog object at 0x000001B4D8A1EE40>"
+     },
+     "out": [
+      "<class 'type'>",
+      "<class '__main__.Dog'>"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m7.html",
+   "index": 0,
+   "title": "栈实战：括号是怎么被「接住」的",
+   "code": [
+    "s = \"([{}])\"",
+    "stack = []",
+    "pairs = {')': '(', ']': '[', '}': '{'}",
+    "for ch in s:",
+    "    if ch in \"([{\":",
+    "        stack.append(ch)",
+    "    elif stack and stack[-1] == pairs[ch]:",
+    "        stack.pop()",
+    "print(stack)",
+    "print(len(stack) == 0)"
+   ],
+   "real_stdout": [
+    "[]",
+    "True"
+   ],
+   "hand_last_out": [
+    "[]",
+    "True"
+   ],
+   "trace_events": 27,
+   "hand_steps": 6,
+   "vars_seen": [
+    "ch",
+    "pairs",
+    "s",
+    "stack"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "s": "'([{}])'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "[]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "[]",
+      "pairs": "{')': '(', ']': '[', '}': '{'}"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "[]",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "'('"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "[]",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "'('"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "['(']",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "'('"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "['(']",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "'['"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "['(']",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "'['"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "['(', '[']",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "'['"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "['(', '[']",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "'{'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "['(', '[']",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "'{'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "['(', '[', '{']",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "'{'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "['(', '[', '{']",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "'}'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "['(', '[', '{']",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "'}'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "['(', '[', '{']",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "'}'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "['(', '[']",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "'}'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "['(', '[']",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "']'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "['(', '[']",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "']'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "['(', '[']",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "']'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "['(']",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "']'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "['(']",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "')'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "['(']",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "')'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "['(']",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "')'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "[]",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "')'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 8,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "[]",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "')'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 9,
+     "vars": {
+      "s": "'([{}])'",
+      "stack": "[]",
+      "pairs": "{')': '(', ']': '[', '}': '{'}",
+      "ch": "')'"
+     },
+     "out": [
+      "[]"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m7.html",
+   "index": 1,
+   "title": "最小堆：push 四个数，堆顶一直是最小值",
+   "code": [
+    "import heapq",
+    "h = []",
+    "for x in [5, 2, 9, 1]:",
+    "    heapq.heappush(h, x)",
+    "print(h)",
+    "print(heapq.heappop(h))",
+    "print(heapq.nlargest(2, h))"
+   ],
+   "real_stdout": [
+    "[1, 2, 9, 5]",
+    "1",
+    "[9, 5]"
+   ],
+   "hand_last_out": [
+    "[1, 2, 9, 5]",
+    "1",
+    "[9, 5]"
+   ],
+   "trace_events": 14,
+   "hand_steps": 5,
+   "vars_seen": [
+    "h",
+    "heapq",
+    "x"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "heapq": "<module 'heapq' from 'C:\\\\Users\\\\32142\\\\.workbuddy\\\\binaries\\\\python\\\\versions\\\\3.13.12\\\\Lib\\\\heapq.py'>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "heapq": "<module 'heapq' from 'C:\\\\Users\\\\32142\\\\.workbuddy\\\\binaries\\\\python\\\\versions\\\\3.13.12\\\\Lib\\\\heapq.py'>",
+      "h": "[]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "heapq": "<module 'heapq' from 'C:\\\\Users\\\\32142\\\\.workbuddy\\\\binaries\\\\python\\\\versions\\\\3.13.12\\\\Lib\\\\heapq.py'>",
+      "h": "[]",
+      "x": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "heapq": "<module 'heapq' from 'C:\\\\Users\\\\32142\\\\.workbuddy\\\\binaries\\\\python\\\\versions\\\\3.13.12\\\\Lib\\\\heapq.py'>",
+      "h": "[5]",
+      "x": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "heapq": "<module 'heapq' from 'C:\\\\Users\\\\32142\\\\.workbuddy\\\\binaries\\\\python\\\\versions\\\\3.13.12\\\\Lib\\\\heapq.py'>",
+      "h": "[5]",
+      "x": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "heapq": "<module 'heapq' from 'C:\\\\Users\\\\32142\\\\.workbuddy\\\\binaries\\\\python\\\\versions\\\\3.13.12\\\\Lib\\\\heapq.py'>",
+      "h": "[2, 5]",
+      "x": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "heapq": "<module 'heapq' from 'C:\\\\Users\\\\32142\\\\.workbuddy\\\\binaries\\\\python\\\\versions\\\\3.13.12\\\\Lib\\\\heapq.py'>",
+      "h": "[2, 5]",
+      "x": "9"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "heapq": "<module 'heapq' from 'C:\\\\Users\\\\32142\\\\.workbuddy\\\\binaries\\\\python\\\\versions\\\\3.13.12\\\\Lib\\\\heapq.py'>",
+      "h": "[2, 5, 9]",
+      "x": "9"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "heapq": "<module 'heapq' from 'C:\\\\Users\\\\32142\\\\.workbuddy\\\\binaries\\\\python\\\\versions\\\\3.13.12\\\\Lib\\\\heapq.py'>",
+      "h": "[2, 5, 9]",
+      "x": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "heapq": "<module 'heapq' from 'C:\\\\Users\\\\32142\\\\.workbuddy\\\\binaries\\\\python\\\\versions\\\\3.13.12\\\\Lib\\\\heapq.py'>",
+      "h": "[1, 2, 9, 5]",
+      "x": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "heapq": "<module 'heapq' from 'C:\\\\Users\\\\32142\\\\.workbuddy\\\\binaries\\\\python\\\\versions\\\\3.13.12\\\\Lib\\\\heapq.py'>",
+      "h": "[1, 2, 9, 5]",
+      "x": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "heapq": "<module 'heapq' from 'C:\\\\Users\\\\32142\\\\.workbuddy\\\\binaries\\\\python\\\\versions\\\\3.13.12\\\\Lib\\\\heapq.py'>",
+      "h": "[1, 2, 9, 5]",
+      "x": "1"
+     },
+     "out": [
+      "[1, 2, 9, 5]"
+     ],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "heapq": "<module 'heapq' from 'C:\\\\Users\\\\32142\\\\.workbuddy\\\\binaries\\\\python\\\\versions\\\\3.13.12\\\\Lib\\\\heapq.py'>",
+      "h": "[2, 5, 9]",
+      "x": "1"
+     },
+     "out": [
+      "[1, 2, 9, 5]",
+      "1"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m7.html",
+   "index": 2,
+   "title": "并查集：三次合并之后谁和谁连通",
+   "code": [
+    "parent = list(range(6))",
+    "def find(x):",
+    "    while parent[x] != x:",
+    "        parent[x] = parent[parent[x]]",
+    "        x = parent[x]",
+    "    return x",
+    "def union(a, b):",
+    "    ra, rb = find(a), find(b)",
+    "    if ra != rb:",
+    "        parent[rb] = ra",
+    "union(1, 2)",
+    "union(2, 3)",
+    "print(find(1) == find(3))",
+    "print(parent)"
+   ],
+   "real_stdout": [
+    "True",
+    "[0, 1, 1, 1, 4, 5]"
+   ],
+   "hand_last_out": [
+    "True",
+    "[0, 1, 1, 1, 4, 5]"
+   ],
+   "trace_events": 31,
+   "hand_steps": 6,
+   "vars_seen": [
+    "a",
+    "b",
+    "find",
+    "parent",
+    "ra",
+    "rb",
+    "union",
+    "x"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "parent": "[0, 1, 2, 3, 4, 5]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "parent": "[0, 1, 2, 3, 4, 5]",
+      "find": "<function find at 0x000001B4D8AEEF20>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 10,
+     "vars": {
+      "parent": "[0, 1, 2, 3, 4, 5]",
+      "find": "<function find at 0x000001B4D8AEEF20>",
+      "union": "<function union at 0x000001B4D8AEEFC0>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "a": "1",
+      "b": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "x": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "x": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "x": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "x": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 8,
+     "vars": {
+      "a": "1",
+      "b": "2",
+      "ra": "1",
+      "rb": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 9,
+     "vars": {
+      "a": "1",
+      "b": "2",
+      "ra": "1",
+      "rb": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 11,
+     "vars": {
+      "parent": "[0, 1, 1, 3, 4, 5]",
+      "find": "<function find at 0x000001B4D8AEEF20>",
+      "union": "<function union at 0x000001B4D8AEEFC0>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "a": "2",
+      "b": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "x": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "x": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "x": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "x": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "x": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "x": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "x": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 8,
+     "vars": {
+      "a": "2",
+      "b": "3",
+      "ra": "1",
+      "rb": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 9,
+     "vars": {
+      "a": "2",
+      "b": "3",
+      "ra": "1",
+      "rb": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 12,
+     "vars": {
+      "parent": "[0, 1, 1, 1, 4, 5]",
+      "find": "<function find at 0x000001B4D8AEEF20>",
+      "union": "<function union at 0x000001B4D8AEEFC0>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "x": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "x": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "x": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "x": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "x": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "x": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "x": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 13,
+     "vars": {
+      "parent": "[0, 1, 1, 1, 4, 5]",
+      "find": "<function find at 0x000001B4D8AEEF20>",
+      "union": "<function union at 0x000001B4D8AEEFC0>"
+     },
+     "out": [
+      "True"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m7.html",
+   "index": 3,
+   "title": "Counter：一行搞定频次统计",
+   "code": [
+    "from collections import Counter",
+    "s = \"abracadabra\"",
+    "c = Counter(s)",
+    "print(c['a'])",
+    "print(c['z'])",
+    "print(c.most_common(2))"
+   ],
+   "real_stdout": [
+    "5",
+    "0",
+    "[('a', 5), ('b', 2)]"
+   ],
+   "hand_last_out": [
+    "5",
+    "0",
+    "[('a', 5), ('b', 2)]"
+   ],
+   "trace_events": 6,
+   "hand_steps": 5,
+   "vars_seen": [
+    "Counter",
+    "c",
+    "s"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "Counter": "<class 'collections.Counter'>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "Counter": "<class 'collections.Counter'>",
+      "s": "'abracadabra'"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "Counter": "<class 'collections.Counter'>",
+      "s": "'abracadabra'",
+      "c": "Counter({'a': 5, 'b': 2, 'r': 2, 'c': 1, 'd': 1})"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "Counter": "<class 'collections.Counter'>",
+      "s": "'abracadabra'",
+      "c": "Counter({'a': 5, 'b': 2, 'r': 2, 'c': 1, 'd': 1})"
+     },
+     "out": [
+      "5"
+     ],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "Counter": "<class 'collections.Counter'>",
+      "s": "'abracadabra'",
+      "c": "Counter({'a': 5, 'b': 2, 'r': 2, 'c': 1, 'd': 1})"
+     },
+     "out": [
+      "5",
+      "0"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m8.html",
+   "index": 1,
+   "title": "滑动窗口：长度为 3 的窗口往右挪",
+   "code": [
+    "nums = [2, 1, 5, 1, 3, 2]",
+    "k = 3",
+    "cur = sum(nums[:k])",
+    "best = cur",
+    "for i in range(k, len(nums)):",
+    "    cur += nums[i] - nums[i - k]",
+    "    best = max(best, cur)",
+    "print(cur)",
+    "print(best)"
+   ],
+   "real_stdout": [
+    "6",
+    "9"
+   ],
+   "hand_last_out": [
+    "6",
+    "9"
+   ],
+   "trace_events": 16,
+   "hand_steps": 7,
+   "vars_seen": [
+    "best",
+    "cur",
+    "i",
+    "k",
+    "nums"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "nums": "[2, 1, 5, 1, 3, 2]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "nums": "[2, 1, 5, 1, 3, 2]",
+      "k": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[2, 1, 5, 1, 3, 2]",
+      "k": "3",
+      "cur": "8"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[2, 1, 5, 1, 3, 2]",
+      "k": "3",
+      "cur": "8",
+      "best": "8"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "nums": "[2, 1, 5, 1, 3, 2]",
+      "k": "3",
+      "cur": "8",
+      "best": "8",
+      "i": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "nums": "[2, 1, 5, 1, 3, 2]",
+      "k": "3",
+      "cur": "7",
+      "best": "8",
+      "i": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[2, 1, 5, 1, 3, 2]",
+      "k": "3",
+      "cur": "7",
+      "best": "8",
+      "i": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "nums": "[2, 1, 5, 1, 3, 2]",
+      "k": "3",
+      "cur": "7",
+      "best": "8",
+      "i": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "nums": "[2, 1, 5, 1, 3, 2]",
+      "k": "3",
+      "cur": "9",
+      "best": "8",
+      "i": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[2, 1, 5, 1, 3, 2]",
+      "k": "3",
+      "cur": "9",
+      "best": "9",
+      "i": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "nums": "[2, 1, 5, 1, 3, 2]",
+      "k": "3",
+      "cur": "9",
+      "best": "9",
+      "i": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "nums": "[2, 1, 5, 1, 3, 2]",
+      "k": "3",
+      "cur": "6",
+      "best": "9",
+      "i": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[2, 1, 5, 1, 3, 2]",
+      "k": "3",
+      "cur": "6",
+      "best": "9",
+      "i": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "nums": "[2, 1, 5, 1, 3, 2]",
+      "k": "3",
+      "cur": "6",
+      "best": "9",
+      "i": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 8,
+     "vars": {
+      "nums": "[2, 1, 5, 1, 3, 2]",
+      "k": "3",
+      "cur": "6",
+      "best": "9",
+      "i": "5"
+     },
+     "out": [
+      "6"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m8.html",
+   "index": 2,
+   "title": "前缀和：区间 [l, r] 为什么只要一次减法",
+   "code": [
+    "nums = [1, 2, 3, 4, 5]",
+    "pre = [0]",
+    "for x in nums:",
+    "    pre.append(pre[-1] + x)",
+    "print(pre)",
+    "print(pre[3] - pre[1])",
+    "print(pre[5] - pre[2])"
+   ],
+   "real_stdout": [
+    "[0, 1, 3, 6, 10, 15]",
+    "5",
+    "12"
+   ],
+   "hand_last_out": [
+    "[0, 1, 3, 6, 10, 15]",
+    "5",
+    "12"
+   ],
+   "trace_events": 16,
+   "hand_steps": 5,
+   "vars_seen": [
+    "nums",
+    "pre",
+    "x"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "nums": "[1, 2, 3, 4, 5]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "nums": "[1, 2, 3, 4, 5]",
+      "pre": "[0]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[1, 2, 3, 4, 5]",
+      "pre": "[0]",
+      "x": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "nums": "[1, 2, 3, 4, 5]",
+      "pre": "[0, 1]",
+      "x": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[1, 2, 3, 4, 5]",
+      "pre": "[0, 1]",
+      "x": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "nums": "[1, 2, 3, 4, 5]",
+      "pre": "[0, 1, 3]",
+      "x": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[1, 2, 3, 4, 5]",
+      "pre": "[0, 1, 3]",
+      "x": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "nums": "[1, 2, 3, 4, 5]",
+      "pre": "[0, 1, 3, 6]",
+      "x": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[1, 2, 3, 4, 5]",
+      "pre": "[0, 1, 3, 6]",
+      "x": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "nums": "[1, 2, 3, 4, 5]",
+      "pre": "[0, 1, 3, 6, 10]",
+      "x": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[1, 2, 3, 4, 5]",
+      "pre": "[0, 1, 3, 6, 10]",
+      "x": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "nums": "[1, 2, 3, 4, 5]",
+      "pre": "[0, 1, 3, 6, 10, 15]",
+      "x": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[1, 2, 3, 4, 5]",
+      "pre": "[0, 1, 3, 6, 10, 15]",
+      "x": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "nums": "[1, 2, 3, 4, 5]",
+      "pre": "[0, 1, 3, 6, 10, 15]",
+      "x": "5"
+     },
+     "out": [
+      "[0, 1, 3, 6, 10, 15]"
+     ],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "nums": "[1, 2, 3, 4, 5]",
+      "pre": "[0, 1, 3, 6, 10, 15]",
+      "x": "5"
+     },
+     "out": [
+      "[0, 1, 3, 6, 10, 15]",
+      "5"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m8.html",
+   "index": 3,
+   "title": "动态规划：dp 表是怎么被填出来的",
+   "code": [
+    "n = 6",
+    "dp = [0] * (n + 1)",
+    "dp[0] = 1",
+    "dp[1] = 1",
+    "for i in range(2, n + 1):",
+    "    dp[i] = dp[i - 1] + dp[i - 2]",
+    "print(dp)",
+    "print(dp[n])"
+   ],
+   "real_stdout": [
+    "[1, 1, 2, 3, 5, 8, 13]",
+    "13"
+   ],
+   "hand_last_out": [
+    "[1, 1, 2, 3, 5, 8, 13]",
+    "13"
+   ],
+   "trace_events": 17,
+   "hand_steps": 5,
+   "vars_seen": [
+    "dp",
+    "i",
+    "n"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "n": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "n": "6",
+      "dp": "[0, 0, 0, 0, 0, 0, 0]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "6",
+      "dp": "[1, 0, 0, 0, 0, 0, 0]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "6",
+      "dp": "[1, 1, 0, 0, 0, 0, 0]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "n": "6",
+      "dp": "[1, 1, 0, 0, 0, 0, 0]",
+      "i": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "6",
+      "dp": "[1, 1, 2, 0, 0, 0, 0]",
+      "i": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "n": "6",
+      "dp": "[1, 1, 2, 0, 0, 0, 0]",
+      "i": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "6",
+      "dp": "[1, 1, 2, 3, 0, 0, 0]",
+      "i": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "n": "6",
+      "dp": "[1, 1, 2, 3, 0, 0, 0]",
+      "i": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "6",
+      "dp": "[1, 1, 2, 3, 5, 0, 0]",
+      "i": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "n": "6",
+      "dp": "[1, 1, 2, 3, 5, 0, 0]",
+      "i": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "6",
+      "dp": "[1, 1, 2, 3, 5, 8, 0]",
+      "i": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "n": "6",
+      "dp": "[1, 1, 2, 3, 5, 8, 0]",
+      "i": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "6",
+      "dp": "[1, 1, 2, 3, 5, 8, 13]",
+      "i": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "n": "6",
+      "dp": "[1, 1, 2, 3, 5, 8, 13]",
+      "i": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "n": "6",
+      "dp": "[1, 1, 2, 3, 5, 8, 13]",
+      "i": "6"
+     },
+     "out": [
+      "[1, 1, 2, 3, 5, 8, 13]"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m9.html",
+   "index": 0,
+   "title": "复杂度直觉：O(n²) 与 O(n) 的实际次数",
+   "code": [
+    "n = 8",
+    "a = 0",
+    "for i in range(n):",
+    "    for j in range(n):",
+    "        a += 1",
+    "b = 0",
+    "for i in range(n):",
+    "    b += 1",
+    "print(a)",
+    "print(b)"
+   ],
+   "real_stdout": [
+    "64",
+    "8"
+   ],
+   "hand_last_out": [
+    "64",
+    "8"
+   ],
+   "trace_events": 167,
+   "hand_steps": 5,
+   "vars_seen": [
+    "a",
+    "b",
+    "i",
+    "j",
+    "n"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "n": "8"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "n": "8",
+      "a": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "0",
+      "i": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "0",
+      "i": "0",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "1",
+      "i": "0",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "1",
+      "i": "0",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "2",
+      "i": "0",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "2",
+      "i": "0",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "3",
+      "i": "0",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "3",
+      "i": "0",
+      "j": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "4",
+      "i": "0",
+      "j": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "4",
+      "i": "0",
+      "j": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "5",
+      "i": "0",
+      "j": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "5",
+      "i": "0",
+      "j": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "6",
+      "i": "0",
+      "j": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "6",
+      "i": "0",
+      "j": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "7",
+      "i": "0",
+      "j": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "7",
+      "i": "0",
+      "j": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "8",
+      "i": "0",
+      "j": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "n": "8",
+      "a": "8",
+      "i": "0",
+      "j": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "8",
+      "i": "1",
+      "j": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "8",
+      "i": "1",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "9",
+      "i": "1",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "9",
+      "i": "1",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "10",
+      "i": "1",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "10",
+      "i": "1",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "11",
+      "i": "1",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "11",
+      "i": "1",
+      "j": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "12",
+      "i": "1",
+      "j": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "12",
+      "i": "1",
+      "j": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "13",
+      "i": "1",
+      "j": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "13",
+      "i": "1",
+      "j": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "14",
+      "i": "1",
+      "j": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "14",
+      "i": "1",
+      "j": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "15",
+      "i": "1",
+      "j": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "15",
+      "i": "1",
+      "j": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "16",
+      "i": "1",
+      "j": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "n": "8",
+      "a": "16",
+      "i": "1",
+      "j": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "16",
+      "i": "2",
+      "j": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "16",
+      "i": "2",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "17",
+      "i": "2",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "17",
+      "i": "2",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "18",
+      "i": "2",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "18",
+      "i": "2",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "19",
+      "i": "2",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "19",
+      "i": "2",
+      "j": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "20",
+      "i": "2",
+      "j": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "20",
+      "i": "2",
+      "j": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "21",
+      "i": "2",
+      "j": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "21",
+      "i": "2",
+      "j": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "22",
+      "i": "2",
+      "j": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "22",
+      "i": "2",
+      "j": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "23",
+      "i": "2",
+      "j": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "23",
+      "i": "2",
+      "j": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "24",
+      "i": "2",
+      "j": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "n": "8",
+      "a": "24",
+      "i": "2",
+      "j": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "24",
+      "i": "3",
+      "j": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "24",
+      "i": "3",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "25",
+      "i": "3",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "25",
+      "i": "3",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "26",
+      "i": "3",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "26",
+      "i": "3",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "27",
+      "i": "3",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "27",
+      "i": "3",
+      "j": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "28",
+      "i": "3",
+      "j": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "28",
+      "i": "3",
+      "j": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "29",
+      "i": "3",
+      "j": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "29",
+      "i": "3",
+      "j": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "30",
+      "i": "3",
+      "j": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "30",
+      "i": "3",
+      "j": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "31",
+      "i": "3",
+      "j": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "31",
+      "i": "3",
+      "j": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "32",
+      "i": "3",
+      "j": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "n": "8",
+      "a": "32",
+      "i": "3",
+      "j": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "32",
+      "i": "4",
+      "j": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "32",
+      "i": "4",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "33",
+      "i": "4",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8",
+      "a": "33",
+      "i": "4",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "8",
+      "a": "34",
+      "i": "4",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m9.html",
+   "index": 1,
+   "title": "朴素幂 vs 快速幂：结果一样，路数完全不同",
+   "code": [
+    "def slow_power(a, b):",
+    "    r = 1",
+    "    for _ in range(b):",
+    "        r *= a",
+    "    return r",
+    "def fast_power(a, b):",
+    "    r = 1",
+    "    while b:",
+    "        if b & 1:",
+    "            r *= a",
+    "        a *= a",
+    "        b >>= 1",
+    "    return r",
+    "print(slow_power(2, 10))",
+    "print(fast_power(2, 10))"
+   ],
+   "real_stdout": [
+    "1024",
+    "1024"
+   ],
+   "hand_last_out": [
+    "1024",
+    "1024"
+   ],
+   "trace_events": 48,
+   "hand_steps": 5,
+   "vars_seen": [
+    "_",
+    "a",
+    "b",
+    "fast_power",
+    "r",
+    "slow_power"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "slow_power": "<function slow_power at 0x000001B4D8147E20>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 13,
+     "vars": {
+      "slow_power": "<function slow_power at 0x000001B4D8147E20>",
+      "fast_power": "<function fast_power at 0x000001B4D8AEF1A0>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "a": "2",
+      "b": "10"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "1",
+      "_": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "2",
+      "_": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "2",
+      "_": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "4",
+      "_": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "4",
+      "_": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "8",
+      "_": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "8",
+      "_": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "16",
+      "_": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "16",
+      "_": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "32",
+      "_": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "32",
+      "_": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "64",
+      "_": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "64",
+      "_": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "128",
+      "_": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "128",
+      "_": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "256",
+      "_": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "256",
+      "_": "8"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "512",
+      "_": "8"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "512",
+      "_": "9"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "1024",
+      "_": "9"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "1024",
+      "_": "9"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 14,
+     "vars": {
+      "slow_power": "<function slow_power at 0x000001B4D8147E20>",
+      "fast_power": "<function fast_power at 0x000001B4D8AEF1A0>"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "a": "2",
+      "b": "10"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "1"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 8,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "1"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 10,
+     "vars": {
+      "a": "2",
+      "b": "10",
+      "r": "1"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 11,
+     "vars": {
+      "a": "4",
+      "b": "10",
+      "r": "1"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "a": "4",
+      "b": "5",
+      "r": "1"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 8,
+     "vars": {
+      "a": "4",
+      "b": "5",
+      "r": "1"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 9,
+     "vars": {
+      "a": "4",
+      "b": "5",
+      "r": "1"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 10,
+     "vars": {
+      "a": "4",
+      "b": "5",
+      "r": "4"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 11,
+     "vars": {
+      "a": "16",
+      "b": "5",
+      "r": "4"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "a": "16",
+      "b": "2",
+      "r": "4"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 8,
+     "vars": {
+      "a": "16",
+      "b": "2",
+      "r": "4"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 10,
+     "vars": {
+      "a": "16",
+      "b": "2",
+      "r": "4"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 11,
+     "vars": {
+      "a": "256",
+      "b": "2",
+      "r": "4"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "a": "256",
+      "b": "1",
+      "r": "4"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 8,
+     "vars": {
+      "a": "256",
+      "b": "1",
+      "r": "4"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 9,
+     "vars": {
+      "a": "256",
+      "b": "1",
+      "r": "4"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 10,
+     "vars": {
+      "a": "256",
+      "b": "1",
+      "r": "1024"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 11,
+     "vars": {
+      "a": "65536",
+      "b": "1",
+      "r": "1024"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "a": "65536",
+      "b": "0",
+      "r": "1024"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    },
+    {
+     "line": 12,
+     "vars": {
+      "a": "65536",
+      "b": "0",
+      "r": "1024"
+     },
+     "out": [
+      "1024"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m9.html",
+   "index": 2,
+   "title": "列表推导：更短，也更快",
+   "code": [
+    "n = 6",
+    "out = []",
+    "for i in range(n):",
+    "    out.append(i * i)",
+    "comp = [i * i for i in range(n)]",
+    "print(out)",
+    "print(comp)",
+    "print(out == comp)"
+   ],
+   "real_stdout": [
+    "[0, 1, 4, 9, 16, 25]",
+    "[0, 1, 4, 9, 16, 25]",
+    "True"
+   ],
+   "hand_last_out": [
+    "[0, 1, 4, 9, 16, 25]",
+    "[0, 1, 4, 9, 16, 25]",
+    "True"
+   ],
+   "trace_events": 25,
+   "hand_steps": 6,
+   "vars_seen": [
+    "comp",
+    "i",
+    "n",
+    "out"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "n": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "n": "6",
+      "out": "[]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "6",
+      "out": "[]",
+      "i": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "n": "6",
+      "out": "[0]",
+      "i": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "6",
+      "out": "[0]",
+      "i": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "n": "6",
+      "out": "[0, 1]",
+      "i": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "6",
+      "out": "[0, 1]",
+      "i": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "n": "6",
+      "out": "[0, 1, 4]",
+      "i": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "6",
+      "out": "[0, 1, 4]",
+      "i": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "n": "6",
+      "out": "[0, 1, 4, 9]",
+      "i": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "6",
+      "out": "[0, 1, 4, 9]",
+      "i": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "n": "6",
+      "out": "[0, 1, 4, 9, 16]",
+      "i": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "n": "6",
+      "out": "[0, 1, 4, 9, 16]",
+      "i": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "n": "6",
+      "out": "[0, 1, 4, 9, 16, 25]",
+      "i": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "6",
+      "out": "[0, 1, 4, 9, 16, 25]",
+      "i": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "i": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "i": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "i": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "i": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "i": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "i": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "n": "6",
+      "out": "[0, 1, 4, 9, 16, 25]",
+      "i": "5",
+      "comp": "[0, 1, 4, 9, 16, 25]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "n": "6",
+      "out": "[0, 1, 4, 9, 16, 25]",
+      "i": "5",
+      "comp": "[0, 1, 4, 9, 16, 25]"
+     },
+     "out": [
+      "[0, 1, 4, 9, 16, 25]"
+     ],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "n": "6",
+      "out": "[0, 1, 4, 9, 16, 25]",
+      "i": "5",
+      "comp": "[0, 1, 4, 9, 16, 25]"
+     },
+     "out": [
+      "[0, 1, 4, 9, 16, 25]",
+      "[0, 1, 4, 9, 16, 25]"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m9.html",
+   "index": 3,
+   "title": "lru_cache：同一参数只算一次",
+   "code": [
+    "from functools import lru_cache",
+    "calls = [0]",
+    "@lru_cache(maxsize=None)",
+    "def fib(n):",
+    "    calls[0] += 1",
+    "    if n < 2:",
+    "        return n",
+    "    return fib(n - 1) + fib(n - 2)",
+    "print(fib(10))",
+    "print(calls[0])"
+   ],
+   "real_stdout": [
+    "55",
+    "11"
+   ],
+   "hand_last_out": [
+    "55",
+    "11"
+   ],
+   "trace_events": 41,
+   "hand_steps": 5,
+   "vars_seen": [
+    "calls",
+    "fib",
+    "lru_cache",
+    "n"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "lru_cache": "<function lru_cache at 0x000001B4D7B41A80>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "lru_cache": "<function lru_cache at 0x000001B4D7B41A80>",
+      "calls": "[0]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "lru_cache": "<function lru_cache at 0x000001B4D7B41A80>",
+      "calls": "[0]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "lru_cache": "<function lru_cache at 0x000001B4D7B41A80>",
+      "calls": "[0]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "lru_cache": "<function lru_cache at 0x000001B4D7B41A80>",
+      "calls": "[0]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 8,
+     "vars": {
+      "lru_cache": "<function lru_cache at 0x000001B4D7B41A80>",
+      "calls": "[0]",
+      "fib": "<functools._lru_cache_wrapper object at 0x000001B4D89C1170>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "10"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "n": "10"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "n": "10"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "9"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "n": "9"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "n": "9"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "8"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "n": "8"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "n": "8"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "n": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "n": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "n": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "n": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "n": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "n": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "n": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "n": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "n": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "n": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "n": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "n": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "n": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "n": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "n": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "n": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "n": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 9,
+     "vars": {
+      "lru_cache": "<function lru_cache at 0x000001B4D7B41A80>",
+      "calls": "[11]",
+      "fib": "<functools._lru_cache_wrapper object at 0x000001B4D89C1170>"
+     },
+     "out": [
+      "55"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m10.html",
+   "index": 0,
+   "title": "填空题实战：暴力枚举比手数靠谱",
+   "code": [
+    "total = 0",
+    "for i in range(1, 14):",
+    "    total += str(i).count('1')",
+    "print(total)",
+    "print(str(11).count('1'))"
+   ],
+   "real_stdout": [
+    "6",
+    "2"
+   ],
+   "hand_last_out": [
+    "6",
+    "2"
+   ],
+   "trace_events": 30,
+   "hand_steps": 4,
+   "vars_seen": [
+    "i",
+    "total"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "total": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "0",
+      "i": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "total": "1",
+      "i": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "1",
+      "i": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "total": "1",
+      "i": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "1",
+      "i": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "total": "1",
+      "i": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "1",
+      "i": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "total": "1",
+      "i": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "1",
+      "i": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "total": "1",
+      "i": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "1",
+      "i": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "total": "1",
+      "i": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "1",
+      "i": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "total": "1",
+      "i": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "1",
+      "i": "8"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "total": "1",
+      "i": "8"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "1",
+      "i": "9"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "total": "1",
+      "i": "9"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "1",
+      "i": "10"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "total": "2",
+      "i": "10"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "2",
+      "i": "11"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "total": "4",
+      "i": "11"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "4",
+      "i": "12"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "total": "5",
+      "i": "12"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "5",
+      "i": "13"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "total": "6",
+      "i": "13"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "total": "6",
+      "i": "13"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "total": "6",
+      "i": "13"
+     },
+     "out": [
+      "6"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m10.html",
+   "index": 1,
+   "title": "矩阵旋转：一行搞定顺时针 90°",
+   "code": [
+    "mat = [[1, 2], [3, 4]]",
+    "rot = [list(row) for row in zip(*mat[::-1])]",
+    "print(rot)",
+    "print(len(rot))"
+   ],
+   "real_stdout": [
+    "[[3, 1], [4, 2]]",
+    "2"
+   ],
+   "hand_last_out": [
+    "[[3, 1], [4, 2]]",
+    "2"
+   ],
+   "trace_events": 6,
+   "hand_steps": 4,
+   "vars_seen": [
+    "mat",
+    "rot",
+    "row"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "mat": "[[1, 2], [3, 4]]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "row": "(3, 1)"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "row": "(4, 2)"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "mat": "[[1, 2], [3, 4]]",
+      "rot": "[[3, 1], [4, 2]]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "mat": "[[1, 2], [3, 4]]",
+      "rot": "[[3, 1], [4, 2]]"
+     },
+     "out": [
+      "[[3, 1], [4, 2]]"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m10.html",
+   "index": 2,
+   "title": "数论三件套：标准库直接给答案",
+   "code": [
+    "import math",
+    "print(math.gcd(12, 18))",
+    "print(math.lcm(4, 6))",
+    "print(pow(2, 10, 1000))",
+    "print(pow(3, 5))"
+   ],
+   "real_stdout": [
+    "6",
+    "12",
+    "24",
+    "243"
+   ],
+   "hand_last_out": [
+    "6",
+    "12",
+    "24",
+    "243"
+   ],
+   "trace_events": 5,
+   "hand_steps": 5,
+   "vars_seen": [
+    "math"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "math": "<module 'math' (built-in)>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "math": "<module 'math' (built-in)>"
+     },
+     "out": [
+      "6"
+     ],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "math": "<module 'math' (built-in)>"
+     },
+     "out": [
+      "6",
+      "12"
+     ],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "math": "<module 'math' (built-in)>"
+     },
+     "out": [
+      "6",
+      "12",
+      "24"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m10.html",
+   "index": 3,
+   "title": "01 背包：倒序遍历容量时 dp 怎么变",
+   "code": [
+    "w = [2, 3, 4]",
+    "v = [3, 4, 5]",
+    "cap = 5",
+    "dp = [0] * (cap + 1)",
+    "for i in range(len(w)):",
+    "    for c in range(cap, w[i] - 1, -1):",
+    "        dp[c] = max(dp[c], dp[c - w[i]] + v[i])",
+    "print(dp)",
+    "print(dp[cap])"
+   ],
+   "real_stdout": [
+    "[0, 0, 3, 4, 5, 7]",
+    "7"
+   ],
+   "hand_last_out": [
+    "[0, 0, 3, 4, 5, 7]",
+    "7"
+   ],
+   "trace_events": 31,
+   "hand_steps": 4,
+   "vars_seen": [
+    "c",
+    "cap",
+    "dp",
+    "i",
+    "v",
+    "w"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "w": "[2, 3, 4]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 0, 0, 0, 0]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 0, 0, 0, 0]",
+      "i": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 0, 0, 0, 0]",
+      "i": "0",
+      "c": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 0, 0, 0, 3]",
+      "i": "0",
+      "c": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 0, 0, 0, 3]",
+      "i": "0",
+      "c": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 0, 0, 3, 3]",
+      "i": "0",
+      "c": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 0, 0, 3, 3]",
+      "i": "0",
+      "c": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 0, 3, 3, 3]",
+      "i": "0",
+      "c": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 0, 3, 3, 3]",
+      "i": "0",
+      "c": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 3, 3, 3, 3]",
+      "i": "0",
+      "c": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 3, 3, 3, 3]",
+      "i": "0",
+      "c": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 3, 3, 3, 3]",
+      "i": "1",
+      "c": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 3, 3, 3, 3]",
+      "i": "1",
+      "c": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 3, 3, 3, 7]",
+      "i": "1",
+      "c": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 3, 3, 3, 7]",
+      "i": "1",
+      "c": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 3, 3, 4, 7]",
+      "i": "1",
+      "c": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 3, 3, 4, 7]",
+      "i": "1",
+      "c": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 3, 4, 4, 7]",
+      "i": "1",
+      "c": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 3, 4, 4, 7]",
+      "i": "1",
+      "c": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 3, 4, 4, 7]",
+      "i": "2",
+      "c": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 3, 4, 4, 7]",
+      "i": "2",
+      "c": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 3, 4, 4, 7]",
+      "i": "2",
+      "c": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 3, 4, 4, 7]",
+      "i": "2",
+      "c": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 3, 4, 5, 7]",
+      "i": "2",
+      "c": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 3, 4, 5, 7]",
+      "i": "2",
+      "c": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 3, 4, 5, 7]",
+      "i": "2",
+      "c": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 8,
+     "vars": {
+      "w": "[2, 3, 4]",
+      "v": "[3, 4, 5]",
+      "cap": "5",
+      "dp": "[0, 0, 3, 4, 5, 7]",
+      "i": "2",
+      "c": "4"
+     },
+     "out": [
+      "[0, 0, 3, 4, 5, 7]"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m11.html",
+   "index": 0,
+   "title": "FizzBuzz：3 的倍数、5 的倍数、还是两者都是",
+   "code": [
+    "out = []",
+    "for i in range(1, 16):",
+    "    if i % 15 == 0:",
+    "        out.append('FizzBuzz')",
+    "    elif i % 3 == 0:",
+    "        out.append('Fizz')",
+    "    elif i % 5 == 0:",
+    "        out.append('Buzz')",
+    "    else:",
+    "        out.append(str(i))",
+    "print(out[:5])",
+    "print(len(out))"
+   ],
+   "real_stdout": [
+    "['1', '2', 'Fizz', '4', 'Buzz']",
+    "15"
+   ],
+   "hand_last_out": [
+    "['1', '2', 'Fizz', '4', 'Buzz']",
+    "15"
+   ],
+   "trace_events": 73,
+   "hand_steps": 4,
+   "vars_seen": [
+    "i",
+    "out"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "out": "[]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "out": "[]",
+      "i": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "out": "[]",
+      "i": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "out": "[]",
+      "i": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 9,
+     "vars": {
+      "out": "[]",
+      "i": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "out": "['1']",
+      "i": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "out": "['1']",
+      "i": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "out": "['1']",
+      "i": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "out": "['1']",
+      "i": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 9,
+     "vars": {
+      "out": "['1']",
+      "i": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "out": "['1', '2']",
+      "i": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "out": "['1', '2']",
+      "i": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "out": "['1', '2']",
+      "i": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "out": "['1', '2']",
+      "i": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "out": "['1', '2', 'Fizz']",
+      "i": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "out": "['1', '2', 'Fizz']",
+      "i": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "out": "['1', '2', 'Fizz']",
+      "i": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "out": "['1', '2', 'Fizz']",
+      "i": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 9,
+     "vars": {
+      "out": "['1', '2', 'Fizz']",
+      "i": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4']",
+      "i": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4']",
+      "i": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4']",
+      "i": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4']",
+      "i": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4']",
+      "i": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz']",
+      "i": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz']",
+      "i": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz']",
+      "i": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz']",
+      "i": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz']",
+      "i": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz']",
+      "i": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz']",
+      "i": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz']",
+      "i": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 9,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz']",
+      "i": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7']",
+      "i": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7']",
+      "i": "8"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7']",
+      "i": "8"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7']",
+      "i": "8"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 9,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7']",
+      "i": "8"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8']",
+      "i": "8"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8']",
+      "i": "9"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8']",
+      "i": "9"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8']",
+      "i": "9"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz']",
+      "i": "9"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz']",
+      "i": "10"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz']",
+      "i": "10"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz']",
+      "i": "10"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz']",
+      "i": "10"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz']",
+      "i": "10"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz']",
+      "i": "11"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz']",
+      "i": "11"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz']",
+      "i": "11"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 9,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz']",
+      "i": "11"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11']",
+      "i": "11"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11']",
+      "i": "12"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11']",
+      "i": "12"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11']",
+      "i": "12"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz']",
+      "i": "12"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz']",
+      "i": "13"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz']",
+      "i": "13"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz']",
+      "i": "13"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 9,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz']",
+      "i": "13"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13']",
+      "i": "13"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13']",
+      "i": "14"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13']",
+      "i": "14"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13']",
+      "i": "14"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 9,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13']",
+      "i": "14"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13', '14']",
+      "i": "14"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13', '14']",
+      "i": "15"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13', '14']",
+      "i": "15"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13', '14', 'FizzBuzz']",
+      "i": "15"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 10,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13', '14', 'FizzBuzz']",
+      "i": "15"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 11,
+     "vars": {
+      "out": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13', '14', 'FizzBuzz']",
+      "i": "15"
+     },
+     "out": [
+      "['1', '2', 'Fizz', '4', 'Buzz']"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m11.html",
+   "index": 1,
+   "title": "合并重叠区间：为什么必须先排序",
+   "code": [
+    "intervals = [[1, 3], [2, 6], [8, 10], [15, 18]]",
+    "intervals.sort()",
+    "merged = []",
+    "for a, b in intervals:",
+    "    if merged and a <= merged[-1][1]:",
+    "        merged[-1][1] = max(merged[-1][1], b)",
+    "    else:",
+    "        merged.append([a, b])",
+    "print(merged)",
+    "print(len(merged))"
+   ],
+   "real_stdout": [
+    "[[1, 6], [8, 10], [15, 18]]",
+    "3"
+   ],
+   "hand_last_out": [
+    "[[1, 6], [8, 10], [15, 18]]",
+    "3"
+   ],
+   "trace_events": 18,
+   "hand_steps": 4,
+   "vars_seen": [
+    "a",
+    "b",
+    "intervals",
+    "merged"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "intervals": "[[1, 3], [2, 6], [8, 10], [15, 18]]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "intervals": "[[1, 3], [2, 6], [8, 10], [15, 18]]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "intervals": "[[1, 3], [2, 6], [8, 10], [15, 18]]",
+      "merged": "[]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "intervals": "[[1, 3], [2, 6], [8, 10], [15, 18]]",
+      "merged": "[]",
+      "a": "1",
+      "b": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "intervals": "[[1, 3], [2, 6], [8, 10], [15, 18]]",
+      "merged": "[]",
+      "a": "1",
+      "b": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "intervals": "[[1, 3], [2, 6], [8, 10], [15, 18]]",
+      "merged": "[[1, 3]]",
+      "a": "1",
+      "b": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "intervals": "[[1, 3], [2, 6], [8, 10], [15, 18]]",
+      "merged": "[[1, 3]]",
+      "a": "2",
+      "b": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "intervals": "[[1, 3], [2, 6], [8, 10], [15, 18]]",
+      "merged": "[[1, 3]]",
+      "a": "2",
+      "b": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "intervals": "[[1, 3], [2, 6], [8, 10], [15, 18]]",
+      "merged": "[[1, 6]]",
+      "a": "2",
+      "b": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "intervals": "[[1, 3], [2, 6], [8, 10], [15, 18]]",
+      "merged": "[[1, 6]]",
+      "a": "8",
+      "b": "10"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "intervals": "[[1, 3], [2, 6], [8, 10], [15, 18]]",
+      "merged": "[[1, 6]]",
+      "a": "8",
+      "b": "10"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "intervals": "[[1, 3], [2, 6], [8, 10], [15, 18]]",
+      "merged": "[[1, 6], [8, 10]]",
+      "a": "8",
+      "b": "10"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "intervals": "[[1, 3], [2, 6], [8, 10], [15, 18]]",
+      "merged": "[[1, 6], [8, 10]]",
+      "a": "15",
+      "b": "18"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "intervals": "[[1, 3], [2, 6], [8, 10], [15, 18]]",
+      "merged": "[[1, 6], [8, 10]]",
+      "a": "15",
+      "b": "18"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "intervals": "[[1, 3], [2, 6], [8, 10], [15, 18]]",
+      "merged": "[[1, 6], [8, 10], [15, 18]]",
+      "a": "15",
+      "b": "18"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 8,
+     "vars": {
+      "intervals": "[[1, 3], [2, 6], [8, 10], [15, 18]]",
+      "merged": "[[1, 6], [8, 10], [15, 18]]",
+      "a": "15",
+      "b": "18"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 9,
+     "vars": {
+      "intervals": "[[1, 3], [2, 6], [8, 10], [15, 18]]",
+      "merged": "[[1, 6], [8, 10], [15, 18]]",
+      "a": "15",
+      "b": "18"
+     },
+     "out": [
+      "[[1, 6], [8, 10], [15, 18]]"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m11.html",
+   "index": 2,
+   "title": "最长递增子序列：每个位置回头看一遍",
+   "code": [
+    "nums = [10, 9, 2, 5, 3, 7, 101, 18]",
+    "dp = [1] * len(nums)",
+    "for i in range(len(nums)):",
+    "    for j in range(i):",
+    "        if nums[j] < nums[i]:",
+    "            dp[i] = max(dp[i], dp[j] + 1)",
+    "print(dp)",
+    "print(max(dp))"
+   ],
+   "real_stdout": [
+    "[1, 1, 1, 2, 2, 3, 4, 4]",
+    "4"
+   ],
+   "hand_last_out": [
+    "[1, 1, 1, 2, 2, 3, 4, 4]",
+    "4"
+   ],
+   "trace_events": 94,
+   "hand_steps": 4,
+   "vars_seen": [
+    "dp",
+    "i",
+    "j",
+    "nums"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 1, 1, 1, 1, 1]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 1, 1, 1, 1, 1]",
+      "i": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 1, 1, 1, 1, 1]",
+      "i": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 1, 1, 1, 1, 1]",
+      "i": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 1, 1, 1, 1, 1]",
+      "i": "1",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 1, 1, 1, 1, 1]",
+      "i": "1",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 1, 1, 1, 1, 1]",
+      "i": "1",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 1, 1, 1, 1, 1]",
+      "i": "2",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 1, 1, 1, 1, 1]",
+      "i": "2",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 1, 1, 1, 1, 1]",
+      "i": "2",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 1, 1, 1, 1, 1]",
+      "i": "2",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 1, 1, 1, 1, 1]",
+      "i": "2",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 1, 1, 1, 1, 1]",
+      "i": "2",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 1, 1, 1, 1, 1]",
+      "i": "3",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 1, 1, 1, 1, 1]",
+      "i": "3",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 1, 1, 1, 1, 1]",
+      "i": "3",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 1, 1, 1, 1, 1]",
+      "i": "3",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 1, 1, 1, 1, 1]",
+      "i": "3",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 1, 1, 1, 1, 1]",
+      "i": "3",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 1, 1, 1, 1, 1]",
+      "i": "3",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 1, 1, 1, 1]",
+      "i": "3",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 1, 1, 1, 1]",
+      "i": "3",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 1, 1, 1, 1]",
+      "i": "4",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 1, 1, 1, 1]",
+      "i": "4",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 1, 1, 1, 1]",
+      "i": "4",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 1, 1, 1, 1]",
+      "i": "4",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 1, 1, 1, 1]",
+      "i": "4",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 1, 1, 1, 1]",
+      "i": "4",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 1, 1, 1, 1]",
+      "i": "4",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 1, 1, 1]",
+      "i": "4",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 1, 1, 1]",
+      "i": "4",
+      "j": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 1, 1, 1]",
+      "i": "4",
+      "j": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 1, 1, 1]",
+      "i": "4",
+      "j": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 1, 1, 1]",
+      "i": "5",
+      "j": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 1, 1, 1]",
+      "i": "5",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 1, 1, 1]",
+      "i": "5",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 1, 1, 1]",
+      "i": "5",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 1, 1, 1]",
+      "i": "5",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 1, 1, 1]",
+      "i": "5",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 1, 1, 1]",
+      "i": "5",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 2, 1, 1]",
+      "i": "5",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 2, 1, 1]",
+      "i": "5",
+      "j": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 2, 1, 1]",
+      "i": "5",
+      "j": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 1, 1]",
+      "i": "5",
+      "j": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 1, 1]",
+      "i": "5",
+      "j": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 1, 1]",
+      "i": "5",
+      "j": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 1, 1]",
+      "i": "5",
+      "j": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 1, 1]",
+      "i": "5",
+      "j": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 1, 1]",
+      "i": "6",
+      "j": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 1, 1]",
+      "i": "6",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 1, 1]",
+      "i": "6",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 2, 1]",
+      "i": "6",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 2, 1]",
+      "i": "6",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 2, 1]",
+      "i": "6",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 2, 1]",
+      "i": "6",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 2, 1]",
+      "i": "6",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 2, 1]",
+      "i": "6",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 2, 1]",
+      "i": "6",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 2, 1]",
+      "i": "6",
+      "j": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 2, 1]",
+      "i": "6",
+      "j": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 3, 1]",
+      "i": "6",
+      "j": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 3, 1]",
+      "i": "6",
+      "j": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 3, 1]",
+      "i": "6",
+      "j": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 3, 1]",
+      "i": "6",
+      "j": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 3, 1]",
+      "i": "6",
+      "j": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 3, 1]",
+      "i": "6",
+      "j": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 4, 1]",
+      "i": "6",
+      "j": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 4, 1]",
+      "i": "6",
+      "j": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 4, 1]",
+      "i": "7",
+      "j": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 4, 1]",
+      "i": "7",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 4, 1]",
+      "i": "7",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 4, 2]",
+      "i": "7",
+      "j": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 4, 2]",
+      "i": "7",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 4, 2]",
+      "i": "7",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 4, 2]",
+      "i": "7",
+      "j": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 4, 2]",
+      "i": "7",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 4, 2]",
+      "i": "7",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+      "dp": "[1, 1, 1, 2, 2, 3, 4, 2]",
+      "i": "7",
+      "j": "2"
+     },
+     "out": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "m11.html",
+   "index": 3,
+   "title": "BFS 无权最短路：层数就是距离",
+   "code": [
+    "from collections import deque",
+    "n = 6",
+    "edges = [(0,1),(0,2),(1,3),(2,3),(3,4),(4,5)]",
+    "g = [[] for _ in range(n)]",
+    "for u, v in edges:",
+    "    g[u].append(v)",
+    "    g[v].append(u)",
+    "dist = [-1] * n",
+    "dist[0] = 0",
+    "q = deque([0])",
+    "while q:",
+    "    u = q.popleft()",
+    "    for v in g[u]:",
+    "        if dist[v] == -1:",
+    "            dist[v] = dist[u] + 1",
+    "            q.append(v)",
+    "print(dist)",
+    "print(dist[5])"
+   ],
+   "real_stdout": [
+    "[0, 1, 1, 2, 3, 4]",
+    "4"
+   ],
+   "hand_last_out": [
+    "[0, 1, 1, 2, 3, 4]",
+    "4"
+   ],
+   "trace_events": 87,
+   "hand_steps": 5,
+   "vars_seen": [
+    "_",
+    "deque",
+    "dist",
+    "edges",
+    "g",
+    "n",
+    "q",
+    "u",
+    "v"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "deque": "<class 'collections.deque'>"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "_": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "_": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "_": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "_": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "_": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "_": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[], [], [], [], [], []]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[], [], [], [], [], []]",
+      "u": "0",
+      "v": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1], [], [], [], [], []]",
+      "u": "0",
+      "v": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1], [0], [], [], [], []]",
+      "u": "0",
+      "v": "1"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1], [0], [], [], [], []]",
+      "u": "0",
+      "v": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0], [], [], [], []]",
+      "u": "0",
+      "v": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0], [0], [], [], []]",
+      "u": "0",
+      "v": "2"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0], [0], [], [], []]",
+      "u": "1",
+      "v": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0], [], [], []]",
+      "u": "1",
+      "v": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0], [1], [], []]",
+      "u": "1",
+      "v": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0], [1], [], []]",
+      "u": "2",
+      "v": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1], [], []]",
+      "u": "2",
+      "v": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2], [], []]",
+      "u": "2",
+      "v": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2], [], []]",
+      "u": "3",
+      "v": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [], []]",
+      "u": "3",
+      "v": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3], []]",
+      "u": "3",
+      "v": "4"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3], []]",
+      "u": "4",
+      "v": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], []]",
+      "u": "4",
+      "v": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "4",
+      "v": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 7,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "4",
+      "v": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 8,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "4",
+      "v": "5",
+      "dist": "[-1, -1, -1, -1, -1, -1]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 9,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "4",
+      "v": "5",
+      "dist": "[0, -1, -1, -1, -1, -1]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 10,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "4",
+      "v": "5",
+      "dist": "[0, -1, -1, -1, -1, -1]",
+      "q": "deque([0])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 11,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "4",
+      "v": "5",
+      "dist": "[0, -1, -1, -1, -1, -1]",
+      "q": "deque([0])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 12,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "0",
+      "v": "5",
+      "dist": "[0, -1, -1, -1, -1, -1]",
+      "q": "deque([])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 13,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "0",
+      "v": "1",
+      "dist": "[0, -1, -1, -1, -1, -1]",
+      "q": "deque([])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 14,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "0",
+      "v": "1",
+      "dist": "[0, -1, -1, -1, -1, -1]",
+      "q": "deque([])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 15,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "0",
+      "v": "1",
+      "dist": "[0, 1, -1, -1, -1, -1]",
+      "q": "deque([])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 12,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "0",
+      "v": "1",
+      "dist": "[0, 1, -1, -1, -1, -1]",
+      "q": "deque([1])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 13,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "0",
+      "v": "2",
+      "dist": "[0, 1, -1, -1, -1, -1]",
+      "q": "deque([1])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 14,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "0",
+      "v": "2",
+      "dist": "[0, 1, -1, -1, -1, -1]",
+      "q": "deque([1])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 15,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "0",
+      "v": "2",
+      "dist": "[0, 1, 1, -1, -1, -1]",
+      "q": "deque([1])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 12,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "0",
+      "v": "2",
+      "dist": "[0, 1, 1, -1, -1, -1]",
+      "q": "deque([1, 2])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 10,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "0",
+      "v": "2",
+      "dist": "[0, 1, 1, -1, -1, -1]",
+      "q": "deque([1, 2])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 11,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "0",
+      "v": "2",
+      "dist": "[0, 1, 1, -1, -1, -1]",
+      "q": "deque([1, 2])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 12,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "1",
+      "v": "2",
+      "dist": "[0, 1, 1, -1, -1, -1]",
+      "q": "deque([2])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 13,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "1",
+      "v": "0",
+      "dist": "[0, 1, 1, -1, -1, -1]",
+      "q": "deque([2])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 12,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "1",
+      "v": "0",
+      "dist": "[0, 1, 1, -1, -1, -1]",
+      "q": "deque([2])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 13,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "1",
+      "v": "3",
+      "dist": "[0, 1, 1, -1, -1, -1]",
+      "q": "deque([2])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 14,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "1",
+      "v": "3",
+      "dist": "[0, 1, 1, -1, -1, -1]",
+      "q": "deque([2])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 15,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "1",
+      "v": "3",
+      "dist": "[0, 1, 1, 2, -1, -1]",
+      "q": "deque([2])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 12,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "1",
+      "v": "3",
+      "dist": "[0, 1, 1, 2, -1, -1]",
+      "q": "deque([2, 3])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 10,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "1",
+      "v": "3",
+      "dist": "[0, 1, 1, 2, -1, -1]",
+      "q": "deque([2, 3])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 11,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "1",
+      "v": "3",
+      "dist": "[0, 1, 1, 2, -1, -1]",
+      "q": "deque([2, 3])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 12,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "2",
+      "v": "3",
+      "dist": "[0, 1, 1, 2, -1, -1]",
+      "q": "deque([3])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 13,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "2",
+      "v": "0",
+      "dist": "[0, 1, 1, 2, -1, -1]",
+      "q": "deque([3])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 12,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "2",
+      "v": "0",
+      "dist": "[0, 1, 1, 2, -1, -1]",
+      "q": "deque([3])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 13,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "2",
+      "v": "3",
+      "dist": "[0, 1, 1, 2, -1, -1]",
+      "q": "deque([3])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 12,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "2",
+      "v": "3",
+      "dist": "[0, 1, 1, 2, -1, -1]",
+      "q": "deque([3])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 10,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "2",
+      "v": "3",
+      "dist": "[0, 1, 1, 2, -1, -1]",
+      "q": "deque([3])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 11,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "2",
+      "v": "3",
+      "dist": "[0, 1, 1, 2, -1, -1]",
+      "q": "deque([3])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 12,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "3",
+      "v": "3",
+      "dist": "[0, 1, 1, 2, -1, -1]",
+      "q": "deque([])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 13,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "3",
+      "v": "1",
+      "dist": "[0, 1, 1, 2, -1, -1]",
+      "q": "deque([])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 12,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "3",
+      "v": "1",
+      "dist": "[0, 1, 1, 2, -1, -1]",
+      "q": "deque([])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 13,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "3",
+      "v": "2",
+      "dist": "[0, 1, 1, 2, -1, -1]",
+      "q": "deque([])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 12,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "3",
+      "v": "2",
+      "dist": "[0, 1, 1, 2, -1, -1]",
+      "q": "deque([])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 13,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "3",
+      "v": "4",
+      "dist": "[0, 1, 1, 2, -1, -1]",
+      "q": "deque([])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 14,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "3",
+      "v": "4",
+      "dist": "[0, 1, 1, 2, -1, -1]",
+      "q": "deque([])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 15,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "3",
+      "v": "4",
+      "dist": "[0, 1, 1, 2, 3, -1]",
+      "q": "deque([])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 12,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "3",
+      "v": "4",
+      "dist": "[0, 1, 1, 2, 3, -1]",
+      "q": "deque([4])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 10,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "3",
+      "v": "4",
+      "dist": "[0, 1, 1, 2, 3, -1]",
+      "q": "deque([4])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 11,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "3",
+      "v": "4",
+      "dist": "[0, 1, 1, 2, 3, -1]",
+      "q": "deque([4])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 12,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "4",
+      "v": "4",
+      "dist": "[0, 1, 1, 2, 3, -1]",
+      "q": "deque([])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 13,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "4",
+      "v": "3",
+      "dist": "[0, 1, 1, 2, 3, -1]",
+      "q": "deque([])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 12,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "4",
+      "v": "3",
+      "dist": "[0, 1, 1, 2, 3, -1]",
+      "q": "deque([])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 13,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "4",
+      "v": "5",
+      "dist": "[0, 1, 1, 2, 3, -1]",
+      "q": "deque([])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 14,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "4",
+      "v": "5",
+      "dist": "[0, 1, 1, 2, 3, -1]",
+      "q": "deque([])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 15,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "4",
+      "v": "5",
+      "dist": "[0, 1, 1, 2, 3, 4]",
+      "q": "deque([])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 12,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "4",
+      "v": "5",
+      "dist": "[0, 1, 1, 2, 3, 4]",
+      "q": "deque([5])"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 10,
+     "vars": {
+      "deque": "<class 'collections.deque'>",
+      "n": "6",
+      "edges": "[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]",
+      "g": "[[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]",
+      "u": "4",
+      "v": "5",
+      "dist": "[0, 1, 1, 2, 3, 4]",
+      "q": "deque([5])"
+     },
+     "out": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "demo_player.html",
+   "index": 0,
+   "title": "循环累加：把一列数字加起来",
+   "code": [
+    "total = 0",
+    "nums = [3, 7, 5]",
+    "for n in nums:",
+    "    total = total + n",
+    "print(\"和 =\", total)",
+    "if total > 10:",
+    "    print(\"超过 10 了！\")"
+   ],
+   "real_stdout": [
+    "和 = 15",
+    "超过 10 了！"
+   ],
+   "hand_last_out": [
+    "和 = 15",
+    "超过 10 了！"
+   ],
+   "trace_events": 12,
+   "hand_steps": 13,
+   "vars_seen": [
+    "n",
+    "nums",
+    "total"
+   ],
+   "auto_steps": [
+    {
+     "line": 0,
+     "vars": {},
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 1,
+     "vars": {
+      "total": "0"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "0",
+      "nums": "[3, 7, 5]"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "total": "0",
+      "nums": "[3, 7, 5]",
+      "n": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "3",
+      "nums": "[3, 7, 5]",
+      "n": "3"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "total": "3",
+      "nums": "[3, 7, 5]",
+      "n": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "10",
+      "nums": "[3, 7, 5]",
+      "n": "7"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 3,
+     "vars": {
+      "total": "10",
+      "nums": "[3, 7, 5]",
+      "n": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 2,
+     "vars": {
+      "total": "15",
+      "nums": "[3, 7, 5]",
+      "n": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 4,
+     "vars": {
+      "total": "15",
+      "nums": "[3, 7, 5]",
+      "n": "5"
+     },
+     "out": [],
+     "note": ""
+    },
+    {
+     "line": 5,
+     "vars": {
+      "total": "15",
+      "nums": "[3, 7, 5]",
+      "n": "5"
+     },
+     "out": [
+      "和 = 15"
+     ],
+     "note": ""
+    },
+    {
+     "line": 6,
+     "vars": {
+      "total": "15",
+      "nums": "[3, 7, 5]",
+      "n": "5"
+     },
+     "out": [
+      "和 = 15"
+     ],
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

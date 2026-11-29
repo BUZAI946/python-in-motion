@@ -1,0 +1,15 @@
+# Python 工具链
+__pycache__/
+*.py[cod]
+tools/__pycache__/
+
+# 本地验证产物
+*.log
+edge_profile*/
+*.tmp
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

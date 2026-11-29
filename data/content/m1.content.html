@@ -1,0 +1,299 @@
+<!-- ========== 1.1 字符串：索引与切片 ========== -->
+  <div class="sec" id="s1">
+    <div class="sec-h"><span class="n">1.1</span><h3>字符串：索引与切片</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      字符串是<strong>一排编了号的车厢</strong>：每节车厢装一个字符。编号有两套——从头数是 <strong>0, 1, 2…</strong>（几乎所有语言都从 0 开始），从尾倒数是 <strong>-1, -2, -3…</strong>。<br>
+      <strong>切片</strong>就是"从第几节割到第几节"：<code>s[1:4]</code> 从 1 号割到 4 号<strong>之前</strong>（不含 4）。取不到的车厢不报错，给你<strong>空串</strong>——切片是 Python 里少有的"越界不炸"操作。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 字符串 "Python" 的切片：编号、截取、倒序</div>
+    <div id="vp11"></div>
+
+    <div class="sub-h">① 切片语法总动员</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">str_slice.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>s = <span class="s">"Python"</span>
+
+<span class="f">print</span>(s[<span class="n">0</span>])          <span class="c"># P      单下标：取一节车厢</span>
+<span class="f">print</span>(s[-<span class="n">1</span>])         <span class="c"># n      倒数第一</span>
+<span class="f">print</span>(s[<span class="n">1</span>:<span class="n">4</span>])        <span class="c"># yth    起点:终点（不含终点）</span>
+<span class="f">print</span>(s[:<span class="n">3</span>])          <span class="c"># Pyt    留空 = 从头开始</span>
+<span class="f">print</span>(s[<span class="n">3</span>:])          <span class="c"># hon    留空 = 取到结尾</span>
+<span class="f">print</span>(s[::<span class="n">2</span>])        <span class="c"># Pto    步长 2：隔一取一</span>
+<span class="f">print</span>(s[::<span class="n">1</span>][:<span class="n">4</span>])    <span class="c"># Pyth   切片可以连着切</span>
+<span class="f">print</span>(s[::<span class="n">99</span>])       <span class="c"># P      超步长不炸</span>
+<span class="f">print</span>(s[<span class="n">100</span>])        <span class="c"># 💥 单下标越界才报 IndexError！</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="B" data-quiz-id="q0">
+      <div class="quiz-q">1️⃣ <code>s = "Python"</code>，<code>s[-3:]</code> 是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. &#39;tho&#39;</button>
+        <button class="quiz-opt">B. &#39;hon&#39;</button>
+        <button class="quiz-opt">C. &#39;Pyt&#39;</button>
+        <button class="quiz-opt">D. 报错</button>
+      </div>
+      <div class="quiz-expl">倒数第 3 是 h（P[-6] y[-5] t[-4] h[-3] o[-2] n[-1]），从 h 取到尾 → "hon"。"最后三个字符"的标准写法。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p1" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 元音计数<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>count_vowels(s)</code>：返回字符串中<strong>元音字母</strong>（a e i o u，只算小写）的个数。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>count_vowels("hello") → 2
+count_vowels("xyz")  → 0</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"count_vowels(\"hello\")","expect":"2"},{"call":"count_vowels(\"xyz\")","expect":"0"},{"call":"count_vowels(\"aeiou\")","expect":"5"},{"call":"count_vowels(\"\")","expect":"0"}]'>def count_vowels(s):
+    # 你的代码
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== 1.2 字符串：方法与格式化 ========== -->
+  <div class="sec" id="s2">
+    <div class="sec-h"><span class="n">1.2</span><h3>字符串：方法与 f-string</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      字符串自带一套<strong>随身工具</strong>（方法）：切分、替换、去边、查找、大小写……<br>
+      最重要的一条认知：<strong>字符串不可变</strong>——所有方法都是"复印一份改好给你"，原件纹丝不动。所以 <code>s.upper()</code> 单独一行什么也改变不了，<strong>必须接住返回值</strong>：<code>s = s.upper()</code>。
+    </div>
+
+    <div class="sub-h">① 常用方法 top6：每个都在打比赛</div>
+    <div id="vp12"></div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">str_methods.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>s = <span class="s">"  Hello Python World  "</span>
+
+<span class="f">print</span>(s.strip())                 <span class="c"># 去首尾空白 → "Hello Python World"</span>
+<span class="f">print</span>(s.split())                 <span class="c"># 按空白切 → ["Hello","Python","World"]</span>
+<span class="f">print</span>(<span class="s">"-"</span>.join([<span class="s">"a"</span>,<span class="s">"b"</span>,<span class="s">"c"</span>]))   <span class="c"># 用 - 粘起来 → "a-b-c"</span>
+<span class="f">print</span>(s.replace(<span class="s">"World"</span>, <span class="s">"Python"</span>))
+<span class="f">print</span>(s.find(<span class="s">"Python"</span>))         <span class="c"># 找位置 → 8；找不到返回 -1（不报错！）</span>
+<span class="f">print</span>(s.upper(), s.lower())
+
+<span class="c"># ⚠ 不可变演示：</span>
+t = <span class="s">"abc"</span>
+t.upper()                  <span class="c"># 算出新串然后……扔了</span>
+<span class="f">print</span>(t)                    <span class="c"># 还是 abc</span>
+t = t.upper()              <span class="c"># 接住返回值才算"改"</span>
+<span class="f">print</span>(t)                    <span class="c"># ABC</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="sub-h">② 格式化：f-string 一招鲜</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">str_fstring.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>name, score, ratio = <span class="s">"老大"</span>, <span class="n">95.678</span>, <span class="n">0.8765</span>
+
+<span class="f">print</span>(<span class="s">f"{name} 考了 {score} 分"</span>)         <span class="c"># 花括号里直接放变量</span>
+<span class="f">print</span>(<span class="s">f"保留一位小数：{score:.1f}"</span>)      <span class="c"># 95.7</span>
+<span class="f">print</span>(<span class="s">f"百分比：{ratio:.1%}"</span>)           <span class="c"># 87.7%（% 格式自动乘 100）</span>
+<span class="f">print</span>(<span class="s">f"补零对齐：{7:03d}"</span>)            <span class="c"># 007（3 位宽补零）</span>
+<span class="f">print</span>(<span class="s">f"表达式也行：{2 ** 8}"</span>)          <span class="c"># 256</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="C" data-quiz-id="q1">
+      <div class="quiz-q">1️⃣ <code>"a,b,c".split(",")</code> 得到？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. "abc"</button>
+        <button class="quiz-opt">B. ("a","b","c")</button>
+        <button class="quiz-opt">C. ["a", "b", "c"]</button>
+        <button class="quiz-opt">D. 报错</button>
+      </div>
+      <div class="quiz-expl">split 永远返回列表。逗号被"吃掉"当分隔符，不出现在结果里。join 是它的镜像操作：",".join(列表) 粘回去。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p2" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 单词倒序<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>rev_words(s)</code>：把句子按空格拆开，<strong>单词顺序倒过来</strong>（单词本身不翻转），用空格连接返回。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>rev_words("hello world python") → "python world hello"</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"rev_words(\"hello world python\")","expect":"&#39;python world hello&#39;"},{"call":"rev_words(\"one\")","expect":"&#39;one&#39;"},{"call":"rev_words(\"a b\")","expect":"&#39;b a&#39;"}]'>def rev_words(s):
+    # 提示：split → 切片反转 → join
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== 1.3 分支 ========== -->
+  <div class="sec" id="s3">
+    <div class="sec-h"><span class="n">1.3</span><h3>分支结构 if</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      分支就是<strong>走到岔路口选路</strong>：条件真走这边，假走那边。Python 靠<strong>缩进</strong>表示"这条路里包含哪些语句"——同一缩进 = 同一路队伍。别的语言用花括号 {}，Python 用<strong>4 个空格</strong>，一个都不能马虎（缩进错了不是风格问题，是语法错误）。
+    </div>
+
+    <div class="sub-h">① 三种形态：单分支 / 二分支 / 多分支</div>
+    <div id="vp13"></div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">branch_basic.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>score = <span class="n">76</span>
+
+<span class="k">if</span> score &gt;= <span class="n">90</span>:            <span class="c"># 多分支：从上往下挨个看，命中一个就跳走</span>
+    grade = <span class="s">"A"</span>
+<span class="k">elif</span> score &gt;= <span class="n">80</span>:           <span class="c"># else if 的缩写</span>
+    grade = <span class="s">"B"</span>
+<span class="k">elif</span> score &gt;= <span class="n">60</span>:
+    grade = <span class="s">"C"</span>
+<span class="k">else</span>:
+    grade = <span class="s">"D"</span>
+<span class="f">print</span>(grade)                <span class="c"># C</span>
+
+<span class="c"># 二分支一行写（三元表达式）：</span>
+label = <span class="s">"及格"</span> <span class="k">if</span> score &gt;= <span class="n">60</span> <span class="k">else</span> <span class="s">"挂科"</span>
+<span class="f">print</span>(label)
+
+<span class="c"># 嵌套：if 里再 if（注意缩进层级）</span>
+vip, s2 = <span class="n">True</span>, <span class="n">55</span>
+<span class="k">if</span> vip:
+    <span class="k">if</span> s2 &gt;= <span class="n">50</span>:
+        <span class="f">print</span>(<span class="s">"vip 补考机会"</span>)</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="box box-warn">
+      <div class="bt">三个高频坑</div>
+      ① <code>if x = 5</code> 💥——单等号是赋值，判断相等要 <code>==</code>；<br>
+      ② <code>elif</code> 链<strong>从上到下命中即走</strong>：把 <code>&gt;= 90</code> 写在 <code>&gt;= 60</code> 后面，95 分也只会命中 60 那档——<strong>范围从大到小排</strong>；<br>
+      ③ 冒号 <code>:</code> 忘写直接 SyntaxError——写完条件先敲冒号是肌肉记忆。
+    </div>
+
+    <div class="quiz" data-right="B" data-quiz-id="q2">
+      <div class="quiz-q">1️⃣ <code>x = 85</code>，执行：<code>if x&gt;=60: print("C")  elif x&gt;=80: print("B")</code>，输出？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. C 和 B 都输出</button>
+        <button class="quiz-opt">B. 只输出 C</button>
+        <button class="quiz-opt">C. 只输出 B</button>
+        <button class="quiz-opt">D. 什么都不输出</button>
+      </div>
+      <div class="quiz-expl">elif 链命中即走：85 先撞上 x&gt;=60（真）→ 输出 C，后面的 elif 根本不看。范围条件必须从大到小写。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p3" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 成绩等级<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>grade(score)</code>：≥90 返回 <code>"A"</code>，≥80 返回 <code>"B"</code>，≥60 返回 <code>"C"</code>，否则返回 <code>"D"</code>。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>grade(95) → "A"   grade(70) → "C"   grade(59) → "D"</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"grade(95)","expect":"&#39;A&#39;"},{"call":"grade(90)","expect":"&#39;A&#39;"},{"call":"grade(85)","expect":"&#39;B&#39;"},{"call":"grade(60)","expect":"&#39;C&#39;"},{"call":"grade(59)","expect":"&#39;D&#39;"},{"call":"grade(0)","expect":"&#39;D&#39;"}]'>def grade(score):
+    # 你的代码
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== 1.4 循环 ========== -->
+  <div class="sec" id="s4">
+    <div class="sec-h"><span class="n">1.4</span><h3>循环 for 与 while</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      <strong>for</strong> 是"把名单上的人挨个叫一遍"——<strong>次数已知</strong>、遍历容器用它；<strong>while</strong> 是"灯绿了才走"——<strong>条件驱动</strong>、不知道要转多少圈时用它。<br>
+      <code>range(5)</code> 是"编号 0 到 4 的名单"（又是从 0 开始，且<strong>不含 5</strong>——和切片一个脾气）。<code>break</code> 是"半路叫停，全员离场"；<code>continue</code> 是"这个不要，跳过，下一个"。
+    </div>
+
+    <div class="sub-h">① for + range：三兄弟</div>
+    <div id="vp14"></div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">loop_for.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="n">5</span>):          <span class="c"># 0 1 2 3 4（不含 5）</span>
+    <span class="f">print</span>(i, end=<span class="s">" "</span>)
+<span class="f">print</span>()
+
+<span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="n">2</span>, <span class="n">6</span>):       <span class="c"># 2 3 4 5（起点，终点）</span>
+    <span class="f">print</span>(i, end=<span class="s">" "</span>)
+<span class="f">print</span>()
+
+<span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="n">10</span>, <span class="n">0</span>, -<span class="n">2</span>):   <span class="c"># 10 8 6 4 2（步长 -2 倒着数）</span>
+    <span class="f">print</span>(i, end=<span class="s">" "</span>)
+<span class="f">print</span>()
+
+<span class="c"># 直接遍历容器（比 range(len(...)) 更地道）：</span>
+<span class="k">for</span> ch <span class="k">in</span> <span class="s">"abc"</span>:
+    <span class="f">print</span>(ch, end=<span class="s">" "</span>)          <span class="c"># a b c</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="sub-h">② while + break + continue</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">loop_while.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>n = <span class="n">1024</span>
+cnt = <span class="n">0</span>
+<span class="k">while</span> n &gt; <span class="n">1</span>:            <span class="c"># 条件为真就一直转（除到 1 为止）</span>
+    n //= <span class="n">2</span>
+    cnt += <span class="n">1</span>
+<span class="f">print</span>(<span class="s">f"1024 要除 {cnt} 次 2"</span>)
+
+<span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="n">10</span>):
+    <span class="k">if</span> i == <span class="n">3</span>:
+        <span class="k">continue</span>          <span class="c"># 跳过 3，直接下一轮</span>
+    <span class="k">if</span> i == <span class="n">6</span>:
+        <span class="k">break</span>             <span class="c"># 到 6 直接离场，7 8 9 不看</span>
+    <span class="f">print</span>(i, end=<span class="s">" "</span>)      <span class="c"># 0 1 2 4 5</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="box box-warn">
+      <div class="bt">死循环警告</div>
+      while 的条件<strong>永远为真</strong>且循环体里不改它 → 程序卡死（写 while 必须先想好"什么让它停"）。<br>
+      另一个坑：<code>while x == 5:</code> 写成 <code>while x = 5:</code> 直接 SyntaxError（循环条件也是判断，用 ==）。
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q3">
+      <div class="quiz-q">1️⃣ <code>for i in range(2, 10, 3)</code>，i 依次是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 2 5 8</button>
+        <button class="quiz-opt">B. 2 5 8 11</button>
+        <button class="quiz-opt">C. 3 6 9</button>
+        <button class="quiz-opt">D. 2 3 5 8</button>
+      </div>
+      <div class="quiz-expl">从 2 起，步长 3：2、5、8，下一个 11 越过终点 10（不含）停止。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p4" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 偶数求和<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>sum_evens(n)</code>：返回 1 到 n（含 n）之间所有偶数的和。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>sum_evens(10) → 30   （2+4+6+8+10）
+sum_evens(7)  → 12   （2+4+6）</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"sum_evens(10)","expect":"30"},{"call":"sum_evens(7)","expect":"12"},{"call":"sum_evens(1)","expect":"0"},{"call":"sum_evens(2)","expect":"2"}]'>def sum_evens(n):
+    # 你的代码
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  

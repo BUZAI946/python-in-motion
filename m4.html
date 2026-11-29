@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python 文件读写与异常处理 · M4 文件·异常·标准库 — Python 动起来</title>
+<meta name="description" content="文件读写三种姿势与 with、try/except 异常认脸、math/random/time/datetime 标准库四件套。逐行动画 + 在线判题。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Python 动起来">
+<meta property="og:title" content="Python 文件读写与异常处理 · M4 文件·异常·标准库 — Python 动起来">
+<meta property="og:description" content="文件读写三种姿势与 with、try/except 异常认脸、math/random/time/datetime 标准库四件套。逐行动画 + 在线判题。">
+<meta property="og:url" content="https://buzai946.github.io/python-in-motion/m4.html">
+<meta property="og:image" content="https://buzai946.github.io/python-in-motion/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Python 文件读写与异常处理 · M4 文件·异常·标准库 — Python 动起来">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://buzai946.github.io/python-in-motion/assets/og-image.png">
+<meta name="twitter:image:alt" content="Python 文件读写与异常处理 · M4 文件·异常·标准库 — Python 动起来">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body style="--acc:#B58CFF; --acc-2:#D3B8FF">
+
+<header class="hud">
+  <a class="logo" href="index.html">Python 动起来<span class="sub">零基础闯关 · 代码可视化</span></a>
+  <span class="lvl-badge" data-hud="lvl">Lv0 见习</span>
+  <div class="xp-wrap">
+    <div class="xp-label"><span>经验</span><span data-hud="xptext">0 / 50 XP</span></div>
+    <div class="xp-bar"><div class="xp-fill" data-hud="xpfill"></div></div>
+  </div>
+  <span class="streak-chip" data-hud="streak">🔥 连击 0 天</span>
+  <span class="spacer"></span>
+  <button class="theme-btn">切换纸媒风</button>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title">M4 · 文件 · 异常 · 标准库</h1>
+  <p class="page-sub">程序不能只活在内存里——这一关学会把数据写进文件、把崩溃接住、把 Python 自带的工具箱用起来。三个技能合起来，才算能写"真程序"。</p>
+
+  <!-- ========== 4.1 文件读写与 with ========== -->
+  <div class="sec" id="s1">
+    <div class="sec-h"><span class="n">4.1</span><h3>文件读写与 with</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      文件就是<strong>仓库</strong>：程序一关，内存里的东西全没了，只有写进文件的东西能留下来。<br>
+      <code>open()</code> 是<strong>钥匙</strong>，<code>with</code> 是<strong>房卡</strong>——酒店房卡的好处是：住完（代码块结束）<strong>自动退房</strong>，不用你操心有没有锁门（close）。哪怕住到一半警报响了（出异常），门也照样锁得好好的。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 一张房卡的完整旅程</div>
+    <div id="vp41"></div>
+
+    <div class="sub-h">三种模式：w / r / a</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">file_modes.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="c"># w：写模式——注意！文件已存在就直接清空重写，堪比格式化</span>
+<span class="k">with</span> <span class="f">open</span>(<span class="s">"note.txt"</span>, <span class="s">"w"</span>, encoding=<span class="s">"utf-8"</span>) <span class="k">as</span> f:
+    f.write(<span class="s">"第一行\n"</span>)      <span class="c"># \n 是换行符，文件里按行存</span>
+    f.write(<span class="s">"第二行\n"</span>)
+
+<span class="c"># a：追加模式——不清空，接着末尾写</span>
+<span class="k">with</span> <span class="f">open</span>(<span class="s">"note.txt"</span>, <span class="s">"a"</span>, encoding=<span class="s">"utf-8"</span>) <span class="k">as</span> f:
+    f.write(<span class="s">"第三行\n"</span>)
+
+<span class="c"># r：读模式——文件不存在直接 FileNotFoundError</span>
+<span class="k">with</span> <span class="f">open</span>(<span class="s">"note.txt"</span>, <span class="s">"r"</span>, encoding=<span class="s">"utf-8"</span>) <span class="k">as</span> f:
+    <span class="f">print</span>(f.read())          <span class="c"># 一次读全部：三行全出来</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="sub-h">读的三种姿势</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">file_read.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="k">with</span> <span class="f">open</span>(<span class="s">"note.txt"</span>, <span class="s">"w"</span>, encoding=<span class="s">"utf-8"</span>) <span class="k">as</span> f:
+    f.write(<span class="s">"a\nb\nc\n"</span>)
+
+<span class="k">with</span> <span class="f">open</span>(<span class="s">"note.txt"</span>, encoding=<span class="s">"utf-8"</span>) <span class="k">as</span> f:   <span class="c"># 不写模式默认 "r"</span>
+    <span class="f">print</span>(f.readline())      <span class="c"># 只读一行：&#39;a\n&#39;（注意行尾带 \n）</span>
+    <span class="f">print</span>(f.readlines())     <span class="c"># 剩下的按行读成列表：[&#39;b\n&#39;, &#39;c\n&#39;]</span>
+    <span class="f">print</span>(f.read())          <span class="c"># 已经读完了 → 空串 &#39;&#39;（游标到头了）</span>
+
+<span class="c"># 逐行处理大文件的标准姿势（不会一次全读进内存）：</span>
+<span class="k">with</span> <span class="f">open</span>(<span class="s">"note.txt"</span>, encoding=<span class="s">"utf-8"</span>) <span class="k">as</span> f:
+    <span class="k">for</span> line <span class="k">in</span> f:               <span class="c"># 文件对象可以直接 for，一行一个</span>
+        <span class="f">print</span>(line.strip())     <span class="c"># strip() 去掉行尾换行</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="box box-warn">
+      <div class="bt">⚠ 三个新手坑</div>
+      ① <strong>w 模式开旧文件 = 直接清空</strong>，没有回收站，写之前想清楚；<br>
+      ② read() 是<strong>游标式</strong>的：读完游标到文件末尾，再 read 就是空串；<br>
+      ③ Windows 记事本存的中文文件读出来乱码/报错，九成是忘了 <code>encoding="utf-8"</code>——写文件时养成默认带上它的习惯。
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q0">
+      <div class="quiz-q">1️⃣ <code>open("data.txt", "w")</code> 打开一个<strong>已存在且有内容</strong>的文件，会发生什么？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 原内容直接被清空，从头写</button>
+        <button class="quiz-opt">B. 报错，必须先删文件</button>
+        <button class="quiz-opt">C. 接着原内容后面追加</button>
+        <button class="quiz-opt">D. 弹窗询问是否覆盖</button>
+      </div>
+      <div class="quiz-expl">w = write（重写模式），开打瞬间清空，堪比格式化。想接着写要用 a（append 追加）。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p2" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 文件往返<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>file_roundtrip(text)</code>：把 text 写入文件 <code>pq_tmp.txt</code>（utf-8），再用<strong>另一个 with</strong> 打开读回全部内容并返回。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>file_roundtrip("pyquest") → "pyquest"   file_roundtrip("") → ""</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"file_roundtrip(\"pyquest\")","expect":"&#39;pyquest&#39;"},{"call":"file_roundtrip(\"hello world\")","expect":"&#39;hello world&#39;"},{"call":"file_roundtrip(\"\")","expect":"&#39;&#39;"}]'>def file_roundtrip(text):
+    # 两个 with：先 w 写入，再 r 读回
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== 4.2 try/except 异常认脸 ========== -->
+  <div class="sec" id="s2">
+    <div class="sec-h"><span class="n">4.2</span><h3>try / except：把崩溃接住</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      异常就是<strong>警报器</strong>：代码出事时 Python 不悄悄糊弄过去，而是<strong>拉响警报当场停机</strong>（红字 Traceback）。<br>
+      <code>try</code> 是"戴安全帽干活"——这块代码可能出事，我盯着；<code>except</code> 是"保险丝"——真炸了就按我说的降级处理，<strong>程序不用死</strong>。<br>
+      会认异常 = 看红字第一行就知道哪出了问题，这是排错的基本功。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 一次异常的完整旅程</div>
+    <div id="vp42"></div>
+
+    <div class="sub-h">常见异常认脸清单</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">err_faces.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="c"># 认脸（这些行故意保留报错原样，跑之前先看一遍——真跑会停在第一行）：</span>
+<span class="c"># 10 / 0        → ZeroDivisionError —— 除零（数学上就没定义）</span>
+<span class="c"># int("abc")    → ValueError —— 值的格式不对（"abc"变不了整数）</span>
+<span class="c"># 1 + "a"       → TypeError —— 类型不匹配（数字不能加字符串）</span>
+<span class="c"># d["no"]        → KeyError —— 字典里没这个键</span>
+<span class="c"># xs[99]        → IndexError —— 下标越界（列表没那么长）</span>
+
+d = {<span class="s">"x"</span>: <span class="n">1</span>}
+xs = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]
+<span class="c"># 下面是真正接异常的姿势（这整块能安全跑完）：</span>
+<span class="k">try</span>:
+    n = <span class="f">int</span>(<span class="s">"abc"</span>)           <span class="c"># 这行会炸</span>
+    <span class="f">print</span>(<span class="s">"到不了这里"</span>)      <span class="c"># 被跳过</span>
+<span class="k">except</span> ValueError:
+    <span class="f">print</span>(<span class="s">"输入的不是数字，按 0 处理"</span>)
+<span class="k">else</span>:
+    <span class="f">print</span>(<span class="s">"没炸才执行我"</span>)       <span class="c"># else：try 全须全尾跑完才走</span>
+<span class="k">finally</span>:
+    <span class="f">print</span>(<span class="s">"无论如何都执行我"</span>)    <span class="c"># finally：收尾专用</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="sub-h">except 的三种接法 + 主动 raise</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">except_styles.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="k">try</span>:
+    x = <span class="f">int</span>(<span class="s">"abc"</span>)
+<span class="k">except</span> ValueError <span class="k">as</span> e:        <span class="c"># 接法①：给异常起名 e，e 里是详情</span>
+    <span class="f">print</span>(<span class="s">"详情："</span>, e)
+
+<span class="k">try</span>:
+    <span class="f">print</span>(<span class="n">10</span> / <span class="n">0</span>)
+<span class="k">except</span> (ZeroDivisionError, ValueError):   <span class="c"># 接法②：多种异常一网打尽（元组）</span>
+    <span class="f">print</span>(<span class="s">"数学事故或值不对，都接住"</span>)
+
+<span class="c"># raise：主动拉警报——写给别人用的代码时，出错就明说</span>
+<span class="k">def</span> <span class="f">set_age</span>(age):
+    <span class="k">if</span> age &lt; <span class="n">0</span>:
+        <span class="k">raise</span> ValueError(<span class="s">"年龄不能是负数："</span>, age)
+    <span class="k">return</span> age
+
+<span class="k">try</span>:
+    set_age(-<span class="n">5</span>)
+<span class="k">except</span> ValueError <span class="k">as</span> e:
+    <span class="f">print</span>(<span class="s">"拦截成功："</span>, e)
+
+<span class="c"># 大坑警告：except Exception 一把梭能接住一切，但也会把真正的 bug 盖住——</span>
+<span class="c"># 接异常要"精确制导"：知道会炸什么才接什么。</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="box box-key">
+      <div class="bt">🧠 记忆锚点</div>
+      异常是一家子：<strong>BaseException 是祖宗，Exception 是当家</strong>，ValueError/TypeError 这些全是 Exception 的孩子。<br>
+      <code>except Exception</code> = "全家老小都接"（慎用）；<code>except ValueError</code> = "只接这个娃"（推荐）。<br>
+      try / except / <strong>else</strong> / <strong>finally</strong> 四兄弟：else 管"没炸"，finally 管"必做"。
+    </div>
+
+    <div class="quiz" data-right="B" data-quiz-id="q1">
+      <div class="quiz-q">2️⃣ <code>int("3.5")</code> 会抛什么异常？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. TypeError</button>
+        <button class="quiz-opt">B. ValueError</button>
+        <button class="quiz-opt">C. SyntaxError</button>
+        <button class="quiz-opt">D. 不抛异常，得到 3</button>
+      </div>
+      <div class="quiz-expl">"3.5" 是字符串，int() 只认纯整数字符串——值不对就 ValueError。（注意 int(3.5) 才是 3，先有的浮点再取整没事。）</div>
+    </div>
+
+    <div class="prog" data-prog-id="p1" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 安全除法<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>safe_div(a, b)</code>：返回 a / b；如果 b 是 0，<strong>不崩溃</strong>，返回 None。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>safe_div(10, 2) → 5.0    safe_div(1, 0) → None</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"safe_div(10, 2)","expect":"5.0"},{"call":"safe_div(1, 0)","expect":"None"},{"call":"safe_div(7, 2)","expect":"3.5"},{"call":"safe_div(0, 5)","expect":"0.0"}]'>def safe_div(a, b):
+    # try 里正常除，except ZeroDivisionError 返回 None
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== 4.3 标准库四件套 ========== -->
+  <div class="sec" id="s3">
+    <div class="sec-h"><span class="n">4.3</span><h3>标准库四件套：math / random / time / datetime</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      Python 出厂自带一个<strong>百宝工具箱</strong>（标准库），不用安装、import 就用。这一节先认识四个最常用的：<br>
+      <code>math</code> 是<strong>数学尺子</strong>（开方、取整、π），<code>random</code> 是<strong>骰子罐</strong>（随机数），<code>time</code> 是<strong>秒表</strong>（计时），<code>datetime</code> 是<strong>日历</strong>（今天是几号）。
+    </div>
+
+    <div class="sub-h">math：数学尺子</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">std_math.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="k">import</span> math
+
+<span class="f">print</span>(math.ceil(<span class="n">3.1</span>), math.floor(<span class="n">3.9</span>))   <span class="c"># 4 3 —— ceil 向上、floor 向下</span>
+<span class="f">print</span>(math.ceil(-<span class="n">3.1</span>), math.floor(-<span class="n">3.9</span>)) <span class="c"># -3 -4 —— 负数别想当然：floor 才是"往小的走"</span>
+<span class="f">print</span>(math.sqrt(<span class="n">16</span>), math.hypot(<span class="n">3</span>, <span class="n">4</span>))      <span class="c"># 4.0 5.0 —— hypot 直接算直角三角形斜边</span>
+<span class="f">print</span>(math.pi, math.e)                      <span class="c"># 3.141592653589793 2.718281828459045</span>
+<span class="f">print</span>(math.gcd(<span class="n">12</span>, <span class="n">18</span>), math.lcm(<span class="n">4</span>, <span class="n">6</span>))      <span class="c"># 6 12 —— 最大公约数 / 最小公倍数</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="sub-h">random：骰子罐（seed 是关键）</div>
+    <div id="vp43"></div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">std_random.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="k">import</span> random
+
+random.seed(<span class="n">42</span>)                <span class="c"># 固定种子：骰子罐从同一位置开始摇 → 结果可复现</span>
+xs = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>]
+random.shuffle(xs)              <span class="c"># 原地洗牌（列表顺序变了，无返回值）</span>
+<span class="f">print</span>(xs)                      <span class="c"># [4, 2, 3, 5, 1] —— 种子固定，每次点运行都一模一样</span>
+
+<span class="f">print</span>(random.choice(<span class="s">"abc"</span>))   <span class="c"># 随机挑一个：&#39;a&#39;/&#39;b&#39;/&#39;c&#39;（种子固定后也是定值）</span>
+<span class="f">print</span>(random.randint(<span class="n">1</span>, <span class="n">6</span>))   <span class="c"># 掷骰子：1~6 整数，两端都算</span>
+<span class="f">print</span>(random.sample(xs, <span class="n">2</span>))    <span class="c"># 抽 2 个不重复的（返回列表）</span>
+
+<span class="c"># 坑：random.shuffle 原地改、返回 None——y = random.shuffle(xs) 拿到的是 None</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="sub-h">time 秒表 + datetime 日历</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">std_time.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="k">import</span> time
+<span class="k">from</span> datetime <span class="k">import</span> datetime, timedelta
+
+t0 = time.perf_counter()        <span class="c"># 高精度秒表：测一段代码跑多快用这个</span>
+s = <span class="f">sum</span>(<span class="f">range</span>(<span class="n">1000</span>))
+t1 = time.perf_counter()        <span class="c"># 再取一次终点</span>
+<span class="f">print</span>(s, <span class="f">round</span>(t1 - t0, <span class="n">4</span>))      <span class="c"># 499500 0.000x —— 耗时每次略有不同，正常</span>
+
+now = datetime.now()            <span class="c"># 日历：此刻的年月日时分秒</span>
+<span class="f">print</span>(now.year)               <span class="c"># 运行那一刻的年份</span>
+<span class="f">print</span>(now.strftime(<span class="s">"%Y-%m-%d %H:%M"</span>))   <span class="c"># 2026-09-13 22:30（随运行时刻变）</span>
+
+d = timedelta(days=<span class="n">7</span>)          <span class="c"># 时间差：7 天</span>
+<span class="f">print</span>((now + d).strftime(<span class="s">"%m-%d"</span>))         <span class="c"># 一周后的月-日（随运行时刻变）</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="box box-key">
+      <div class="bt">🧠 竞赛 &amp; 实用速查</div>
+      ① 竞赛题"输出保留 2 位小数"：<code>print(f"{x:.2f}")</code>（M1 学的 f-string 直接用）；<br>
+      ② 要随机但结果可复现（对拍/调试）：先 <code>random.seed(42)</code>；<br>
+      ③ 测代码耗时认准 <code>time.perf_counter()</code>，别用 time.time()（精度差）；<br>
+      ④ "今天 30 天后是几号"：<code>datetime.now() + timedelta(days=30)</code> 一行搞定。
+    </div>
+
+    <div class="quiz" data-right="B" data-quiz-id="q2">
+      <div class="quiz-q">3️⃣ <code>random.seed(42)</code> 的作用是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 让随机数更随机</button>
+        <button class="quiz-opt">B. 固定随机序列，让结果可复现</button>
+        <button class="quiz-opt">C. 生成 42 个随机数</button>
+        <button class="quiz-opt">D. 把随机范围限制在 42 以内</button>
+      </div>
+      <div class="quiz-expl">种子 = 骰子罐的起始状态。同一颗种子，摇出来的序列完全一样——调试、对拍、出题的标配。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p3" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 直角三角形斜边<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>hypotenuse(a, b)</code>：返回直角三角形两条直角边 a、b 对应的斜边长（浮点数）。用 math 模块，别自己开方。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>hypotenuse(3, 4) → 5.0    hypotenuse(6, 8) → 10.0</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"hypotenuse(3, 4)","expect":"5.0"},{"call":"hypotenuse(6, 8)","expect":"10.0"},{"call":"hypotenuse(0, 5)","expect":"5.0"}]'>import math
+
+def hypotenuse(a, b):
+    # 一行：math.hypot(a, b)
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== BOSS 战 ========== -->
+<!-- Boss 三题 qid 写死为历史存档键：增删正文选择题不会让它们整体平移，
+     旧存档里的 quizDone 记录也不会失配 -->
+  <div class="boss" id="boss">
+    <div class="boss-t">⚔ BOSS 战 · 工程三件套毕业试炼
+      <span class="timer" id="bossTimer">30:00</span>
+    </div>
+    <p class="hint">规则：30 分钟内完成 3 道选择 + 2 道编程。编程题 <strong>2 道 AC</strong> 且选择全对即通关，+100 XP 并解锁 M5《函数进阶 · 深水区》。</p>
+    <button class="submit-btn" id="bossStart" style="margin-bottom:16px">🚀 开战（开始计时）</button>
+
+    <div class="quiz" data-right="A" data-bossq="1" data-quiz-id="q3">
+      <div class="quiz-q">B1. 用 <code>"r"</code> 模式 open 一个<strong>不存在</strong>的文件，会？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 抛 FileNotFoundError</button>
+        <button class="quiz-opt">B. 返回一个空文件</button>
+        <button class="quiz-opt">C. 抛 KeyError</button>
+        <button class="quiz-opt">D. 自动改用写模式创建它</button>
+      </div>
+      <div class="quiz-expl">读模式要求文件真的在，不在就 FileNotFoundError。想"没有就建一个"要用 "a" 或 "w"。</div>
+    </div>
+
+    <div class="quiz" data-right="C" data-bossq="2" data-quiz-id="q4">
+      <div class="quiz-q">B2. finally 块里的代码什么时候执行？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 只有抛异常时</button>
+        <button class="quiz-opt">B. 只有没抛异常时</button>
+        <button class="quiz-opt">C. 无论是否抛异常都会执行</button>
+        <button class="quiz-opt">D. 永远不执行，纯装饰</button>
+      </div>
+      <div class="quiz-expl">finally = "必做"：关文件、释放资源放这里，炸不炸都得做。else 才是"没炸才执行"。</div>
+    </div>
+
+    <div class="quiz" data-right="B" data-bossq="3" data-quiz-id="q5">
+      <div class="quiz-q">B3. <code>math.floor(-2.5)</code> 的值是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. -2</button>
+        <button class="quiz-opt">B. -3</button>
+        <button class="quiz-opt">C. -2.5</button>
+        <button class="quiz-opt">D. 报错</button>
+      </div>
+      <div class="quiz-expl">floor 是"向负无穷取整"，不是"去掉小数"。-2.5 往小的方向走是 -3（M0 讲过的 // 地板除同一个道理）。</div>
+    </div>
+
+    <div class="prog" data-prog-id="b1" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B4 · 稳如老狗的解析器<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>parse_int_safe(s)</code>：尝试把 s 转成整数并返回；转不成（比如 "abc"、"3.5"）就返回 None，<strong>不许崩</strong>。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>parse_int_safe("42") → 42    parse_int_safe("abc") → None</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"parse_int_safe(\"42\")","expect":"42"},{"call":"parse_int_safe(\"abc\")","expect":"None"},{"call":"parse_int_safe(\"  7 \")","expect":"7"},{"call":"parse_int_safe(\"3.5\")","expect":"None"}]'>def parse_int_safe(s):
+    # try int(s)，except ValueError 返回 None
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="b2" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B5 · 文件统计员<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>file_stats(text)</code>：把 text 写入文件 <code>pq_stat.txt</code>（utf-8），再读回，返回元组 <strong>(行数, 单词数)</strong>。空串算 (0, 0)。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>file_stats("hello world\nhi") → (2, 3)   file_stats("") → (0, 0)</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"file_stats(\"a b c\")","expect":"(1, 3)"},{"call":"file_stats(\"\")","expect":"(0, 0)"},{"call":"file_stats(\"x\")","expect":"(1, 1)"}]'>def file_stats(text):
+    # 写入 → 读回 → splitlines() 数行、split() 数词
+    # 返回 (行数, 单词数) 元组
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <button class="submit-btn" id="bossClaim" style="margin-top:14px">🏁 通关判定</button>
+    <div class="boss-unlock" id="bossUnlock">🏆 BOSS 战通关！M5《函数进阶 · 深水区》已解锁 — <a href="m5.html" style="color:inherit;text-decoration:underline">进入下一关 →</a></div>
+  </div>
+
+  <div class="box box-plus">
+    <div class="bt">M4 学完的标志</div>
+    能不查资料写出：with open 的 w/r/a 三姿势、read/readlines 的游标区别、try/except/else/finally 四件套、random.seed 的可复现套路。
+    还卡的话就回去重做对应编程题——判题是匿名的，丢人不丢 XP。
+    <div style="margin-top:12px">
+      <button class="reset-btn" data-reset-page="m4">🧹 重置本关进度</button>
+      <span style="font-size:11.5px;color:var(--muted);margin-left:8px">本关 XP 从总分里扣回，勾选/答题/AC/Boss 全部清零</span>
+    </div>
+  </div>
+</main>
+
+<!-- PAGENAV -->
+<nav class="page-nav" aria-label="关卡导航">
+  <a class="pn-item pn-prev" href="m3.html"><span class="pn-k">← 上一关</span><span class="pn-t">M3 · 函数</span></a>
+  <a class="pn-item pn-map" href="index.html"><span class="pn-k">🗺 关卡地图</span><span class="pn-t">返回首页</span></a>
+  <a class="pn-item pn-next" href="m5.html"><span class="pn-k">下一关 →</span><span class="pn-t">M5 · 函数进阶 · 深水区</span></a>
+</nav>
+<!-- /PAGENAV -->
+<script src="assets/engine.js"></script>
+<script src="assets/boss.js"></script>
+<script src="assets/judge.js"></script>
+<script src="assets/vp.js"></script>
+<script src="assets/highlight.js"></script>
+<script>
+/* ===== 4.1 执行动画：文件读写 ===== */
+VP.mount(document.getElementById("vp41"), {
+  title: "文件读写：写进去 → 追加 → 读回来",
+  sub: "看点：w 模式落笔即写、a 模式接着写、r 模式读全篇；with 结束自动关文件（房卡退房）",
+  code: [
+    'with open("note.txt", "w") as f:',
+    '    f.write("第一行\\n")',
+    'with open("note.txt", "a") as f:',
+    '    f.write("第二行")',
+    'with open("note.txt") as f:',
+    '    print(f.read())'
+  ],
+  steps: [
+    { line: 0, vars: { f: '写模式房卡', '📁 note.txt': '（空文件）' }, out: [], note: '第 1 行执行完：with open(...) as f 就是<b>插房卡进房间</b>——拿到文件对象 f。w 模式会把老文件清空重写。' },
+    { line: 1, vars: { f: '写模式房卡', '📁 note.txt': '"第一行\\n"' }, out: [], note: '第 2 行执行完：f.write 把内容写进文件——看 📁 盒子里的内容变了（\\n 是换行符）。' },
+    { line: 2, vars: { f: '追加模式房卡', '📁 note.txt': '"第一行\\n"' }, out: [], note: '第 3 行执行完：上一个 with 块结束，<b>f 自动关闭（拔卡退房）</b>。现在换 a 模式再开一次：<b>不覆盖，接着末尾写</b>（w 会清空，差别就在这）。' },
+    { line: 3, vars: { f: '追加模式房卡', '📁 note.txt': '"第一行\\n第二行"' }, out: [], note: '第 4 行执行完：第二行接在后面。<b>换行符要自己写</b>——不写 \\n 两行就黏在一起了。' },
+    { line: 4, vars: { f: '读模式房卡', '📁 note.txt': '"第一行\\n第二行"' }, out: [], note: '第 5 行执行完：再拔卡退房，换 r 模式（不写模式默认就是 r）打开——读之前内容都还在。' },
+    { line: 5, vars: { f: '读模式房卡', '📁 note.txt': '"第一行\\n第二行"' }, out: ['第一行', '第二行'], note: '第 6 行执行完：f.read() 一口气读全篇，print 出来两行。程序结束 ✔ 读/写/追加三姿态 + with 自动关门，文件操作的完整基本功。' }
+  ]
+});
+
+/* ===== 4.2 执行动画：异常接住 ===== */
+VP.mount(document.getElementById("vp42"), {
+  title: "一次异常的完整旅程：int(\"abc\") 炸了之后",
+  sub: "看点：炸了之后 try 里剩下的行全跳过，直接跳进 except——程序没崩，继续往下跑",
+  code: [
+    'try:',
+    '    n = int("abc")',
+    '    print("到不了这里")',
+    'except ValueError:',
+    '    print("接住了！")',
+    'print("程序还活着")'
+  ],
+  steps: [
+    { line: 0, vars: {}, out: [], note: '第 1 行执行完：<b>try 戴上安全帽</b>——这块可能出事，出事走 except。' },
+    { line: 1, vars: {}, out: [], note: '第 2 行执行：int("abc")——"abc" 变不了整数。💥 <b>ValueError 炸了！</b>n 没装进去（右边算到一半就出事了）。' },
+    { line: 1, vars: {}, out: [], note: '<b>try 里剩下的第 3 行被整段跳过</b>（警报一响就跑路），程序直接去找型号对得上的 except。' },
+    { line: 3, vars: {}, out: [], note: '第 4 行接住：<b>except ValueError 型号对上了！</b>如果写的是 except KeyError（型号不对），异常就会继续往外抛、程序崩掉。' },
+    { line: 4, vars: {}, out: ['接住了！'], note: '第 5 行执行完：except 块打出「接住了！」。<b>程序没有崩</b>——这就是异常处理的价值。' },
+    { line: 5, vars: {}, out: ['接住了！', '程序还活着'], note: '第 6 行执行完：「程序还活着」。程序结束 ✔ 对比一下：没有 try 的话，第 2 行一炸，后面全都跑不到。' }
+  ]
+});
+
+/* ===== 4.3 执行动画：seed 可复现 ===== */
+VP.mount(document.getElementById("vp43"), {
+  title: "random.seed：把「随机」变成「可复现」",
+  sub: "看点：同一颗种子，洗出来的牌、掷出的骰子每次都一模一样",
+  code: [
+    'import random',
+    'random.seed(42)',
+    'xs = [1, 2, 3, 4, 5]',
+    'random.shuffle(xs)',
+    'print(xs)',
+    'print(random.randint(1, 6))'
+  ],
+  steps: [
+    { line: 0, vars: {}, out: [], note: '第 1 行执行完：import random —— 用上 Python 自带的<b>骰子罐</b>（不用安装、import 就用）。' },
+    { line: 1, vars: {}, out: [], note: '第 2 行执行完：<b>random.seed(42)</b> 给骰子罐拧上"固定起始位置"——之后每次重置再播放，结果完全一样。' },
+    { line: 2, vars: { xs: '[1, 2, 3, 4, 5]' }, out: [], note: '第 3 行执行完：xs 盒子创建——一副待洗的牌。' },
+    { line: 3, vars: { xs: '[4, 2, 3, 5, 1]' }, out: [], note: '第 4 行执行完：random.shuffle(xs) <b>原地洗牌</b>（列表直接变了，没有返回值）。种子固定 → 洗出来的顺序永远是这一副。' },
+    { line: 4, vars: { xs: '[4, 2, 3, 5, 1]' }, out: ['[4, 2, 3, 5, 1]'], note: '第 5 行执行完：输出确认 <b>[4, 2, 3, 5, 1]</b>。' },
+    { line: 5, vars: { xs: '[4, 2, 3, 5, 1]' }, out: ['[4, 2, 3, 5, 1]', '2'], note: '第 6 行执行完：randint(1, 6) 掷骰子 → <b>2</b>（种子固定，也是定值）。程序结束 ✔ 调试、对拍、出题都靠 seed 复现；不写 seed 就是每次都不同的真随机。' }
+  ]
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python 二分、滑动窗口、前缀和与 DP · M8 算法全家桶 — Python 动起来</title>
+<meta name="description" content="排序与二分查找、双指针与滑动窗口、前缀和与差分、回溯与动态规划——四大竞赛套路逐个拆。逐行看代码怎么跑，写完当场判题。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Python 动起来">
+<meta property="og:title" content="Python 二分、滑动窗口、前缀和与 DP · M8 算法全家桶 — Python 动起来">
+<meta property="og:description" content="排序与二分查找、双指针与滑动窗口、前缀和与差分、回溯与动态规划——四大竞赛套路逐个拆。逐行看代码怎么跑，写完当场判题。">
+<meta property="og:url" content="https://buzai946.github.io/python-in-motion/m8.html">
+<meta property="og:image" content="https://buzai946.github.io/python-in-motion/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Python 二分、滑动窗口、前缀和与 DP · M8 算法全家桶 — Python 动起来">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://buzai946.github.io/python-in-motion/assets/og-image.png">
+<meta name="twitter:image:alt" content="Python 二分、滑动窗口、前缀和与 DP · M8 算法全家桶 — Python 动起来">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body style="--acc:#9BB8D4; --acc-2:#C4D6EA">
+
+<header class="hud">
+  <a class="logo" href="index.html">Python 动起来<span class="sub">零基础闯关 · 代码可视化</span></a>
+  <span class="lvl-badge" data-hud="lvl">Lv0 见习</span>
+  <div class="xp-wrap">
+    <div class="xp-label"><span>经验</span><span data-hud="xptext">0 / 50 XP</span></div>
+    <div class="xp-bar"><div class="xp-fill" data-hud="xpfill"></div></div>
+  </div>
+  <span class="streak-chip" data-hud="streak">🔥 连击 0 天</span>
+  <span class="spacer"></span>
+  <button class="theme-btn">切换纸媒风</button>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title">M8 · 算法全家桶</h1>
+  <p class="page-sub">这一关不教你背答案，教你认题型：看到「连续子数组最值」想到滑窗，看到「方案数」想到 DP，看到「有序查找」想到二分。每个套路都配可运行模板和当场判题。</p>
+
+    <!-- ========== 8.1 排序与二分：把 O(n) 砍成 O(log n) ========== -->
+  <div class="sec" id="s1">
+    <div class="sec-h"><span class="n">8.1</span><h3>排序与二分：把 O(n) 砍成 O(log n)</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      有序是算法最大的杠杆。<code>sorted()</code> / <code>list.sort()</code> 用 Timsort（O(n log n)），<code>key=</code> 能按任意规则排；排好之后 <code>bisect</code> 用<strong>二分</strong>找位置，单次 O(log n)。竞赛里「最大值最小化 / 最小值最大化」这两类问法，几乎都是<strong>二分答案</strong>：不找答案，而是猜答案再验证可行性。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 冒泡排序：每一轮把最大的数送到末尾</div>
+    <div id="sp81"></div>
+
+    <div class="sub-h">sorted / bisect / 手写二分模板</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">sort_binary.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>import bisect
+
+a = [5, 2, 9, 1]
+print(sorted(a))                       # [1, 2, 5, 9]
+print(sorted(a, reverse=True))         # [9, 5, 2, 1]
+print(sorted(['ccc','a','bb'], key=len))  # ['a', 'bb', 'ccc']
+
+arr = [1, 3, 3, 5, 8]
+print(bisect.bisect_left(arr, 3))      # 1 —— 第一个 &gt;= 3 的位置
+print(bisect.bisect_right(arr, 3))     # 3 —— 第一个 &gt; 3 的位置
+bisect.insort(arr, 4); print(arr)      # [1, 3, 3, 4, 5, 8]
+
+# 手写 lower_bound：返回第一个 &gt;= x 的下标，不存在返回 len(arr)
+def lower_bound(arr, x):
+    l, r = 0, len(arr)                # 左闭右开 [l, r)
+    while l &lt; r:
+        m = (l + r) // 2
+        if arr[m] &lt; x: l = m + 1
+        else: r = m
+    return l
+print(lower_bound([1,3,3,5], 3), lower_bound([1,3,5], 9))  # 1 3</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="B" data-quiz-id="q0">
+      <div class="quiz-q">1️⃣ <code>bisect.bisect_left([1, 3, 3, 5], 3)</code> 返回？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 0</button>
+        <button class="quiz-opt">B. 1</button>
+        <button class="quiz-opt">C. 2</button>
+        <button class="quiz-opt">D. 3</button>
+      </div>
+      <div class="quiz-expl">bisect_left 返回「第一个 ≥ x」的插入位置。3 第一次出现在下标 1，所以是 1；bisect_right 才会返回 3。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p1" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 手写 lower_bound<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>lower_bound(arr, x)</code>：在<strong>升序</strong>数组里返回第一个 <code>≥ x</code> 的下标；若全都小于 x，返回 <code>len(arr)</code>。要求 O(log n)。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>lower_bound([1,3,3,5], 3) → 1    lower_bound([1,3,3,5], 4) → 3    lower_bound([1,3,5], 9) → 3</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"lower_bound([1,3,3,5], 3)","expect":"1"},{"call":"lower_bound([1,3,3,5], 4)","expect":"3"},{"call":"lower_bound([1,3,5], 0)","expect":"0"},{"call":"lower_bound([1,3,5], 9)","expect":"3"},{"call":"lower_bound([], 2)","expect":"0"}]'>def lower_bound(arr, x):
+    # 左闭右开 [l, r)：arr[m] &lt; x 就 l = m+1，否则 r = m
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ========== 8.2 双指针与滑动窗口：别重复算 ========== -->
+  <div class="sec" id="s2">
+    <div class="sec-h"><span class="n">8.2</span><h3>双指针与滑动窗口：别重复算</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      <strong>双指针</strong>分两种：对撞指针（有序数组里两头往中间夹，找两数之和）和快慢指针。<strong>滑动窗口</strong>的精髓是「窗口右进一步、左退一步，只做增量更新」：把定长窗口求和从 O(n·k) 压到 O(n)，因为新窗口 = 旧窗口 − 出去的 + 进来的。看到「连续子串 / 连续子数组 + 最值」就该条件反射想到它。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 定长窗口：只做加减，不重新求和</div>
+    <div id="vp82"></div>
+
+    <div class="sub-h">对撞指针 / 定长窗口 / 变长窗口</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">two_pointer.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>def two_sum_sorted(nums, target):
+    l, r = 0, len(nums) - 1
+    while l &lt; r:
+        s = nums[l] + nums[r]
+        if s == target: return [l, r]
+        if s &lt; target: l += 1        # 和太小，左指针右移变大
+        else: r -= 1                 # 和太大，右指针左移变小
+    return []
+
+print(two_sum_sorted([1,2,4,6,8], 10))   # [1, 4]
+
+def max_sum_window(nums, k):            # 定长窗口 O(n)
+    cur = best = sum(nums[:k])
+    for i in range(k, len(nums)):
+        cur += nums[i] - nums[i-k]     # 只做增量
+        best = max(best, cur)
+    return best
+
+print(max_sum_window([2,1,5,1,3,2], 3))  # 9
+
+# 变长窗口模板（最长无重复子串）：右指针扩张，冲突时左指针收缩
+def longest_unique(s):
+    seen, l, best = {}, 0, 0
+    for r, ch in enumerate(s):
+        if ch in seen and seen[ch] &gt;= l: l = seen[ch] + 1
+        seen[ch] = r; best = max(best, r - l + 1)
+    return best</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="C" data-quiz-id="q1">
+      <div class="quiz-q">2️⃣ 滑动窗口能把求和从 O(n·k) 降到 O(n)，靠的是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 先把数组排序</button>
+        <button class="quiz-opt">B. 用哈希表缓存所有窗口</button>
+        <button class="quiz-opt">C. 新窗口只减去离开的元素、加上新进的元素</button>
+        <button class="quiz-opt">D. 用递归代替循环</button>
+      </div>
+      <div class="quiz-expl">相邻两个窗口只差一进一出，cur += nums[i] - nums[i-k] 就是全部工作，每个元素进出各一次，所以总 O(n)。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p2" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 定长窗口最大和<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>max_sum_window(nums, k)</code>：返回长度为 <code>k</code> 的<strong>连续子数组</strong>的最大和（数组长度一定 ≥ k）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>max_sum_window([2,1,5,1,3,2], 3) → 9    max_sum_window([1,2,3], 2) → 5</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"max_sum_window([2,1,5,1,3,2], 3)","expect":"9"},{"call":"max_sum_window([1,2,3], 2)","expect":"5"},{"call":"max_sum_window([4], 1)","expect":"4"},{"call":"max_sum_window([5,5,5], 3)","expect":"15"}]'>def max_sum_window(nums, k):
+    cur = sum(nums[:k])
+    # 每挪一格：cur += nums[i] - nums[i-k]
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ========== 8.3 前缀和与差分：区间查询 O(1) ========== -->
+  <div class="sec" id="s3">
+    <div class="sec-h"><span class="n">8.3</span><h3>前缀和与差分：区间查询 O(1)</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      <strong>前缀和</strong>把「前 n 项和」提前算成一张表：<code>pre[i] = a[0]+…+a[i-1]</code>，于是区间 <code>[l, r]</code> 的和就是 <code>pre[r+1] - pre[l]</code>，一次减法搞定。<strong>差分</strong>是它的逆运算：要给区间 <code>[l, r]</code> 整体加 v，只需 <code>d[l]+=v; d[r+1]-=v</code>，最后再做一次前缀和还原。一个管「查」，一个管「改」，都是赛场抢分模板。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 前缀和表：一次减法拿到区间和</div>
+    <div id="vp83"></div>
+
+    <div class="sub-h">一维前缀和 / 差分打标记 / 二维前缀和思路</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">prefix_diff.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>nums = [1, 2, 3, 4, 5]
+pre = [0]
+for x in nums: pre.append(pre[-1] + x)
+print(pre)                       # [0, 1, 3, 6, 10, 15]
+
+def range_sum(pre, l, r):        # 闭区间 [l, r]
+    return pre[r + 1] - pre[l]
+print(range_sum(pre, 1, 3))      # 9 = 2+3+4
+
+# 差分：给 [l, r] 整体 +v，只改两个端点
+def range_add(n, ops):
+    d = [0] * (n + 1)
+    for l, r, v in ops:
+        d[l] += v; d[r + 1] -= v
+    cur, out = 0, []
+    for i in range(n):
+        cur += d[i]; out.append(cur)
+    return out
+
+print(range_add(5, [(1, 3, 2), (0, 2, 1)]))  # [1, 3, 3, 2, 0]
+
+# 二维前缀和：pre[i][j] = 矩阵 (0,0)..(i-1,j-1) 的和，
+# 子矩阵和 = pre[r2+1][c2+1] - pre[r1][c2+1] - pre[r2+1][c1] + pre[r1][c1]</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q2">
+      <div class="quiz-q">3️⃣ 一维前缀和 <code>pre</code>（<code>pre[0]=0</code>）求闭区间 <code>[l, r]</code> 的和，正确写法是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. pre[r+1] - pre[l]</button>
+        <button class="quiz-opt">B. pre[r] - pre[l]</button>
+        <button class="quiz-opt">C. pre[r+1] - pre[l+1]</button>
+        <button class="quiz-opt">D. pre[r] - pre[l-1]</button>
+      </div>
+      <div class="quiz-expl">pre[i] 是前 i 项之和，所以前 r+1 项减前 l 项正好剩下 [l, r]。少加 1 是最高频的 off-by-one 错误。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p3" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 批量区间求和<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>range_sum(nums, queries)</code>：<code>queries</code> 是一串闭区间 <code>[l, r]</code>，返回每个区间和组成的列表。要求用前缀和，别在查询里套循环。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>range_sum([1,2,3,4,5], [(0,2),(1,3),(0,4)]) → [6, 9, 15]</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"range_sum([1,2,3,4,5], [(0,2),(1,3),(0,4)])","expect":"[6, 9, 15]"},{"call":"range_sum([10], [(0,0)])","expect":"[10]"},{"call":"range_sum([2,4,6], [(1,2)])","expect":"[10]"},{"call":"range_sum([3,1,4,1,5], [(2,2),(0,1)])","expect":"[4, 4]"}]'>def range_sum(nums, queries):
+    pre = [0]
+    # 先造前缀和表，再 [pre[r+1] - pre[l] for l, r in queries]
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ========== 8.4 回溯与动态规划：穷举 vs 记住 ========== -->
+  <div class="sec" id="s4">
+    <div class="sec-h"><span class="n">8.4</span><h3>回溯与动态规划：穷举 vs 记住</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      <strong>回溯</strong>是「带撤销的穷举」：选一个 → 往下走 → 走不通就撤回（<code>path.pop()</code>），适合全排列、子集、N 皇后。<strong>动态规划</strong>则要求两个前提：<strong>重叠子问题</strong> + <strong>最优子结构</strong>——把算过的结果存进 dp 表，同一个状态只算一次。爬楼梯 <code>dp[i] = dp[i-1] + dp[i-2]</code> 是最短入门例子；看到「有多少种 / 最大最小 / 能否达成」且规模大，先想 DP 而不是暴力枚举。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 爬楼梯：dp 表一格格长出来</div>
+    <div id="vp84"></div>
+
+    <div class="sub-h">回溯模板 / DP 爬楼梯 / 01 背包</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">backtrack_dp.py</span><button class="run-btn">▶ 运行</button></div>
+<pre># 回溯：全排列（选 → 递归 → 撤销）
+def permute(nums):
+    res, path, used = [], [], [False] * len(nums)
+    def dfs():
+        if len(path) == len(nums):
+            res.append(path[:]); return
+        for i, x in enumerate(nums):
+            if used[i]: continue
+            used[i] = True; path.append(x)
+            dfs()
+            path.pop(); used[i] = False     # ← 撤销，回溯的灵魂
+    dfs(); return res
+
+print(permute([1, 2]))               # [[1, 2], [2, 1]]
+
+# DP 爬楼梯：空间压到 O(1)
+def climb(n):
+    a = b = 1
+    for _ in range(2, n + 1): a, b = b, a + b
+    return b
+print(climb(6))                      # 13
+
+# 01 背包：每件物品选或不选，容量 cap 下的最大价值
+def knapsack(w, v, cap):
+    dp = [0] * (cap + 1)
+    for i in range(len(w)):
+        for c in range(cap, w[i] - 1, -1):   # 倒序！正序会重复选同一件
+            dp[c] = max(dp[c], dp[c - w[i]] + v[i])
+    return dp[cap]</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="D" data-quiz-id="q3">
+      <div class="quiz-q">4️⃣ 一道题适合用动态规划而不是暴力回溯，通常因为它具备？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 数据规模很小</button>
+        <button class="quiz-opt">B. 答案一定是布尔值</button>
+        <button class="quiz-opt">C. 需要输出所有方案</button>
+        <button class="quiz-opt">D. 重叠子问题 + 最优子结构</button>
+      </div>
+      <div class="quiz-expl">DP 靠「同一状态只算一次」省时间；若没有重叠子问题，记忆化没有收益，回溯反而更直接。要输出全部方案时通常仍用回溯。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p4" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 爬楼梯<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>climb_stairs(n)</code>：每次可迈 1 阶或 2 阶，求走到第 <code>n</code> 阶共有多少种走法。<code>n=0</code> 算 1 种。要求能扛住 <code>n=30</code>。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>climb_stairs(2) → 2    climb_stairs(6) → 13    climb_stairs(10) → 89</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"climb_stairs(0)","expect":"1"},{"call":"climb_stairs(1)","expect":"1"},{"call":"climb_stairs(2)","expect":"2"},{"call":"climb_stairs(6)","expect":"13"},{"call":"climb_stairs(10)","expect":"89"},{"call":"climb_stairs(30)","expect":"1346269"}]'>def climb_stairs(n):
+    a = b = 1
+    # dp[i] = dp[i-1] + dp[i-2]，压成两个变量 rolling
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ========== BOSS 战 ========== -->
+<!-- Boss 三题 qid 写死为历史存档键：增删正文选择题不会让它们整体平移，
+     旧存档里的 quizDone 记录也不会失配 -->
+  <div class="boss" id="boss">
+    <div class="boss-t">⚔ BOSS 战 · 算法套路毕业试炼
+      <span class="timer" id="bossTimer">30:00</span>
+    </div>
+    <p class="hint">规则：30 分钟内完成 3 道选择 + 2 道编程。编程题 <strong>2 道 AC</strong> 且选择全对即通关，+100 XP。本关考四个套路：二分、滑窗、前缀和、DP。写模板不难，难的是一眼认出题型该用哪个。</p>
+    <button class="submit-btn" id="bossStart" style="margin-bottom:16px">🚀 开战（开始计时）</button>
+
+    <div class="quiz" data-right="B" data-quiz-id="q4" data-bossq="1">
+      <div class="quiz-q">B1. 在长度 n 的<strong>有序</strong>数组里二分查找，时间复杂度是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. O(1)</button>
+        <button class="quiz-opt">B. O(log n)</button>
+        <button class="quiz-opt">C. O(n)</button>
+        <button class="quiz-opt">D. O(n log n)</button>
+      </div>
+      <div class="quiz-expl">每次把范围砍一半，最多 log₂n 次。前提是数组有序——无序先排序就是 O(n log n) 了。</div>
+    </div>
+
+    <div class="quiz" data-right="C" data-quiz-id="q5" data-bossq="2">
+      <div class="quiz-q">B2. 「求连续子数组的最大和（长度固定为 k）」最贴切的套路是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 二分答案</button>
+        <button class="quiz-opt">B. 并查集</button>
+        <button class="quiz-opt">C. 定长滑动窗口</button>
+        <button class="quiz-opt">D. 最小堆</button>
+      </div>
+      <div class="quiz-expl">连续 + 定长 + 最值 → 定长滑窗，每步只做一进一出的增量更新，O(n)。</div>
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q6" data-bossq="3">
+      <div class="quiz-q">B3. 01 背包的 dp 数组为什么要<strong>倒序</strong>遍历容量？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 防止同一件物品被重复选入</button>
+        <button class="quiz-opt">B. 让结果自动升序</button>
+        <button class="quiz-opt">C. 倒序更快</button>
+        <button class="quiz-opt">D. 为了配合二分</button>
+      </div>
+      <div class="quiz-expl">正序遍历时 dp[c-w[i]] 可能已经被本轮更新过，等于把第 i 件用了两次；倒序保证它来自上一轮，每件只用一次。</div>
+    </div>
+
+    <div class="prog" data-prog-id="b1" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B4 · 有序数组两数之和<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>two_sum_sorted(nums, target)</code>：nums <strong>升序</strong>，返回和为 target 的两个元素的<strong>下标列表</strong> <code>[i, j]</code>（i &lt; j）；无解返回空列表。要求 O(n)。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>two_sum_sorted([1,2,4,6,8], 10) → [1, 4]</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"two_sum_sorted([1,2,4,6,8], 10)","expect":"[1, 4]"},{"call":"two_sum_sorted([1,3,5], 8)","expect":"[1, 2]"},{"call":"two_sum_sorted([1,2], 3)","expect":"[0, 1]"},{"call":"two_sum_sorted([1,2,3], 99)","expect":"[]"}]'>def two_sum_sorted(nums, target):
+    l, r = 0, len(nums) - 1
+    # 和太小 l += 1，太大 r -= 1
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="b2" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B5 · 最大子段和<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>max_subarray_sum(nums)</code>：返回<strong>连续子数组</strong>的最大和（子数组至少含一个元素，全负数时返回最大的那个负数）。要求 O(n)。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>max_subarray_sum([-2,1,-3,4,-1,2,1,-5,4]) → 6    max_subarray_sum([-5]) → -5</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"max_subarray_sum([-2,1,-3,4,-1,2,1,-5,4])","expect":"6"},{"call":"max_subarray_sum([1,2,3])","expect":"6"},{"call":"max_subarray_sum([-5])","expect":"-5"},{"call":"max_subarray_sum([-1,-2])","expect":"-1"}]'>def max_subarray_sum(nums):
+    cur = best = nums[0]
+    # cur = max(x, cur + x)：要么另起炉灶，要么接上前面
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <button class="submit-btn" id="bossClaim" style="margin-top:14px">🏁 通关判定</button>
+    <div class="boss-unlock" id="bossUnlock">🏆 BOSS 战通关！M8 算法全家桶 <strong>四大套路认得出也写得出</strong>——<a href="m9.html" style="color:inherit;text-decoration:underline">进入下一关 →</a> · <a href="index.html" style="color:inherit;text-decoration:underline">回地图 →</a> 看看整体进度</div>
+  </div>
+
+  <div class="box box-plus">
+    <div class="bt">M8 学完的标志</div>
+    能不查资料写出：lower_bound 二分模板、定长滑窗、前缀和区间查询、DP 爬楼梯与 01 背包，并说清各自复杂度与适用题型。
+    <div style="margin-top:12px">
+      <button class="reset-btn" data-reset-page="m8">🧹 重置本关进度</button>
+      <span style="font-size:11.5px;color:var(--muted);margin-left:8px">本关 XP 从总分里扣回，勾选/答题/AC/Boss 全部清零</span>
+    </div>
+  </div>
+</main>
+
+<!-- PAGENAV -->
+<nav class="page-nav" aria-label="关卡导航">
+  <a class="pn-item pn-prev" href="m7.html"><span class="pn-k">← 上一关</span><span class="pn-t">M7 · 数据结构</span></a>
+  <a class="pn-item pn-map" href="index.html"><span class="pn-k">🗺 关卡地图</span><span class="pn-t">返回首页</span></a>
+  <a class="pn-item pn-next" href="m9.html"><span class="pn-k">下一关 →</span><span class="pn-t">M9 · 工程与性能</span></a>
+</nav>
+<!-- /PAGENAV -->
+<script src="assets/engine.js"></script>
+<script src="assets/boss.js"></script>
+<script src="assets/judge.js"></script>
+<script src="assets/vp.js"></script>
+<script src="assets/sp.js"></script>
+<script src="assets/highlight.js"></script>
+<script>SP.mount(document.getElementById("sp81"), {
+  "title": "冒泡排序逐帧回放",
+  "slogan": "相邻两两比较，大的往后换；一轮下来最大的一定就位",
+  "algo": "bubble",
+  "arr": [
+    6,
+    2,
+    9,
+    4,
+    1
+  ],
+  "code": [
+    "arr = [6, 2, 9, 4, 1]",
+    "n = len(arr)",
+    "for i in range(n - 1):",
+    "    for j in range(n - 1 - i):",
+    "        if arr[j] > arr[j + 1]:",
+    "            arr[j], arr[j + 1] = arr[j + 1], arr[j]",
+    "print(arr)"
+  ],
+  "notes": {
+    "start": "▶ 初始数组 <b>[6, 2, 9, 4, 1]</b>。红色是正在比较的一对，绿色是已经就位的元素——步骤由真实冒泡算法跑出来，不是手摆的。"
+  }
+});
+
+VP.mount(document.getElementById("vp82"), {
+  "title": "滑动窗口：长度为 3 的窗口往右挪",
+  "sub": "看点：每挪一格只减掉离开的元素、加上新进的元素，全程不再 sum 一遍",
+  "code": [
+    "nums = [2, 1, 5, 1, 3, 2]",
+    "k = 3",
+    "cur = sum(nums[:k])",
+    "best = cur",
+    "for i in range(k, len(nums)):",
+    "    cur += nums[i] - nums[i - k]",
+    "    best = max(best, cur)",
+    "print(cur)",
+    "print(best)"
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "vars": {
+        "nums": "[2, 1, 5, 1, 3, 2]",
+        "k": "3"
+      },
+      "note": "窗口长度 k=3。先看第一个窗口 <b>[2, 1, 5]</b>。",
+      "out": []
+    },
+    {
+      "line": 3,
+      "vars": {
+        "cur": "8",
+        "best": "8"
+      },
+      "note": "第 3-4 行：第一个窗口和 = 2+1+5 = <b>8</b>，当前最优也是 8。",
+      "out": []
+    },
+    {
+      "line": 4,
+      "vars": {
+        "cur": "8",
+        "best": "8",
+        "i": "3"
+      },
+      "note": "第 5 行开始循环：窗口右边界从下标 3 起一格格往右。",
+      "out": []
+    },
+    {
+      "line": 5,
+      "vars": {
+        "cur": "9",
+        "best": "9",
+        "i": "4"
+      },
+      "note": "第 6 行：挪一格 = 减掉离开的、加上进来的。窗口 <b>[5, 1, 3]</b> 的和变成 9，刷新最优。注意<strong>没有重新求和</strong>。",
+      "out": []
+    },
+    {
+      "line": 6,
+      "vars": {
+        "cur": "6",
+        "best": "9",
+        "i": "5"
+      },
+      "note": "循环结束：最后一个窗口 <b>[1, 3, 2]</b> 和为 6，但历史最优仍是 9。",
+      "out": []
+    },
+    {
+      "line": 7,
+      "vars": {
+        "cur": "6"
+      },
+      "note": "第 8 行：打印最后窗口的和。",
+      "out": [
+        "6"
+      ]
+    },
+    {
+      "line": 8,
+      "vars": {
+        "best": "9"
+      },
+      "note": "第 9 行：打印全程最大窗口和 <b>9</b>。程序结束 ✔ 复杂度 O(n)，n 再大也不怕。",
+      "out": [
+        "6",
+        "9"
+      ]
+    }
+  ]
+});
+
+VP.mount(document.getElementById("vp83"), {
+  "title": "前缀和：区间 [l, r] 为什么只要一次减法",
+  "sub": "看点：pre 多开一格存 0，pre[r+1] - pre[l] 正好把前 l 项抵消掉",
+  "code": [
+    "nums = [1, 2, 3, 4, 5]",
+    "pre = [0]",
+    "for x in nums:",
+    "    pre.append(pre[-1] + x)",
+    "print(pre)",
+    "print(pre[3] - pre[1])",
+    "print(pre[5] - pre[2])"
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "vars": {
+        "nums": "[1, 2, 3, 4, 5]",
+        "pre": "[0]"
+      },
+      "note": "pre 先放一个 <b>0</b> 当哨兵，这样 pre[i] 表示「前 i 个元素的和」，下标不会错位。",
+      "out": []
+    },
+    {
+      "line": 3,
+      "vars": {
+        "pre": "[0, 1, 3, 6, 10, 15]",
+        "x": "5"
+      },
+      "note": "逐个累加：pre 变成 <b>[0, 1, 3, 6, 10, 15]</b>。这一步 O(n)，只做一次。",
+      "out": []
+    },
+    {
+      "line": 4,
+      "vars": {
+        "pre": "[0, 1, 3, 6, 10, 15]"
+      },
+      "note": "第 5 行：打印整张前缀和表。",
+      "out": [
+        "[0, 1, 3, 6, 10, 15]"
+      ]
+    },
+    {
+      "line": 5,
+      "vars": {
+        "pre": "[0, 1, 3, 6, 10, 15]"
+      },
+      "note": "第 6 行：pre[3]-pre[1] = 6-1 = <b>5</b>，正是 nums[1..2] = 2+3。",
+      "out": [
+        "[0, 1, 3, 6, 10, 15]",
+        "5"
+      ]
+    },
+    {
+      "line": 6,
+      "vars": {
+        "pre": "[0, 1, 3, 6, 10, 15]"
+      },
+      "note": "第 7 行：pre[5]-pre[2] = 15-3 = <b>12</b>，正是 nums[2..4] = 3+4+5。程序结束 ✔ 查询 O(1)。",
+      "out": [
+        "[0, 1, 3, 6, 10, 15]",
+        "5",
+        "12"
+      ]
+    }
+  ]
+});
+
+VP.mount(document.getElementById("vp84"), {
+  "title": "动态规划：dp 表是怎么被填出来的",
+  "sub": "看点：每一步都只用到前两格，所以可以压成两个变量，空间 O(1)",
+  "code": [
+    "n = 6",
+    "dp = [0] * (n + 1)",
+    "dp[0] = 1",
+    "dp[1] = 1",
+    "for i in range(2, n + 1):",
+    "    dp[i] = dp[i - 1] + dp[i - 2]",
+    "print(dp)",
+    "print(dp[n])"
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "vars": {
+        "n": "6",
+        "dp": "[0, 0, 0, 0, 0, 0, 0]"
+      },
+      "note": "开一张长度 n+1 的表，dp[i] 表示「走到第 i 阶的走法数」。",
+      "out": []
+    },
+    {
+      "line": 3,
+      "vars": {
+        "dp": "[1, 1, 0, 0, 0, 0, 0]"
+      },
+      "note": "边界：0 阶 1 种（什么都不做），1 阶 1 种（迈一步）。<strong>边界错了整张表全错</strong>。",
+      "out": []
+    },
+    {
+      "line": 5,
+      "vars": {
+        "dp": "[1, 1, 2, 3, 5, 8, 13]",
+        "i": "6"
+      },
+      "note": "循环填表：每次只用到 <b>dp[i-1]</b> 和 <b>dp[i-2]</b>，正是「重叠子问题」——所以暴力递归会重复算爆。",
+      "out": []
+    },
+    {
+      "line": 6,
+      "vars": {
+        "dp": "[1, 1, 2, 3, 5, 8, 13]"
+      },
+      "note": "第 7 行：打印整张 dp 表，是熟悉的斐波那契数列。",
+      "out": [
+        "[1, 1, 2, 3, 5, 8, 13]"
+      ]
+    },
+    {
+      "line": 7,
+      "vars": {
+        "dp": "[1, 1, 2, 3, 5, 8, 13]"
+      },
+      "note": "第 8 行：dp[6] = <b>13</b> 种走法。程序结束 ✔ 只用到前两格，可以压成 a、b 两个变量，空间降到 O(1)。",
+      "out": [
+        "[1, 1, 2, 3, 5, 8, 13]",
+        "13"
+      ]
+    }
+  ]
+});
+
+</script>
+</body>
+</html>

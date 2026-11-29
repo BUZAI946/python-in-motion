@@ -1,0 +1,327 @@
+<!-- ========== 2.1 列表基础 ========== -->
+  <div class="sec" id="s1">
+    <div class="sec-h"><span class="n">2.1</span><h3>列表：增删改查</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      列表是<strong>一列可以随时增删的车厢</strong>——比字符串灵活（字符串不可变，列表随便改）。<br>
+      四件套：<strong>查</strong>用下标 <code>xs[0]</code>（跟字符串同规矩）；<strong>改</strong>直接 <code>xs[0] = 9</code>；<strong>增</strong>有 <code>append</code>（尾部加一个）/<code>insert</code>（指定位置插）/<code>extend</code>（并一整列）；<strong>删</strong>有 <code>pop</code>（按位置拿走）/ <code>remove</code>（按值拿走第一个）。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 列表 CRUD：车厢随时挂、随时摘</div>
+    <div id="vp21"></div>
+
+    <div class="code">
+      <div class="code-bar"><span class="fn">list_crud.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>xs = [<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>]
+
+xs.append(<span class="n">40</span>)          <span class="c"># 尾部追加 → [10,20,30,40]</span>
+xs.insert(<span class="n">0</span>, <span class="n">5</span>)         <span class="c"># 0 号位插入 → [5,10,20,30,40]</span>
+xs.extend([<span class="n">50</span>, <span class="n">60</span>])     <span class="c"># 并进一整列 → [5,...,50,60]</span>
+<span class="f">print</span>(xs)
+
+last = xs.pop()           <span class="c"># 拿走末尾 → 60（pop 有返回值！）</span>
+first = xs.pop(<span class="n">0</span>)        <span class="c"># 拿走 0 号位 → 5</span>
+xs.remove(<span class="n">30</span>)          <span class="c"># 按值删第一个 30（返回 None）</span>
+<span class="f">print</span>(xs, last, first)
+
+xs[<span class="n">0</span>] = <span class="n">999</span>           <span class="c"># 直接改 → [999,20,40,50]</span>
+<span class="f">print</span>(xs[<span class="n">1</span>:<span class="n">3</span>])          <span class="c"># 切片：[20, 40]（列表切片和字符串同规矩）</span>
+<span class="f">print</span>(<span class="f">len</span>(xs), <span class="f">sum</span>(xs), <span class="f">max</span>(xs), <span class="f">min</span>(xs))   <span class="c"># 万能四连问</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="box box-warn">
+      <div class="bt">千年坑：append vs extend</div>
+      <code>xs.append([3, 4])</code> 会把整个列表<strong>当成一个元素</strong>塞进去 → <code>[1, 2, [3, 4]]</code>！要合并两列用 <code>extend</code> 或 <code>+=</code>。
+    </div>
+
+    <div class="quiz" data-right="D" data-quiz-id="q0">
+      <div class="quiz-q">1️⃣ <code>xs = [1, 2]</code>，执行 <code>xs.append([3, 4])</code> 后 xs 是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. [1, 2, 3, 4]</button>
+        <button class="quiz-opt">B. [1, 2]</button>
+        <button class="quiz-opt">C. [[1,2], [3,4]]</button>
+        <button class="quiz-opt">D. [1, 2, [3, 4]]</button>
+      </div>
+      <div class="quiz-expl">append 只加"一个"元素——那个元素恰好是个列表，就整个塞进去。要合并用 extend 或 +=。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p1" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 第二名<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>second_max(nums)</code>：返回列表中<strong>第二大的数</strong>（列表至少 2 个元素，可能有重复）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>second_max([1, 3, 2])    → 2
+second_max([5, 5, 4])    → 4</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"second_max([1, 3, 2])","expect":"2"},{"call":"second_max([5, 5, 4])","expect":"4"},{"call":"second_max([9, 1])","expect":"1"},{"call":"second_max([7, 7, 7, 3])","expect":"3"}]'>def second_max(nums):
+    # 提示：先 set 去重，再排序取倒数第二
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== 2.2 列表进阶 ========== -->
+  <div class="sec" id="s2">
+    <div class="sec-h"><span class="n">2.2</span><h3>列表进阶：排序与推导式</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      <strong>sorted</strong> 是"复印一份排好给你"（原件不动）；<strong>.sort()</strong> 是"当场重排原件"（返回 None）。<br>
+      <strong>推导式</strong>是列表的流水线写法：四行 for 循环压成一行，还会更快的错觉没有但代码确实更爽。
+    </div>
+
+    <div class="sub-h">① sort 与 sorted 的关键区别</div>
+    <div id="vp22"></div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">list_sort.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>a = [<span class="n">3</span>, <span class="n">1</span>, <span class="n">2</span>]
+b = <span class="f">sorted</span>(a)          <span class="c"># 返回"排好序的新列表"，a 原封不动</span>
+<span class="f">print</span>(a, b)            <span class="c"># [3,1,2] [1,2,3]</span>
+
+a.sort()                <span class="c"># 就地排序：改 a 自己，返回 None</span>
+<span class="f">print</span>(a)               <span class="c"># [1,2,3]</span>
+
+a.sort(reverse=<span class="n">True</span>)   <span class="c"># 降序 [3,2,1]</span>
+
+words = [<span class="s">"banana"</span>, <span class="s">"kiwi"</span>, <span class="s">"apple"</span>]
+words.sort(key=<span class="f">len</span>)     <span class="c"># 按长度排：kiwi(4) apple(5) banana(6)</span>
+<span class="f">print</span>(words)
+
+<span class="c"># ⚠ 千年坑：a = a.sort() 之后 a 变 None！sort 返回 None，别接</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="sub-h">② 列表推导式：一行顶四行</div>
+    <div id="vp22b"></div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">list_comp.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>squares = [x*x <span class="k">for</span> x <span class="k">in</span> <span class="f">range</span>(<span class="n">5</span>)]
+<span class="f">print</span>(squares)                <span class="c"># [0,1,4,9,16] —— 等价于 4 行 for 循环</span>
+
+mult3 = [x <span class="k">for</span> x <span class="k">in</span> <span class="f">range</span>(<span class="n">20</span>) <span class="k">if</span> x % <span class="n">3</span> == <span class="n">0</span>]
+<span class="f">print</span>(mult3)                   <span class="c"># 还能带 if 过滤</span>
+
+pairs = [(x, y) <span class="k">for</span> x <span class="k">in</span> <span class="s">"ab"</span> <span class="k">for</span> y <span class="k">in</span> <span class="s">"12"</span>]
+<span class="f">print</span>(pairs)                   <span class="c"># 双层 for = 笛卡尔积</span>
+
+<span class="c"># 读法（从中间往外读）："对 range(5) 里的每个 x，产出 x*x"</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="prog" data-prog-id="p2" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 按绝对值排序<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>sort_by_abs(nums)</code>：返回按<strong>绝对值从小到大</strong>排序的新列表（用 sorted + key）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>sort_by_abs([-5, 2, -1]) → [-1, 2, -5]</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"sort_by_abs([-5, 2, -1])","expect":"[-1, 2, -5]"},{"call":"sort_by_abs([3, -2, 1])","expect":"[1, -2, 3]"},{"call":"sort_by_abs([])","expect":"[]"}]'>def sort_by_abs(nums):
+    # 提示：sorted(nums, key=abs)
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== 2.3 元组 ========== -->
+  <div class="sec" id="s3">
+    <div class="sec-h"><span class="n">2.3</span><h3>元组：打包与解包</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      元组是<strong>"一次封箱、概不退换"的列表</strong>——写完就不能改（不可变），但更快、更省、能当字典的键。函数想"一次返回两个值"，用的就是元组。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 一行交换两个变量</div>
+    <div id="vp23"></div>
+
+    <div class="code">
+      <div class="code-bar"><span class="fn">tuple_basic.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>x, y = <span class="n">3</span>, <span class="n">4</span>            <span class="c"># 打包：右边自动变元组</span>
+x, y = y, x            <span class="c"># 🎉 一行交换两个变量（面试常问）</span>
+<span class="f">print</span>(x, y)
+
+<span class="k">def</span> <span class="f">minmax</span>(nums):
+    <span class="k">return</span> <span class="f">min</span>(nums), <span class="f">max</span>(nums)   <span class="c"># "返回两个值"的真相：返回一个元组</span>
+
+lo, hi = minmax([<span class="n">3</span>, <span class="n">1</span>, <span class="n">4</span>])      <span class="c"># 解包接住</span>
+<span class="f">print</span>(lo, hi)
+
+t = (<span class="n">1</span>, [<span class="n">2</span>, <span class="n">3</span>])         <span class="c"># ⚠ 但"装着列表的元组"里那个列表还能改：</span>
+t[<span class="n">1</span>].append(<span class="n">4</span>)           <span class="c"># 改的是列表，不是元组本身</span>
+<span class="f">print</span>(t)
+
+<span class="c"># 单元素元组必须带逗号：(1,) 是元组，(1) 只是数字 1 加了括号</span>
+<span class="f">print</span>(<span class="f">type</span>((<span class="n">1</span>,)), <span class="f">type</span>((<span class="n">1</span>)))</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="B" data-quiz-id="q1">
+      <div class="quiz-q">1️⃣ <code>(1)</code> 和 <code>(1,)</code> 分别是什么类型？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 都是 tuple</button>
+        <button class="quiz-opt">B. int 和 tuple</button>
+        <button class="quiz-opt">C. tuple 和 int</button>
+        <button class="quiz-opt">D. 都报错</button>
+      </div>
+      <div class="quiz-expl">括号只是数学括号，逗号才是元组的灵魂——(1) 是 int，(1,) 才是单元素元组。</div>
+    </div>
+  </div>
+
+  <!-- ========== 2.4 集合 ========== -->
+  <div class="sec" id="s4">
+    <div class="sec-h"><span class="n">2.4</span><h3>集合：去重与运算</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      集合是<strong>"入场券查重"的袋子</strong>——<strong>自动去重、无序、查找飞快</strong>。扔进去三个 3，袋子里只有一个 3。交并差四种运算一条符号搞定，竞赛"找共同元素"题秒杀。
+    </div>
+
+    <div class="code">
+      <div class="code-bar"><span class="fn">set_basic.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>nums = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">3</span>, <span class="n">3</span>]
+<span class="f">print</span>(<span class="f">set</span>(nums))           <span class="c"># {1, 2, 3} —— 去重一行</span>
+<span class="f">print</span>(<span class="f">len</span>(<span class="f">set</span>(nums)))     <span class="c"># 3 —— "有几种"就是它</span>
+
+a = {<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>}
+b = {<span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>}
+<span class="f">print</span>(a &amp; b)             <span class="c"># 交集 {2, 3} —— 都有的</span>
+<span class="f">print</span>(a | b)             <span class="c"># 并集 {1,2,3,4} —— 合起来</span>
+<span class="f">print</span>(a - b)             <span class="c"># 差集 {1} —— a 有 b 没有</span>
+<span class="f">print</span>(a ^ b)             <span class="c"># 对称差 {1, 4} —— 只在一方的</span>
+
+<span class="c"># 无序：{3,1,2} 打印顺序不保证；</span>
+<span class="c"># 下标访问 s[0] 报错（集合没有"第几个"的概念）</span>
+<span class="c"># 要有序结果：sorted(set(xs))</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="box box-warn">
+      <div class="bt">坑位预警</div>
+      <code>{}</code> 是<strong>空字典</strong>不是空集合！空集合必须写 <code>set()</code>。<br>
+      集合元素必须可哈希：数字/字符串/元组可以，<strong>列表不行</strong>（<code>{[1,2]}</code> 报错）。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 集合三兄弟：并、交、差</div>
+    <div id="vp24"></div>
+
+    <div class="prog" data-prog-id="p3" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 交集升序<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>set_ops(a, b)</code>：两个列表，返回它们<strong>共有元素</strong>组成的升序列表（去重）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>set_ops([1,2,3], [2,3,4]) → [2, 3]</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"set_ops([1,2,3],[2,3,4])","expect":"[2, 3]"},{"call":"set_ops([1],[2])","expect":"[]"},{"call":"set_ops([5,5,5],[5])","expect":"[5]"}]'>def set_ops(a, b):
+    # 提示：set(a) & set(b) 再 sorted
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== 2.5 字典 ========== -->
+  <div class="sec" id="s5">
+    <div class="sec-h"><span class="n">2.5</span><h3>字典：键值对</h3><span class="tag">必学 · 竞赛主力</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      字典是<strong>一本电话簿</strong>：<strong>键</strong>是人名（唯一、查得飞快），<strong>值</strong>是号码（随便换）。<br>
+      查电话簿不用从第一页翻到最后一页——<strong>直接翻到"王"那一栏</strong>，这就是字典快的原因（哈希查找）。<br>
+      列表是"第 0 个、第 1 个"（位置编号），字典是"叫这个名字的"（自定义标签）——<strong>想用有意义的名字取东西，就用字典</strong>。词频统计、计数、缓存……竞赛里一半的题都有它的身影。
+    </div>
+
+    <div class="sub-h">① 增删改查 + 两个保命方法</div>
+    <div id="vp25"></div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">dict_crud.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>d = {<span class="s">"name"</span>: <span class="s">"老大"</span>, <span class="s">"xp"</span>: <span class="n">100</span>}
+
+d[<span class="s">"level"</span>] = <span class="s">"金牌"</span>       <span class="c"># 增：直接赋值（键不存在就新建）</span>
+d[<span class="s">"xp"</span>] += <span class="n">50</span>            <span class="c"># 改：键存在就是覆盖</span>
+<span class="f">print</span>(d[<span class="s">"name"</span>])           <span class="c"># 查：按键取名</span>
+
+<span class="c"># ⚠ 查不存在的键直接 KeyError！两个保命写法：</span>
+<span class="f">print</span>(d.get(<span class="s">"email"</span>))          <span class="c"># None（不炸，给默认 None）</span>
+<span class="f">print</span>(d.get(<span class="s">"email"</span>, <span class="s">"没填"</span>))  <span class="c"># 没填（自定义默认值）</span>
+
+<span class="k">del</span> d[<span class="s">"level"</span>]              <span class="c"># 删</span>
+v = d.pop(<span class="s">"xp"</span>)            <span class="c"># 删并拿走值（有返回值）</span>
+<span class="f">print</span>(d, v)</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="sub-h">② 遍历三件套与计数套路</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">dict_loop.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>d = {<span class="s">"a"</span>: <span class="n">1</span>, <span class="s">"b"</span>: <span class="n">2</span>}
+
+<span class="k">for</span> k <span class="k">in</span> d:                  <span class="c"># 默认遍历键</span>
+    <span class="f">print</span>(k, end=<span class="s">" "</span>)
+<span class="f">print</span>()
+<span class="k">for</span> k, v <span class="k">in</span> d.items():       <span class="c"># 键值一起拿（最常用）</span>
+    <span class="f">print</span>(k, v, sep=<span class="s">"="</span>, end=<span class="s">" "</span>)
+<span class="f">print</span>()
+<span class="f">print</span>(<span class="f">list</span>(d.values()))       <span class="c"># [1, 2] 所有值</span>
+<span class="f">print</span>(<span class="s">"a"</span> <span class="k">in</span> d)              <span class="c"># True（in 判断的是键！）</span>
+
+<span class="c"># 🏆 计数套路（竞赛每场都见）：</span>
+s = <span class="s">"apple"</span>
+freq = {}
+<span class="k">for</span> ch <span class="k">in</span> s:
+    freq[ch] = freq.get(ch, <span class="n">0</span>) + <span class="n">1</span>   <span class="c"># get 默认 0，没有也能加</span>
+<span class="f">print</span>(freq)
+
+<span class="c"># 字典推导式：</span>
+sq = {x: x*x <span class="k">for</span> x <span class="k">in</span> <span class="f">range</span>(<span class="n">4</span>)}
+<span class="f">print</span>(sq)</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="C" data-quiz-id="q2">
+      <div class="quiz-q">1️⃣ <code>d = {"a": 1}</code>，执行 <code>d["b"]</code> 会？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 返回 None</button>
+        <button class="quiz-opt">B. 返回 0</button>
+        <button class="quiz-opt">C. 抛 KeyError</button>
+        <button class="quiz-opt">D. 自动新建键 b</button>
+      </div>
+      <div class="quiz-expl">中括号查不到直接 KeyError。要安全用 d.get("b")（默认 None）或 d.get("b", 0)。注意：d["b"] = 2 赋值才会新建。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p4" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 词频统计<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>word_count(s)</code>：按空格拆分句子，返回<strong>每个单词出现次数</strong>的字典。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>word_count("a b a c") → {"a": 2, "b": 1, "c": 1}</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"word_count(\"a b a c\")","expect":"{&#39;a&#39;: 2, &#39;b&#39;: 1, &#39;c&#39;: 1}"},{"call":"word_count(\"hi\")","expect":"{&#39;hi&#39;: 1}"},{"call":"word_count(\"x x x x\")","expect":"{&#39;x&#39;: 4}"}]'>def word_count(s):
+    # 提示：split 后用 get 计数
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  

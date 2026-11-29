@@ -1,0 +1,90 @@
+<!-- ========== BOSS 战 ========== -->
+<!-- Boss 三题 qid 写死为历史存档键：增删正文选择题不会让它们整体平移，
+     旧存档里的 quizDone 记录也不会失配 -->
+  <div class="boss" id="boss">
+    <div class="boss-t">⚔ BOSS 战 · 数据结构毕业试炼
+      <span class="timer" id="bossTimer">30:00</span>
+    </div>
+    <p class="hint">规则：30 分钟内完成 3 道选择 + 2 道编程。编程题 <strong>2 道 AC</strong> 且选择全对即通关，+100 XP。本关考的是：栈 / 堆 / 并查集 / 哈希前缀——四个结构各出一道，别只会调库不会说清复杂度。</p>
+    <button class="submit-btn" id="bossStart" style="margin-bottom:16px">🚀 开战（开始计时）</button>
+
+    <div class="quiz" data-right="C" data-quiz-id="q4" data-bossq="1">
+      <div class="quiz-q">B1. 需要「反复弹出当前最小值」时，最合适的数据结构是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 普通列表每次 min()</button>
+        <button class="quiz-opt">B. deque 双端队列</button>
+        <button class="quiz-opt">C. heapq 最小堆</button>
+        <button class="quiz-opt">D. set 集合</button>
+      </div>
+      <div class="quiz-expl">min() 是 O(n)、remove 又是 O(n)；heappop 是 O(log n) 且堆顶恒为最小，大规模数据差距巨大。</div>
+    </div>
+
+    <div class="quiz" data-right="B" data-quiz-id="q5" data-bossq="2">
+      <div class="quiz-q">B2. 并查集 <code>find(x)</code> 里的路径压缩，作用对象是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 把所有元素排序</button>
+        <button class="quiz-opt">B. 把查找路径上的节点直接挂到根，压平树高</button>
+        <button class="quiz-opt">C. 把堆顶换成最大值</button>
+        <button class="quiz-opt">D. 把 dict 的键转成可哈希</button>
+      </div>
+      <div class="quiz-expl">路径压缩不改变「谁和谁连通」这个结果，只改变树的形状，让后续查找接近 O(1)。</div>
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q6" data-bossq="3">
+      <div class="quiz-q">B3. 判断 <code>"([{}])"</code> 是否括号合法，最后栈应该是什么状态？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 空栈</button>
+        <button class="quiz-opt">B. 只剩一个 '('</button>
+        <button class="quiz-opt">C. 只剩一个 ')'</button>
+        <button class="quiz-opt">D. 四个左括号</button>
+      </div>
+      <div class="quiz-expl">每个左括号都被对应的右括号弹掉了，栈空才合法；非空说明有左括号落单。</div>
+    </div>
+
+    <div class="prog" data-prog-id="b1" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B4 · 前缀词典<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>trie_prefix(words, prefix)</code>：返回所有以 <code>prefix</code> 开头的单词，按<strong>字典序升序</strong>排列。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>trie_prefix(["cat","car","dog"], "ca") → ['car', 'cat']</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"trie_prefix([\"cat\",\"car\",\"dog\"], \"ca\")","expect":"[&#39;car&#39;, &#39;cat&#39;]"},{"call":"trie_prefix([\"a\",\"ab\",\"abc\"], \"ab\")","expect":"[&#39;ab&#39;, &#39;abc&#39;]"},{"call":"trie_prefix([\"x\"], \"y\")","expect":"[]"},{"call":"trie_prefix([], \"a\")","expect":"[]"}]'>def trie_prefix(words, prefix):
+    # [w for w in words if w.startswith(prefix)] 再 sorted
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="b2" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B5 · 两点是否连通<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>connected(n, edges, a, b)</code>：n 个点、无向边列表，判断 a 与 b 是否属于<strong>同一个连通分量</strong>。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>connected(4, [(0,1),(2,3)], 0, 1) → True    connected(4, [(0,1),(2,3)], 0, 3) → False</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"connected(4, [(0,1),(2,3)], 0, 1)","expect":"True"},{"call":"connected(4, [(0,1),(2,3)], 0, 3)","expect":"False"},{"call":"connected(3, [(0,1),(1,2)], 0, 2)","expect":"True"},{"call":"connected(5, [], 0, 1)","expect":"False"}]'>def connected(n, edges, a, b):
+    parent = list(range(n))
+    # 并查集：逐条 union，最后比较 find(a) 与 find(b)
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <button class="submit-btn" id="bossClaim" style="margin-top:14px">🏁 通关判定</button>
+    <div class="boss-unlock" id="bossUnlock">🏆 BOSS 战通关！M7 数据结构 <strong>四件装备全部到手</strong>——<a href="m8.html" style="color:inherit;text-decoration:underline">进入下一关 →</a> · <a href="index.html" style="color:inherit;text-decoration:underline">回地图 →</a> 看看整体进度</div>
+  </div>
+
+  <div class="box box-plus">
+    <div class="bt">M7 学完的标志</div>
+    能不查资料写出：栈版括号匹配、heapq 取 Top-K、并查集模板（含路径压缩）、Counter/Trie 前缀查询，并说清各自的时间复杂度。
+    <div style="margin-top:12px">
+      <button class="reset-btn" data-reset-page="m7">🧹 重置本关进度</button>
+      <span style="font-size:11.5px;color:var(--muted);margin-left:8px">本关 XP 从总分里扣回，勾选/答题/AC/Boss 全部清零</span>
+    </div>
+  </div>

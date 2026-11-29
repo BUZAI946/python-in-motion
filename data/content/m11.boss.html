@@ -1,0 +1,90 @@
+<!-- ========== BOSS 战 ========== -->
+<!-- Boss 三题 qid 写死为历史存档键：增删正文选择题不会让它们整体平移，
+     旧存档里的 quizDone 记录也不会失配 -->
+  <div class="boss" id="boss">
+    <div class="boss-t">⚔ BOSS 战 · 刷题场结业战
+      <span class="timer" id="bossTimer">30:00</span>
+    </div>
+    <p class="hint">规则：30 分钟内完成 3 道选择 + 2 道编程。编程题 <strong>2 道 AC</strong> 且选择全对即通关，+100 XP。最后两道是回溯与贪心的经典对照：N 皇后考「选 + 撤销」，股票题考「一次遍历维护历史最低点」。</p>
+    <button class="submit-btn" id="bossStart" style="margin-bottom:16px">🚀 开战（开始计时）</button>
+
+    <div class="quiz" data-right="B" data-quiz-id="q4" data-bossq="1">
+      <div class="quiz-q">B1. 提交后状态是 <strong>TLE</strong>，说明？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 答案错误</button>
+        <button class="quiz-opt">B. 运行超时（Time Limit Exceeded）</button>
+        <button class="quiz-opt">C. 编译失败</button>
+        <button class="quiz-opt">D. 内存超限</button>
+      </div>
+      <div class="quiz-expl">TLE 通常是复杂度太高或死循环。先估规模换算法（如 O(n²) 换 O(n log n)），再考虑常数优化。</div>
+    </div>
+
+    <div class="quiz" data-right="C" data-quiz-id="q5" data-bossq="2">
+      <div class="quiz-q">B2. 回溯法里 <code>path.pop()</code> 这一步的作用是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 输出答案</button>
+        <button class="quiz-opt">B. 排序路径</button>
+        <button class="quiz-opt">C. 撤销上一次选择，回到分叉点</button>
+        <button class="quiz-opt">D. 释放内存</button>
+      </div>
+      <div class="quiz-expl">回溯 = 选 → 递归 → 撤销。没有 pop，上一层的选择会污染兄弟分支，方案数会全错。</div>
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q6" data-bossq="3">
+      <div class="quiz-q">B3. 「只买卖一次股票的最大利润」，最优做法是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 一次遍历，边维护历史最低价边算当天卖出的利润</button>
+        <button class="quiz-opt">B. 枚举所有买卖组合 O(n²)</button>
+        <button class="quiz-opt">C. 先排序再取首尾差</button>
+        <button class="quiz-opt">D. 用 BFS 找最短路</button>
+      </div>
+      <div class="quiz-expl">贪心：到今天为止见过的最低价 low，今天卖能赚 p-low，取全局 max 即可，O(n) 时间 O(1) 空间。</div>
+    </div>
+
+    <div class="prog" data-prog-id="b1" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B4 · N 皇后方案数<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>n_queens_count(n)</code>：返回 n×n 棋盘上放 n 个互不攻击的皇后的<strong>方案总数</strong>（n ≤ 8）。用回溯 + 列/双对角线标记，别用全排列硬枚举。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>n_queens_count(4) → 2    n_queens_count(5) → 10    n_queens_count(6) → 4</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"n_queens_count(1)","expect":"1"},{"call":"n_queens_count(2)","expect":"0"},{"call":"n_queens_count(4)","expect":"2"},{"call":"n_queens_count(5)","expect":"10"},{"call":"n_queens_count(6)","expect":"4"}]'>def n_queens_count(n):
+    # cols / 两条对角线各开一个布尔数组，dfs(r) 逐行放、返回前撤销
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="b2" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B5 · 一次买卖最大利润<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>max_profit(prices)</code>：只能进行<strong>一次买入 + 一次卖出</strong>（必须先买后卖，可同一天），返回最大利润；无法盈利返回 0。空数组返回 0。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>max_profit([7,1,5,3,6,4]) → 5    max_profit([7,6,4,3,1]) → 0</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"max_profit([7,1,5,3,6,4])","expect":"5"},{"call":"max_profit([7,6,4,3,1])","expect":"0"},{"call":"max_profit([])","expect":"0"},{"call":"max_profit([3])","expect":"0"},{"call":"max_profit([1,2,3,4,5])","expect":"4"}]'>def max_profit(prices):
+    low = float('inf')
+    # 边走边更新历史最低价与 max(p - low)
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <button class="submit-btn" id="bossClaim" style="margin-top:14px">🏁 通关判定</button>
+    <div class="boss-unlock" id="bossUnlock">🏆 BOSS 战通关！M11 刷题场 <strong>12 关全部通关</strong>——<a href="index.html" style="color:inherit;text-decoration:underline">回地图 →</a> 看看整体进度</div>
+  </div>
+
+  <div class="box box-plus">
+    <div class="bt">M11 学完的标志</div>
+    能稳定 AC 入门到国赛四档题型：模拟、哈希分组与区间合并、LIS 与完全背包、BFS 与字符串 DP、回溯与贪心，并能说清每道题的状态定义与复杂度。
+    <div style="margin-top:12px">
+      <button class="reset-btn" data-reset-page="m11">🧹 重置本关进度</button>
+      <span style="font-size:11.5px;color:var(--muted);margin-left:8px">本关 XP 从总分里扣回，勾选/答题/AC/Boss 全部清零</span>
+    </div>
+  </div>

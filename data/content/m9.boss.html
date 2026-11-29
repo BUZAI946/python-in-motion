@@ -1,0 +1,92 @@
+<!-- ========== BOSS 战 ========== -->
+<!-- Boss 三题 qid 写死为历史存档键：增删正文选择题不会让它们整体平移，
+     旧存档里的 quizDone 记录也不会失配 -->
+  <div class="boss" id="boss">
+    <div class="boss-t">⚔ BOSS 战 · 工程与性能毕业试炼
+      <span class="timer" id="bossTimer">30:00</span>
+    </div>
+    <p class="hint">规则：30 分钟内完成 3 道选择 + 2 道编程。编程题 <strong>2 道 AC</strong> 且选择全对即通关，+100 XP。本关考的是「会不会算复杂度、会不会换算法」。两道编程题都要先想清楚算法再动手。</p>
+    <button class="submit-btn" id="bossStart" style="margin-bottom:16px">🚀 开战（开始计时）</button>
+
+    <div class="quiz" data-right="B" data-quiz-id="q4" data-bossq="1">
+      <div class="quiz-q">B1. 把下面几种复杂度按增长速度从慢到快排，正确的是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. O(n²) &lt; O(n log n) &lt; O(n) &lt; O(log n)</button>
+        <button class="quiz-opt">B. O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²)</button>
+        <button class="quiz-opt">C. O(n) &lt; O(log n) &lt; O(n log n) &lt; O(n²)</button>
+        <button class="quiz-opt">D. O(1) &lt; O(log n) &lt; O(n²) &lt; O(n)</button>
+      </div>
+      <div class="quiz-expl">常数 &lt; 对数 &lt; 线性 &lt; 线性对数 &lt; 平方 &lt; 指数。记牢这条链，看一眼循环层数就能估出能不能过。</div>
+    </div>
+
+    <div class="quiz" data-right="C" data-quiz-id="q5" data-bossq="2">
+      <div class="quiz-q">B2. <code>@lru_cache</code> 装饰的函数传入<strong>列表</strong>参数会？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 正常运行并缓存</button>
+        <button class="quiz-opt">B. 自动把列表转成元组</button>
+        <button class="quiz-opt">C. 抛 TypeError（列表不可哈希）</button>
+        <button class="quiz-opt">D. 静默跳过缓存</button>
+      </div>
+      <div class="quiz-expl">缓存要用参数做字典的键，必须可哈希。传列表会报 unhashable type: 'list'，改成 tuple(xs) 即可。</div>
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q6" data-bossq="3">
+      <div class="quiz-q">B3. 读入 10⁵ 个整数，最稳的写法是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. sys.stdin.buffer.read().split() 一次读全</button>
+        <button class="quiz-opt">B. 循环 input() 逐行读</button>
+        <button class="quiz-opt">C. 用 eval 解析整段文本</button>
+        <button class="quiz-opt">D. 每个数 print 到屏幕再读回来</button>
+      </div>
+      <div class="quiz-expl">逐行 input() 有大量 IO 与对象创建开销；一次 read + split 是竞赛标准读法，配合列表推导最快。</div>
+    </div>
+
+    <div class="prog" data-prog-id="b1" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B4 · 埃氏筛统计质数<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>count_primes(n)</code>：返回<strong>小于 n</strong> 的质数个数。要求用埃氏筛 O(n log log n)，n 可达 <code>10⁶</code> 级别。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>count_primes(10) → 4    count_primes(100) → 25    count_primes(2) → 0</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"count_primes(10)","expect":"4"},{"call":"count_primes(2)","expect":"0"},{"call":"count_primes(100)","expect":"25"},{"call":"count_primes(1)","expect":"0"},{"call":"count_primes(1000)","expect":"168"}]'>def count_primes(n):
+    if n &lt; 2:
+        return 0
+    # is_p = [True] * n，从 i*i 开始把倍数划掉
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="b2" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B5 · 大斐波那契取模<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>fib_mod(n, m)</code>：返回第 n 个斐波那契数（F(0)=0、F(1)=1）对 m 取模的结果。n 可达 <code>10⁵</code>，<strong>不能递归、不能存完整数列</strong>，用滚动变量边算边取模。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>fib_mod(10, 7) → 6（F(10)=55，55 % 7 = 6）    fib_mod(0, 5) → 0</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"fib_mod(10, 7)","expect":"6"},{"call":"fib_mod(0, 5)","expect":"0"},{"call":"fib_mod(1, 5)","expect":"1"},{"call":"fib_mod(50, 1000)","expect":"25"},{"call":"fib_mod(100, 97)","expect":"96"}]'>def fib_mod(n, m):
+    a, b = 0, 1
+    # 滚动 n 次，每步 (a + b) % m，避免大整数
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <button class="submit-btn" id="bossClaim" style="margin-top:14px">🏁 通关判定</button>
+    <div class="boss-unlock" id="bossUnlock">🏆 BOSS 战通关！M9 工程与性能 <strong>会估复杂度、会换算法</strong>——<a href="m10.html" style="color:inherit;text-decoration:underline">进入下一关 →</a> · <a href="index.html" style="color:inherit;text-decoration:underline">回地图 →</a> 看看整体进度</div>
+  </div>
+
+  <div class="box box-plus">
+    <div class="bt">M9 学完的标志</div>
+    能不查资料说出常见复杂度的量级、写出快速幂与模幂、用 sys.stdin 读全输入、用 lru_cache 做记忆化搜索，并解释为什么暴力写法会超时。
+    <div style="margin-top:12px">
+      <button class="reset-btn" data-reset-page="m9">🧹 重置本关进度</button>
+      <span style="font-size:11.5px;color:var(--muted);margin-left:8px">本关 XP 从总分里扣回，勾选/答题/AC/Boss 全部清零</span>
+    </div>
+  </div>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>可视化执行播放器 · 样片 — Python 动起来</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body style="--acc:#F5A623; --acc-2:#FFC85C">
+
+<header class="hud">
+  <a class="logo" href="index.html">Python 动起来<span class="sub">零基础闯关 · 代码可视化</span></a>
+  <span class="lvl-badge" data-hud="lvl">Lv0 见习</span>
+  <div class="xp-wrap">
+    <div class="xp-label"><span>经验</span><span data-hud="xptext">0 / 50 XP</span></div>
+    <div class="xp-bar"><div class="xp-fill" data-hud="xpfill"></div></div>
+  </div>
+  <span class="streak-chip" data-hud="streak">🔥 连击 0 天</span>
+  <span class="spacer"></span>
+  <button class="theme-btn">切换纸媒风</button>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title">🎬 可视化执行播放器 · 样片</h1>
+  <p class="page-sub">像动画讲解视频一样看代码怎么一步步跑——但可以暂停、回退、调速。本页用的是站内统一引擎（assets/vp.js），与各关卡里的动画完全同源。</p>
+
+  <div id="demo1"></div>
+
+  <div class="box box-key" style="margin-top:18px">
+    <div class="bt">这个播放器怎么用</div>
+    ① <strong>自动播放</strong>：自己按 1× 速度走，随时可暂停；② <strong>上一步/下一步</strong>：自己控节奏，想停哪停哪；③ <strong>速度切 0.5×</strong>：慢放看细节，赋值、交换那一下看得最清楚；④ 变量盒子"闪一下"= 被改写了，"变灰消失"= 变量销毁（比如循环结束时的 n）。
+  </div>
+</main>
+
+<script src="assets/engine.js"></script>
+<script src="assets/vp.js"></script>
+<script>
+VP.mount(document.getElementById("demo1"), {
+  title: "循环累加：把一列数字加起来",
+  sub: "看点：total 盒子每圈被改写一次；n 盒子是循环临时工，循环结束就销毁",
+  code: [
+    'total = 0',
+    'nums = [3, 7, 5]',
+    'for n in nums:',
+    '    total = total + n',
+    'print("和 =", total)',
+    'if total > 10:',
+    '    print("超过 10 了！")'
+  ],
+  steps: [
+    { line: 0, vars: {}, out: [], note: '▶ 程序启动：从第 1 行开始执行。' },
+    { line: 1, vars: { total: '0' }, out: [], note: '第 1 行执行完：<b>total 盒子创建</b>，装入 0。等号是"先算右边，再装进左边"。' },
+    { line: 2, vars: { total: '0', nums: '[3, 7, 5]' }, out: [], note: '<b>nums 盒子创建</b>，装进一个列表（一整包 3 个数字）。' },
+    { line: 3, vars: { total: '0', nums: '[3, 7, 5]', n: '3' }, out: [], note: '循环<b>第 1 圈</b>：从 nums 按顺序取出 <b>3</b>，装进循环临时工盒子 n。' },
+    { line: 3, vars: { total: '3', nums: '[3, 7, 5]', n: '3' }, out: [], note: '第 4 行执行：total = 0 + 3 = <b>3</b>，盒子被改写（闪了一下）。' },
+    { line: 3, vars: { total: '3', nums: '[3, 7, 5]', n: '7' }, out: [], note: '第 <b>2</b> 圈：取出 <b>7</b>。n 不新建盒子，直接换内容。' },
+    { line: 3, vars: { total: '10', nums: '[3, 7, 5]', n: '7' }, out: [], note: 'total = 3 + 7 = <b>10</b>。盒子的旧值被顶掉，只留最新值。' },
+    { line: 3, vars: { total: '10', nums: '[3, 7, 5]', n: '5' }, out: [], note: '第 <b>3</b> 圈：取出 <b>5</b>。列表剩最后一个，取完收工。' },
+    { line: 3, vars: { total: '15', nums: '[3, 7, 5]', n: '5' }, out: [], note: 'total = 10 + 5 = <b>15</b>。三圈跑完，从 0 一路攒到 15。' },
+    { line: 4, vars: { total: '15', nums: '[3, 7, 5]' }, out: [], note: '<b>列表取完，循环结束</b>。n 是循环的临时工，循环一结束<b>盒子就销毁</b>（变灰消失）。' },
+    { line: 5, vars: { total: '15', nums: '[3, 7, 5]' }, out: ['和 = 15'], note: 'print 执行：<b>和 = 15</b> 被打到输出区（逐字打出来的）。print 只管说出去，不存变量。' },
+    { line: 6, vars: { total: '15', nums: '[3, 7, 5]' }, out: ['和 = 15'], note: 'if 判断：15 &gt; 10 <b>成立</b> → 进入 if 内部。不成立的话第 7 行会被整行跳过。' },
+    { line: 6, vars: { total: '15', nums: '[3, 7, 5]' }, out: ['和 = 15', '超过 10 了！'], note: '第二条也打出来了。程序执行完毕 ✔ 点「上一步」可以倒回去看任意一步。' }
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python 竞赛题型与代码模板库 · M10 竞赛实战 — Python 动起来</title>
+<meta name="description" content="结果填空与暴力枚举、字符串与网格模拟、数论与模幂模板、01 背包与限时模拟赛。按真实赛卷节奏还原，整卷实战抢分。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Python 动起来">
+<meta property="og:title" content="Python 竞赛题型与代码模板库 · M10 竞赛实战 — Python 动起来">
+<meta property="og:description" content="结果填空与暴力枚举、字符串与网格模拟、数论与模幂模板、01 背包与限时模拟赛。按真实赛卷节奏还原，整卷实战抢分。">
+<meta property="og:url" content="https://buzai946.github.io/python-in-motion/m10.html">
+<meta property="og:image" content="https://buzai946.github.io/python-in-motion/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Python 竞赛题型与代码模板库 · M10 竞赛实战 — Python 动起来">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://buzai946.github.io/python-in-motion/assets/og-image.png">
+<meta name="twitter:image:alt" content="Python 竞赛题型与代码模板库 · M10 竞赛实战 — Python 动起来">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body style="--acc:#E8B4A0; --acc-2:#F3D2C4">
+
+<header class="hud">
+  <a class="logo" href="index.html">Python 动起来<span class="sub">零基础闯关 · 代码可视化</span></a>
+  <span class="lvl-badge" data-hud="lvl">Lv0 见习</span>
+  <div class="xp-wrap">
+    <div class="xp-label"><span>经验</span><span data-hud="xptext">0 / 50 XP</span></div>
+    <div class="xp-bar"><div class="xp-fill" data-hud="xpfill"></div></div>
+  </div>
+  <span class="streak-chip" data-hud="streak">🔥 连击 0 天</span>
+  <span class="spacer"></span>
+  <button class="theme-btn">切换纸媒风</button>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title">M10 · 竞赛实战</h1>
+  <p class="page-sub">把前面十关的零件装成一台能上场的机器：先扫卷排序、再按模板默写、最后限时模拟。这一关的 Boss 就是一次 30 分钟计时模拟赛。</p>
+
+    <!-- ========== 10.1 填空题与暴力枚举：先把分捡到手 ========== -->
+  <div class="sec" id="s1">
+    <div class="sec-h"><span class="n">10.1</span><h3>填空题与暴力枚举：先把分捡到手</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      蓝桥杯 / 计算机能力挑战赛的<strong>结果填空题</strong>只交一个最终数值，不交代码、不看过程——所以正确答案就是「写个小程序暴力算出来」。日期用 <code>datetime</code> 推、数字用 <code>str(i).count()</code> 数、排列组合用 <code>itertools</code> 穷举，跑几秒能出结果就别手推。考场上先扫一遍卷子，把填空题和签到大题全部拿下，再回头啃难题，这是最稳的拿分顺序。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 1 到 13 里，数字 1 到底出现了几次</div>
+    <div id="vp101"></div>
+
+    <div class="sub-h">日期计算 / 暴力枚举 / 字符串计数</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">fill_blank.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>from datetime import date, timedelta
+import itertools
+
+# 日期类填空：别手算闰年，交给 datetime
+d = date(2024, 1, 1)
+print((date(2025, 1, 1) - d).days)      # 366（2024 是闰年）
+print(d + timedelta(days=100))           # 2024-04-10
+
+# 数字计数类填空
+print(sum(str(i).count('1') for i in range(1, 14)))   # 6
+
+# 枚举类填空：三位数里各位数字之和为 5 的有几个
+cnt = 0
+for a in range(1, 10):
+    for b in range(10):
+        for c in range(10):
+            if a + b + c == 5: cnt += 1
+print(cnt)                               # 15
+
+# itertools 一行版：从 0..9 里挑三个可重复的数字
+print(sum(1 for t in itertools.product(range(10), repeat=3)
+          if t[0] &gt; 0 and sum(t) == 5))
+
+# 填空策略：能跑出结果的都别手推；跑不完再想数学优化</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="B" data-quiz-id="q0">
+      <div class="quiz-q">1️⃣ 蓝桥杯「结果填空题」最终要提交的是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 完整源代码与复杂度分析</button>
+        <button class="quiz-opt">B. 一个最终数值 / 字符串结果</button>
+        <button class="quiz-opt">C. 算法思路的文字说明</button>
+        <button class="quiz-opt">D. 运行截图</button>
+      </div>
+      <div class="quiz-expl">填空题只判最终答案，不判过程。所以大胆写暴力程序算，跑几分钟出结果都来得及——过程不占分。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p1" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 数字出现次数<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>count_digit(n, d)</code>：统计 <code>1..n</code>（含）所有整数的十进制写法中，数字 <code>d</code>（0-9）一共出现了多少次。<code>n=0</code> 返回 0。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>count_digit(13, 1) → 6    count_digit(9, 1) → 1    count_digit(0, 1) → 0</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"count_digit(13, 1)","expect":"6"},{"call":"count_digit(9, 1)","expect":"1"},{"call":"count_digit(20, 2)","expect":"3"},{"call":"count_digit(100, 0)","expect":"11"},{"call":"count_digit(0, 1)","expect":"0"}]'>def count_digit(n, d):
+    # 把 1..n 每个数转成字符串，count(str(d)) 累加
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ========== 10.2 字符串与模拟题：按题意一步步走 ========== -->
+  <div class="sec" id="s2">
+    <div class="sec-h"><span class="n">10.2</span><h3>字符串与模拟题：按题意一步步走</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      <strong>模拟题</strong>不考巧算法，考「别写错」：把题目描述翻译成循环和数组操作即可。网格类必备<strong>方向数组</strong> <code>dr/dc</code>，矩阵旋转记住 <code>zip(*mat[::-1])</code>，字符串处理先 <code>strip()</code> 再 <code>split()</code>。写完一定用题目给的样例手跑一遍——模拟题最常见的失分不是不会，而是下标差 1 或忘了清空状态。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 矩阵顺时针转 90°：zip 配合切片</div>
+    <div id="vp102"></div>
+
+    <div class="sub-h">方向数组 / 矩阵旋转 / 字符串处理模板</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">simulation.py</span><button class="run-btn">▶ 运行</button></div>
+<pre># 网格四方向：上、右、下、左
+dr, dc = [-1, 0, 1, 0], [0, 1, 0, -1]
+
+def neighbors(r, c, m, n):
+    for k in range(4):
+        nr, nc = r + dr[k], c + dc[k]
+        if 0 &lt;= nr &lt; m and 0 &lt;= nc &lt; n:
+            yield nr, nc
+
+print(list(neighbors(0, 0, 2, 2)))       # [(0, 1), (1, 0)]
+
+# 矩阵顺时针旋转 90°（返回新矩阵，不改原矩阵）
+def rotate(mat):
+    return [list(row) for row in zip(*mat[::-1])]
+print(rotate([[1,2],[3,4]]))             # [[3, 1], [4, 2]]
+
+# 字符串三板斧：去空白 → 切分 → 转类型
+line = '  3 5 8  '.strip().split()
+nums = [int(x) for x in line]
+print(nums)                              # [3, 5, 8]
+
+# 模拟题检查清单：
+# ① 下标从 0 还是 1 ② 边界用 &lt; 还是 &lt;= ③ 每轮是否要清空 visited
+# ④ 样例手跑一遍 ⑤ 多组数据之间状态有没有重置</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="C" data-quiz-id="q1">
+      <div class="quiz-q">2️⃣ <code>[list(r) for r in zip(*mat[::-1])]</code> 对矩阵做了什么？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 上下翻转</button>
+        <button class="quiz-opt">B. 逆时针旋转 90°</button>
+        <button class="quiz-opt">C. 顺时针旋转 90°</button>
+        <button class="quiz-opt">D. 转置（沿主对角线翻）</button>
+      </div>
+      <div class="quiz-expl">先 mat[::-1] 把行序倒过来，再 zip(*) 按列拆包，两步合起来正好是顺时针转 90°。转置只需 zip(*mat)。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p2" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 旋转矩阵<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>rotate_matrix(mat)</code>：把矩阵<strong>顺时针旋转 90°</strong>后返回新矩阵（<strong>不能修改原矩阵</strong>）。空矩阵返回空列表。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>rotate_matrix([[1,2],[3,4]]) → [[3, 1], [4, 2]]    rotate_matrix([[1,2,3],[4,5,6]]) → [[4, 1], [5, 2], [6, 3]]</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"rotate_matrix([[1,2],[3,4]])","expect":"[[3, 1], [4, 2]]"},{"call":"rotate_matrix([[1]])","expect":"[[1]]"},{"call":"rotate_matrix([[1,2,3],[4,5,6]])","expect":"[[4, 1], [5, 2], [6, 3]]"},{"call":"rotate_matrix([])","expect":"[]"}]'>def rotate_matrix(mat):
+    # [list(row) for row in zip(*mat[::-1])]
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ========== 10.3 数论与数学题：模板背熟就送分 ========== -->
+  <div class="sec" id="s3">
+    <div class="sec-h"><span class="n">10.3</span><h3>数论与数学题：模板背熟就送分</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      竞赛数学题翻来覆去就几件套：<code>math.gcd / math.lcm</code> 求最大公约与最小公倍、<code>pow(a, b, m)</code> 一行<strong>模幂</strong>（内置就带快速幂，别自己写错）、试除判质数（注意只试到 <code>int(sqrt(n))</code>）、<code>math.comb / math.perm</code> 算组合排列。结果巨大时先看题目有没有「对 10⁹+7 取模」，边算边模，别等溢出。
+    </div>
+
+    <div class="sub-h">🎬 动画 · gcd / lcm / 模幂，三个一行出结果</div>
+    <div id="vp103"></div>
+
+    <div class="sub-h">gcd / lcm / 质数 / 模幂 / 组合数模板</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">number_theory.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>import math
+
+print(math.gcd(12, 18), math.lcm(4, 6))   # 6 12
+print(math.comb(5, 2), math.perm(5, 2))   # 10 20
+
+# 质数判断：只试到 sqrt(n)，别一路试到 n-1
+def is_prime(n):
+    if n &lt; 2: return False
+    i = 2
+    while i * i &lt;= n:
+        if n % i == 0: return False
+        i += 1
+    return True
+print([x for x in range(20) if is_prime(x)])
+
+# 模幂：结果对 MOD 取模，指数可以非常大
+MOD = 10 ** 9 + 7
+print(pow(2, 100, MOD))                   # 内置快速幂，O(log 100)
+
+# 自己写模幂（理解用）：
+def mod_pow(a, b, m):
+    r = 1 % m; a %= m
+    while b:
+        if b &amp; 1: r = r * a % m
+        a = a * a % m; b &gt;&gt;= 1
+    return r
+
+# 常见坑：负数取模 Python 结果非负（-1 % 7 == 6），和 C/Java 不同</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="D" data-quiz-id="q2">
+      <div class="quiz-q">3️⃣ <code>pow(2, 10, 1000)</code> 的值是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 1024</button>
+        <button class="quiz-opt">B. 1000</button>
+        <button class="quiz-opt">C. 0</button>
+        <button class="quiz-opt">D. 24</button>
+      </div>
+      <div class="quiz-expl">三参数 pow 是模幂：先算 2¹⁰=1024，再对 1000 取模得 24。它内部用快速幂，指数到 10⁹ 也能秒出。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p3" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 手写模幂<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>mod_power(a, b, m)</code>：返回 <code>a ** b % m</code>，<strong>不要用内置三参数 <code>pow</code></strong>，用二进制拆分做到 O(log b)。b 为非负整数，m ≥ 1。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>mod_power(2, 10, 1000) → 24    mod_power(3, 0, 7) → 1    mod_power(5, 3, 13) → 8</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"mod_power(2, 10, 1000)","expect":"24"},{"call":"mod_power(3, 0, 7)","expect":"1"},{"call":"mod_power(5, 3, 13)","expect":"8"},{"call":"mod_power(2, 100, 97)","expect":"16"},{"call":"mod_power(7, 5, 1)","expect":"0"}]'>def mod_power(a, b, m):
+    r = 1 % m
+    # 每轮：b&amp;1 时乘进答案，a 平方，b 右移，全程 % m
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ========== 10.4 限时模拟赛与代码模板库 ========== -->
+  <div class="sec" id="s4">
+    <div class="sec-h"><span class="n">10.4</span><h3>限时模拟赛与代码模板库</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      整卷实战拼的是<strong>节奏</strong>：先花 3 分钟通读全卷，按「填空 → 签到大题 → 熟悉套路 → 难题」排序；每道题先写能拿部分分的暴力版，AC 不了也别空着；剩 15 分钟停止开新题，回头检查读入、边界和输出格式。把常用模板（快读、BFS、并查集、01 背包、模幂）默写一遍存在脑子里，赛场不用现推。本节的 Boss 就是一次<strong>计时模拟</strong>：按「3 道选择 + 2 道编程」在 30 分钟内完成，选择全对且编程题 2 道 AC 即通关（计时仅作自我挑战，超时不影响判定）。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 01 背包：dp 表最后一格就是答案</div>
+    <div id="vp104"></div>
+
+    <div class="sub-h">赛场模板（快读 + solve + 输出）与题型映射</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">contest_template.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>import sys
+from collections import deque
+
+def solve(data):
+    # 把题目逻辑写在这里，data 是已经切好的字符串列表
+    nums = [int(x) for x in data]
+    return sum(nums)
+
+def main():
+    data = sys.stdin.buffer.read().split()   # 快读模板
+    out = str(solve(data))
+    sys.stdout.write(out)
+
+# if __name__ == '__main__': main()
+
+# 题型 → 套路速查（考场贴在脑子里的那张表）
+# 连续子数组最值      → 滑动窗口 / 前缀和 / Kadane
+# 有序数组查找        → 二分 / bisect
+# 连通性 / 分组       → 并查集 / BFS
+# 无权最短路          → BFS；带权 → Dijkstra（heapq）
+# 最多最少 / 方案数   → DP（背包 / 爬楼梯 / 记忆化搜索）
+# 全部方案 / 排列     → 回溯（itertools 也行）
+# 大数取模 / 幂       → pow(a, b, MOD)
+# Top-K / 动态最小值  → heapq
+
+# 时间分配：通读 3 min → 填空/签到 → 套路题 → 难题 → 留 15 min 检查</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q3">
+      <div class="quiz-q">4️⃣ 赛场上遇到一道完全没有思路的大题，最合理的策略是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 先写一个能过小样例 / 拿部分分的暴力版，再继续下一题</button>
+        <button class="quiz-opt">B. 死磕到底，做不出来就不交</button>
+        <button class="quiz-opt">C. 直接空白跳过再也不看</button>
+        <button class="quiz-opt">D. 把别的代码复制过来凑数</button>
+      </div>
+      <div class="quiz-expl">竞赛按测试点给分，暴力版常能过 30%-50% 的小数据。先保底再攻难题，是期望得分最高的顺序。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p4" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 01 背包<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>knapsack(weights, values, cap)</code>：每件物品只能选<strong>一次</strong>，求容量不超过 <code>cap</code> 时的最大总价值。容量必须<strong>倒序</strong>遍历。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>knapsack([2,3,4], [3,4,5], 5) → 7    knapsack([1,1,1], [2,3,4], 2) → 7</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"knapsack([2,3,4], [3,4,5], 5)","expect":"7"},{"call":"knapsack([1], [10], 0)","expect":"0"},{"call":"knapsack([3,4], [4,5], 5)","expect":"5"},{"call":"knapsack([1,1,1], [2,3,4], 2)","expect":"7"},{"call":"knapsack([], [], 3)","expect":"0"}]'>def knapsack(weights, values, cap):
+    dp = [0] * (cap + 1)
+    # 外层逐件物品，内层容量倒序：for c in range(cap, w-1, -1)
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ========== BOSS 战 ========== -->
+<!-- Boss 三题 qid 写死为历史存档键：增删正文选择题不会让它们整体平移，
+     旧存档里的 quizDone 记录也不会失配 -->
+  <div class="boss" id="boss">
+    <div class="boss-t">⚔ BOSS 战 · 整卷模拟赛（限时挑战）
+      <span class="timer" id="bossTimer">30:00</span>
+    </div>
+    <p class="hint">规则：30 分钟内完成 3 道选择 + 2 道编程。编程题 <strong>2 道 AC</strong> 且选择全对即通关，+100 XP。本关按模拟赛规则走：3 道选择 + 2 道编程。两道编程题都是赛场高频的综合题，写之前先在脑子里过一遍模板。</p>
+    <button class="submit-btn" id="bossStart" style="margin-bottom:16px">🚀 开战（开始计时）</button>
+
+    <div class="quiz" data-right="C" data-quiz-id="q4" data-bossq="1">
+      <div class="quiz-q">B1. 结果填空题最稳妥的做题方式是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 纯心算</button>
+        <button class="quiz-opt">B. 只写思路不验证</button>
+        <button class="quiz-opt">C. 写个小程序暴力枚举出结果，再填答案</button>
+        <button class="quiz-opt">D. 直接跳过</button>
+      </div>
+      <div class="quiz-expl">填空题不判过程只判结果，暴力枚举跑几秒能出数就够用，手推反而容易漏掉边界（比如闰年、11 里的两个 1）。</div>
+    </div>
+
+    <div class="quiz" data-right="B" data-quiz-id="q5" data-bossq="2">
+      <div class="quiz-q">B2. 网格类模拟题里，方向数组 <code>dr=[-1,0,1,0]</code>、<code>dc=[0,1,0,-1]</code> 通常表示？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 四个对角方向</button>
+        <button class="quiz-opt">B. 上、右、下、左</button>
+        <button class="quiz-opt">C. 左、上、右、下</button>
+        <button class="quiz-opt">D. 八连通的其中四个</button>
+      </div>
+      <div class="quiz-expl">按下标一一对应：(-1,0) 上、(0,1) 右、(1,0) 下、(0,-1) 左。用循环遍历 k 就能少写四份重复代码。</div>
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q6" data-bossq="3">
+      <div class="quiz-q">B3. 01 背包的容量循环必须倒序，是因为？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 防止同一件物品在同一轮被重复选入</button>
+        <button class="quiz-opt">B. 倒序代码更短</button>
+        <button class="quiz-opt">C. 正序会数组越界</button>
+        <button class="quiz-opt">D. 题目要求输出降序</button>
+      </div>
+      <div class="quiz-expl">倒序保证 dp[c-w[i]] 来自上一轮（还没考虑第 i 件）；正序时它已被本轮更新，等价于完全背包。</div>
+    </div>
+
+    <div class="prog" data-prog-id="b1" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B4 · 螺旋遍历矩阵<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>spiral_order(mat)</code>：按<strong>顺时针螺旋</strong>顺序返回矩阵所有元素（从左上角先往右）。空矩阵返回空列表。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>spiral_order([[1,2,3],[4,5,6],[7,8,9]]) → [1, 2, 3, 6, 9, 8, 7, 4, 5]</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"spiral_order([[1,2,3],[4,5,6],[7,8,9]])","expect":"[1, 2, 3, 6, 9, 8, 7, 4, 5]"},{"call":"spiral_order([[1]])","expect":"[1]"},{"call":"spiral_order([[1,2],[3,4]])","expect":"[1, 2, 4, 3]"},{"call":"spiral_order([])","expect":"[]"},{"call":"spiral_order([[1,2,3]])","expect":"[1, 2, 3]"}]'>def spiral_order(mat):
+    if not mat or not mat[0]:
+        return []
+    # 维护 top/bottom/left/right 四个边界，每绕一圈往里缩
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="b2" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B5 · 最大相邻差<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>max_gap(nums)</code>：把数组排序后，返回<strong>相邻元素之差的最大值</strong>；元素少于 2 个返回 0。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>max_gap([3,6,9,1]) → 3    max_gap([1,100]) → 99    max_gap([1,1,1]) → 0</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"max_gap([3,6,9,1])","expect":"3"},{"call":"max_gap([10])","expect":"0"},{"call":"max_gap([1,1,1])","expect":"0"},{"call":"max_gap([1,100])","expect":"99"},{"call":"max_gap([-5,0,5])","expect":"5"}]'>def max_gap(nums):
+    if len(nums) &lt; 2:
+        return 0
+    # 先 sorted，再 max(a[i+1] - a[i])
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <button class="submit-btn" id="bossClaim" style="margin-top:14px">🏁 通关判定</button>
+    <div class="boss-unlock" id="bossUnlock">🏆 BOSS 战通关！M10 竞赛实战 <strong>整卷节奏与模板库到手</strong>——<a href="m11.html" style="color:inherit;text-decoration:underline">进入下一关 →</a> · <a href="index.html" style="color:inherit;text-decoration:underline">回地图 →</a> 看看整体进度</div>
+  </div>
+
+  <div class="box box-plus">
+    <div class="bt">M10 学完的标志</div>
+    能不查资料默写：快读模板、方向数组、矩阵旋转、质数判断、模幂、01 背包，并能在限时里按「填空 → 签到 → 套路 → 难题」排序拿分。
+    <div style="margin-top:12px">
+      <button class="reset-btn" data-reset-page="m10">🧹 重置本关进度</button>
+      <span style="font-size:11.5px;color:var(--muted);margin-left:8px">本关 XP 从总分里扣回，勾选/答题/AC/Boss 全部清零</span>
+    </div>
+  </div>
+</main>
+
+<!-- PAGENAV -->
+<nav class="page-nav" aria-label="关卡导航">
+  <a class="pn-item pn-prev" href="m9.html"><span class="pn-k">← 上一关</span><span class="pn-t">M9 · 工程与性能</span></a>
+  <a class="pn-item pn-map" href="index.html"><span class="pn-k">🗺 关卡地图</span><span class="pn-t">返回首页</span></a>
+  <a class="pn-item pn-next" href="m11.html"><span class="pn-k">下一关 →</span><span class="pn-t">M11 · 刷题场 OJ</span></a>
+</nav>
+<!-- /PAGENAV -->
+<script src="assets/engine.js"></script>
+<script src="assets/boss.js"></script>
+<script src="assets/judge.js"></script>
+<script src="assets/vp.js"></script>
+<script src="assets/highlight.js"></script>
+<script>VP.mount(document.getElementById("vp101"), {
+  "title": "填空题实战：暴力枚举比手数靠谱",
+  "sub": "看点：把每个整数转成字符串再 count('1')，6 次，一眼都不会漏",
+  "code": [
+    "total = 0",
+    "for i in range(1, 14):",
+    "    total += str(i).count('1')",
+    "print(total)",
+    "print(str(11).count('1'))"
+  ],
+  "steps": [
+    {
+      "line": 0,
+      "vars": {
+        "total": "0"
+      },
+      "note": "计数器从 0 开始。这类题最容易手数漏掉 <b>11 里的两个 1</b>。",
+      "out": []
+    },
+    {
+      "line": 2,
+      "vars": {
+        "total": "6",
+        "i": "13"
+      },
+      "note": "第 2-3 行：把 1..13 每个数转成字符串，数里面有几个 '1'。1、10、11(两个)、12、13 合计 <b>6</b> 个。",
+      "out": []
+    },
+    {
+      "line": 3,
+      "vars": {
+        "total": "6"
+      },
+      "note": "第 4 行：打印答案 6。手推容易错，机器枚举不会。",
+      "out": [
+        "6"
+      ]
+    },
+    {
+      "line": 4,
+      "vars": {
+        "total": "6"
+      },
+      "note": "第 5 行：单独验证 11 里确实有 <b>2</b> 个 '1'。程序结束 ✔ 填空题只交这个数，代码不用交。",
+      "out": [
+        "6",
+        "2"
+      ]
+    }
+  ]
+});
+
+VP.mount(document.getElementById("vp102"), {
+  "title": "矩阵旋转：一行搞定顺时针 90°",
+  "sub": "看点：mat[::-1] 先上下翻转，zip(*) 再按列拆开——正好等价于顺时针旋转",
+  "code": [
+    "mat = [[1, 2], [3, 4]]",
+    "rot = [list(row) for row in zip(*mat[::-1])]",
+    "print(rot)",
+    "print(len(rot))"
+  ],
+  "steps": [
+    {
+      "line": 0,
+      "vars": {
+        "mat": "[[1, 2], [3, 4]]"
+      },
+      "note": "原始 2×2 矩阵。目标：顺时针转 90°，结果应是 <b>[[3, 1], [4, 2]]</b>。",
+      "out": []
+    },
+    {
+      "line": 1,
+      "vars": {
+        "mat": "[[1, 2], [3, 4]]",
+        "rot": "[[3, 1], [4, 2]]"
+      },
+      "note": "第 2 行：<code>mat[::-1]</code> 把行倒过来变成 [[3,4],[1,2]]，<code>zip(*...)</code> 按列重组 → 正好是顺时针旋转。",
+      "out": []
+    },
+    {
+      "line": 2,
+      "vars": {
+        "rot": "[[3, 1], [4, 2]]"
+      },
+      "note": "第 3 行：打印旋转结果。",
+      "out": [
+        "[[3, 1], [4, 2]]"
+      ]
+    },
+    {
+      "line": 3,
+      "vars": {
+        "rot": "[[3, 1], [4, 2]]"
+      },
+      "note": "第 4 行：行数仍是 2。程序结束 ✔ 换成非方阵时行列数才会互换。",
+      "out": [
+        "[[3, 1], [4, 2]]",
+        "2"
+      ]
+    }
+  ]
+});
+
+VP.mount(document.getElementById("vp103"), {
+  "title": "数论三件套：标准库直接给答案",
+  "sub": "看点：pow(a, b, m) 的三参数形式就是模幂，内部已是 O(log b)",
+  "code": [
+    "import math",
+    "print(math.gcd(12, 18))",
+    "print(math.lcm(4, 6))",
+    "print(pow(2, 10, 1000))",
+    "print(pow(3, 5))"
+  ],
+  "steps": [
+    {
+      "line": 0,
+      "vars": {
+        "math": "模块"
+      },
+      "note": "第 1 行：导入 math。数论题别自己造轮子，标准库又对又快。",
+      "out": []
+    },
+    {
+      "line": 1,
+      "vars": {
+        "math": "模块"
+      },
+      "note": "第 2 行：gcd(12, 18) = <b>6</b>。分数约分、周期问题都靠它。",
+      "out": [
+        "6"
+      ]
+    },
+    {
+      "line": 2,
+      "vars": {
+        "math": "模块"
+      },
+      "note": "第 3 行：lcm(4, 6) = <b>12</b>，Python 3.9+ 自带。",
+      "out": [
+        "6",
+        "12"
+      ]
+    },
+    {
+      "line": 3,
+      "vars": {
+        "math": "模块"
+      },
+      "note": "第 4 行：pow(2, 10, 1000) = 1024 % 1000 = <b>24</b>。三参数形式是模幂，指数再大也秒出。",
+      "out": [
+        "6",
+        "12",
+        "24"
+      ]
+    },
+    {
+      "line": 4,
+      "vars": {
+        "math": "模块"
+      },
+      "note": "第 5 行：pow(3, 5) = <b>243</b>（两参数就是普通幂）。程序结束 ✔",
+      "out": [
+        "6",
+        "12",
+        "24",
+        "243"
+      ]
+    }
+  ]
+});
+
+VP.mount(document.getElementById("vp104"), {
+  "title": "01 背包：倒序遍历容量时 dp 怎么变",
+  "sub": "看点：容量从大到小更新，保证每件物品只被选一次；dp[cap] 就是最大价值",
+  "code": [
+    "w = [2, 3, 4]",
+    "v = [3, 4, 5]",
+    "cap = 5",
+    "dp = [0] * (cap + 1)",
+    "for i in range(len(w)):",
+    "    for c in range(cap, w[i] - 1, -1):",
+    "        dp[c] = max(dp[c], dp[c - w[i]] + v[i])",
+    "print(dp)",
+    "print(dp[cap])"
+  ],
+  "steps": [
+    {
+      "line": 3,
+      "vars": {
+        "w": "[2, 3, 4]",
+        "v": "[3, 4, 5]",
+        "cap": "5",
+        "dp": "[0, 0, 0, 0, 0, 0]"
+      },
+      "note": "dp[c] 表示「容量不超过 c 时能拿到的最大价值」，初始全 0。",
+      "out": []
+    },
+    {
+      "line": 6,
+      "vars": {
+        "dp": "[0, 0, 3, 4, 5, 7]",
+        "i": "2",
+        "c": "2"
+      },
+      "note": "第 5-7 行：三件物品依次处理，容量<strong>倒序</strong>更新。正序会让同一件被重复选，那是完全背包不是 01 背包。",
+      "out": []
+    },
+    {
+      "line": 7,
+      "vars": {
+        "dp": "[0, 0, 3, 4, 5, 7]"
+      },
+      "note": "第 8 行：打印整张 dp 表，每个容量下的最优值一目了然。",
+      "out": [
+        "[0, 0, 3, 4, 5, 7]"
+      ]
+    },
+    {
+      "line": 8,
+      "vars": {
+        "dp": "[0, 0, 3, 4, 5, 7]"
+      },
+      "note": "第 9 行：dp[5] = <b>7</b>（选第 1、2 件：重 5、价值 7）。程序结束 ✔ 这是竞赛最高频的 DP 模板。",
+      "out": [
+        "[0, 0, 3, 4, 5, 7]",
+        "7"
+      ]
+    }
+  ]
+});
+
+</script>
+</body>
+</html>

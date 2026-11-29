@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>404 · 这一关还没解锁 — Python 动起来</title>
+<meta name="description" content="这里没有这一页。回关卡地图重新出发。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+  /* 完全自包含兜底：GitHub Pages 项目站深层 URL 触发 404 时，相对路径的
+     assets/theme.css 会解析到错误目录；内联变量保证卡片配色不塌。外层 link 仅作渐进增强。 */
+  :root {
+    --bg-2: #182238; --line: rgba(255,255,255,.09);
+    --shadow: 0 18px 50px rgba(0,0,0,.45); --gold: #F5C542;
+    --text: #E8ECF4; --text-2: #B4BDD0; --muted: #8A94A8; --acc-2: #FFD970;
+  }
+  html, body { margin: 0; min-height: 100%; }
+  body { background: var(--bg-2); color: var(--text);
+         font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  .nf { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .nf-card { max-width: 520px; width: 100%; background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 40px 34px; text-align: center; box-shadow: var(--shadow); }
+  .nf-num { font: 700 84px/1 Georgia, 'Times New Roman', serif; color: var(--gold); letter-spacing: 4px; }
+  .nf-num small { display: block; font-size: 12px; letter-spacing: 3px; color: var(--muted); margin-top: 10px; font-family: inherit; font-weight: 400; }
+  .nf h1 { font-size: 22px; margin: 22px 0 10px; color: var(--text); }
+  .nf p { font-size: 14px; line-height: 1.8; color: var(--text-2); margin-bottom: 26px; }
+  .nf a { display: inline-block; padding: 11px 26px; border-radius: 8px; background: var(--gold); color: #0D1220; font-weight: 700; font-size: 14px; text-decoration: none; }
+  .nf a:hover { background: var(--acc-2); }
+  .nf .hint { margin-top: 22px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="nf">
+  <div class="nf-card">
+    <div class="nf-num">404<small>PAGE NOT FOUND</small></div>
+    <h1>这一关还没解锁</h1>
+    <p>你找的页面不在这里，可能是链接拼错了。<br>回关卡地图，从已解锁的那一关继续。</p>
+    <a id="nfHome" href="index.html">🗺 返回关卡地图</a>
+    <div class="hint">Python 动起来</div>
+  </div>
+</div>
+<script>
+/* GitHub Pages 项目站：深层 URL 的 404 会保留原路径，相对链接会指到错误目录。
+   仅在 http(s) 下按首段推导仓库根；file:// 双击时保持原相对链接。 */
+(function () {
+  if (location.protocol !== "http:" && location.protocol !== "https:") return;
+  var seg = location.pathname.split("/").filter(Boolean);
+  var base = seg.length > 1 ? "/" + seg[0] + "/" : "/";
+  document.getElementById("nfHome").href = base + "index.html";
+})();
+</script>
+</body>
+</html>

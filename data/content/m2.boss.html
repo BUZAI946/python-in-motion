@@ -1,0 +1,90 @@
+<!-- ========== BOSS 战 ========== -->
+<!-- Boss 三题 qid 写死为历史存档键：增删正文选择题不会让它们整体平移，
+     旧存档里的 quizDone 记录也不会失配 -->
+  <div class="boss" id="boss">
+    <div class="boss-t">⚔ BOSS 战 · 四大容器毕业试炼
+      <span class="timer" id="bossTimer">30:00</span>
+    </div>
+    <p class="hint">规则：30 分钟内完成 3 道选择 + 2 道编程。编程题 <strong>2 道 AC</strong> 且选择全对即通关，+100 XP 并解锁 M3《函数》。</p>
+    <button class="submit-btn" id="bossStart" style="margin-bottom:16px">🚀 开战（开始计时）</button>
+
+    <div class="quiz" data-right="B" data-bossq="1" data-quiz-id="q3">
+      <div class="quiz-q">B1. <code>a = [3,1,2]</code>，<code>b = a.sort()</code> 之后 b 是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. [1, 2, 3]</button>
+        <button class="quiz-opt">B. None</button>
+        <button class="quiz-opt">C. [3, 1, 2]</button>
+        <button class="quiz-opt">D. 报错</button>
+      </div>
+      <div class="quiz-expl">sort() 就地排序、返回 None。想要新列表用 sorted(a)。接 sort 的返回值是千年坑。</div>
+    </div>
+
+    <div class="quiz" data-right="A" data-bossq="2" data-quiz-id="q4">
+      <div class="quiz-q">B2. <code>{1,2,3} &amp; {3,4}</code> 的结果是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. {3}</button>
+        <button class="quiz-opt">B. {1, 2, 3, 4}</button>
+        <button class="quiz-opt">C. {1, 2}</button>
+        <button class="quiz-opt">D. 空集</button>
+      </div>
+      <div class="quiz-expl">&amp; 是交集（两边的公共元素）→ {3}。| 是并集、- 是差集、^ 是对称差。</div>
+    </div>
+
+    <div class="quiz" data-right="C" data-bossq="3" data-quiz-id="q5">
+      <div class="quiz-q">B3. <code>freq.get(ch, 0) + 1</code> 这个套路的作用是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 把所有键的值都加 1</button>
+        <button class="quiz-opt">B. 新建一个字典</button>
+        <button class="quiz-opt">C. 键不存在时当 0 用，存在时用原值，都能安全 +1</button>
+        <button class="quiz-opt">D. 删除键 ch</button>
+      </div>
+      <div class="quiz-expl">get(键, 默认)：第一次遇到 ch 时从 0 起步，之后从累计值继续——一行完成"没有就建、有就加"。</div>
+    </div>
+
+    <div class="prog" data-prog-id="b1" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B4 · 合并去重<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>merge_unique(a, b)</code>：合并两个列表，去掉重复，返回<strong>升序</strong>新列表。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>merge_unique([3,1], [2,1]) → [1, 2, 3]</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"merge_unique([3,1],[2,1])","expect":"[1, 2, 3]"},{"call":"merge_unique([],[])","expect":"[]"},{"call":"merge_unique([5],[5])","expect":"[5]"}]'>def merge_unique(a, b):
+    # 提示：set(a) | set(b) 再 sorted
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="b2" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B5 · 字典翻转<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>invert_dict(d)</code>：把字典的<strong>键值互换</strong>（值变键、键变值），返回新字典（保证值不重复）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>invert_dict({"a": 1, "b": 2}) → {1: "a", 2: "b"}</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"invert_dict({&#39;a&#39;: 1, &#39;b&#39;: 2})","expect":"{1: &#39;a&#39;, 2: &#39;b&#39;}"},{"call":"invert_dict({})","expect":"{}"},{"call":"invert_dict({&#39;x&#39;: 9})","expect":"{9: &#39;x&#39;}"}]'>def invert_dict(d):
+    # 提示：字典推导式 {v: k for k, v in d.items()}
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <button class="submit-btn" id="bossClaim" style="margin-top:14px">🏁 通关判定</button>
+    <div class="boss-unlock" id="bossUnlock">🏆 BOSS 战通关！M3《函数》已解锁 — <a href="m3.html" style="color:inherit;text-decoration:underline">进入下一关 →</a></div>
+  </div>
+
+  <div class="box box-plus">
+    <div class="bt">M2 学完的标志</div>
+    能不查资料写出：列表 CRUD + key 排序 + 推导式、两变量交换、集合交并差、字典 get 计数、键值互换。
+    还卡的话就回去重做对应编程题——判题是匿名的，丢人不丢 XP。
+    <div style="margin-top:12px">
+      <button class="reset-btn" data-reset-page="m2">🧹 重置本关进度</button>
+      <span style="font-size:11.5px;color:var(--muted);margin-left:8px">本关 XP 从总分里扣回，勾选/答题/AC/Boss 全部清零</span>
+    </div>
+  </div>

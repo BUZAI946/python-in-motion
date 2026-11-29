@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python 刷题场 OJ · M11 入门到国赛分级刷题 — Python 动起来</title>
+<meta name="description" content="页面内真判题，按入门 / 基础 / 省赛 / 国赛四档分级刷：模拟字符串、容器区间、LIS 与完全背包、BFS 与字符串 DP，保持手感。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Python 动起来">
+<meta property="og:title" content="Python 刷题场 OJ · M11 入门到国赛分级刷题 — Python 动起来">
+<meta property="og:description" content="页面内真判题，按入门 / 基础 / 省赛 / 国赛四档分级刷：模拟字符串、容器区间、LIS 与完全背包、BFS 与字符串 DP，保持手感。">
+<meta property="og:url" content="https://buzai946.github.io/python-in-motion/m11.html">
+<meta property="og:image" content="https://buzai946.github.io/python-in-motion/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Python 刷题场 OJ · M11 入门到国赛分级刷题 — Python 动起来">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://buzai946.github.io/python-in-motion/assets/og-image.png">
+<meta name="twitter:image:alt" content="Python 刷题场 OJ · M11 入门到国赛分级刷题 — Python 动起来">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body style="--acc:#A0D8A8; --acc-2:#C8ECCE">
+
+<header class="hud">
+  <a class="logo" href="index.html">Python 动起来<span class="sub">零基础闯关 · 代码可视化</span></a>
+  <span class="lvl-badge" data-hud="lvl">Lv0 见习</span>
+  <div class="xp-wrap">
+    <div class="xp-label"><span>经验</span><span data-hud="xptext">0 / 50 XP</span></div>
+    <div class="xp-bar"><div class="xp-fill" data-hud="xpfill"></div></div>
+  </div>
+  <span class="streak-chip" data-hud="streak">🔥 连击 0 天</span>
+  <span class="spacer"></span>
+  <button class="theme-btn">切换纸媒风</button>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title">M11 · 刷题场 OJ</h1>
+  <p class="page-sub">最后一关以练代讲：四档难度、每档两道编程题，配大白话与动画复盘，全部页面内当场判分——把前面十一关学到的套路变成肌肉记忆。</p>
+
+    <!-- ========== 11.1 入门档 · 模拟与字符串 ========== -->
+  <div class="sec" id="s1">
+    <div class="sec-h"><span class="n">11.1</span><h3>入门档 · 模拟与字符串</h3><span class="tag">入门</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      刷题场第一档：题目不绕弯，考的是<strong>把话翻译成代码</strong>。FizzBuzz 练取模分支的优先级（先判 15 再判 3/5，顺序反了就错），字符串题练 <code>split() / join() / 切片</code> 三板斧。这一档的目标不是想出巧算法，而是<strong>一次写对、样例一遍过</strong>。
+    </div>
+
+    <div class="sub-h">🎬 动画 · FizzBuzz：分支顺序为什么不能反</div>
+    <div id="vp111"></div>
+
+    <div class="sub-h">取模分支 / split-join / 切片反转</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">oj_easy.py</span><button class="run-btn">▶ 运行</button></div>
+<pre># FizzBuzz：先判 15，再判 3 / 5
+def fizz(n):
+    if n % 15 == 0: return 'FizzBuzz'
+    if n % 3 == 0: return 'Fizz'
+    if n % 5 == 0: return 'Buzz'
+    return str(n)
+print([fizz(i) for i in range(1, 6)])
+
+# 字符串三板斧
+s = '  hello   world  '
+print(s.split())                       # ['hello', 'world'] 自动压掉多余空白
+print(' '.join(s.split()[::-1]))        # world hello
+print('abc'[::-1], 'a,b,c'.split(','))  # cba ['a', 'b', 'c']
+
+# 常见入门坑：
+# ① 整数 / 字符串别忘了转换 ② 空串先特判 ③ 输出格式别多空格
+# ④ range(1, n+1) 含端点，range(n) 不含 n</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="C" data-quiz-id="q0">
+      <div class="quiz-q">1️⃣ OJ 上状态显示 <strong>AC</strong> 是什么意思？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 代码有语法错误</button>
+        <button class="quiz-opt">B. 答案错误（Wrong Answer）</button>
+        <button class="quiz-opt">C. 全部测试用例通过（Accepted）</button>
+        <button class="quiz-opt">D. 运行超时</button>
+      </div>
+      <div class="quiz-expl">AC = Accepted，所有测试点都过。常见其它状态：WA 答案错、TLE 超时、RE 运行时错误、CE 编译错。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p1" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · FizzBuzz 列表<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>fizz_buzz(n)</code>：返回 <code>1..n</code> 对应的字符串列表——15 的倍数写 <code>'FizzBuzz'</code>、3 的倍数写 <code>'Fizz'</code>、5 的倍数写 <code>'Buzz'</code>，其余写数字字符串。<code>n=0</code> 返回空列表。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>fizz_buzz(5) → ['1', '2', 'Fizz', '4', 'Buzz']</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"fizz_buzz(5)","expect":"[&#39;1&#39;, &#39;2&#39;, &#39;Fizz&#39;, &#39;4&#39;, &#39;Buzz&#39;]"},{"call":"fizz_buzz(15)","expect":"[&#39;1&#39;, &#39;2&#39;, &#39;Fizz&#39;, &#39;4&#39;, &#39;Buzz&#39;, &#39;Fizz&#39;, &#39;7&#39;, &#39;8&#39;, &#39;Fizz&#39;, &#39;Buzz&#39;, &#39;11&#39;, &#39;Fizz&#39;, &#39;13&#39;, &#39;14&#39;, &#39;FizzBuzz&#39;]"},{"call":"fizz_buzz(0)","expect":"[]"},{"call":"fizz_buzz(3)","expect":"[&#39;1&#39;, &#39;2&#39;, &#39;Fizz&#39;]"}]'>def fizz_buzz(n):
+    out = []
+    # 先判 15，再判 3 / 5，其余 str(i)
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="p2" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 反转单词顺序<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>reverse_words(s)</code>：把句子里的单词顺序<strong>反转</strong>，单词间用<strong>单个空格</strong>连接，自动去掉首尾和多余空白。空串返回空串。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>reverse_words("  a   b  c ") → 'c b a'    reverse_words("") → ''</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"reverse_words(\"hello world\")","expect":"&#39;world hello&#39;"},{"call":"reverse_words(\"  a   b  c \")","expect":"&#39;c b a&#39;"},{"call":"reverse_words(\"\")","expect":"&#39;&#39;"},{"call":"reverse_words(\"one\")","expect":"&#39;one&#39;"}]'>def reverse_words(s):
+    # ' '.join(s.split()[::-1])，split() 不带参数会自动压空白
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ========== 11.2 基础档 · 容器与区间 ========== -->
+  <div class="sec" id="s2">
+    <div class="sec-h"><span class="n">11.2</span><h3>基础档 · 容器与区间</h3><span class="tag">基础</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      第二档开始要求<strong>选对数据结构</strong>：异位词分组用「排序后的字符串」当哈希键，区间合并先按起点排序再线性扫一遍。这两题的共同套路是<strong>归一化 + 一次遍历</strong>——先把数据整理成好比较的形状，剩下的就是一趟扫描。注意区间合并里「相接」（端点相等）通常也算重叠，边界用 <code>&lt;=</code> 还是 <code>&lt;</code> 要看题意。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 区间合并：排序后一趟扫完</div>
+    <div id="vp112"></div>
+
+    <div class="sub-h">哈希分组 / 排序后线性扫描 / 边界约定</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">oj_basic.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>from collections import defaultdict
+
+# 异位词分组：把排序后的字符当 key
+def group(words):
+    d = defaultdict(list)
+    for w in words:
+        d[''.join(sorted(w))].append(w)
+    return [sorted(g) for g in d.values()]
+
+print(group(['eat','tea','tan','ate','nat','bat']))
+
+# 区间合并：先按起点排，再一趟扫
+def merge(iv):
+    iv = sorted(iv); out = []
+    for s, e in iv:
+        if out and s &lt;= out[-1][1]:
+            out[-1][1] = max(out[-1][1], e)
+        else:
+            out.append([s, e])
+    return out
+
+print(merge([[1,3],[2,6],[8,10],[15,18]]))
+
+# 边界约定：s &lt;= out[-1][1] 表示「相接也算重叠」；
+# 若题目说端点相接不算重叠，改成 s &lt; out[-1][1]</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="B" data-quiz-id="q1">
+      <div class="quiz-q">2️⃣ 把一组单词按「字母异位词」分组，最合适的哈希键是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 单词长度</button>
+        <button class="quiz-opt">B. 单词字符排序后拼成的字符串</button>
+        <button class="quiz-opt">C. 单词首字母</button>
+        <button class="quiz-opt">D. 单词在列表里的下标</button>
+      </div>
+      <div class="quiz-expl">异位词排序后完全相同（eat / tea / ate 都是 'aet'），所以 ''.join(sorted(w)) 是最稳的归一化键。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p3" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 异位词分组<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>anagram_groups(words)</code>：把字母异位词分成若干组，<strong>每组内部按字典序</strong>、<strong>组之间按各组首词的字典序</strong>排列，返回列表的列表。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>anagram_groups(["eat","tea","tan","ate","nat","bat"]) → [['ate', 'eat', 'tea'], ['bat'], ['nat', 'tan']]</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"anagram_groups([\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"])","expect":"[[&#39;ate&#39;, &#39;eat&#39;, &#39;tea&#39;], [&#39;bat&#39;], [&#39;nat&#39;, &#39;tan&#39;]]"},{"call":"anagram_groups([])","expect":"[]"},{"call":"anagram_groups([\"a\"])","expect":"[[&#39;a&#39;]]"},{"call":"anagram_groups([\"ab\",\"ba\",\"cd\"])","expect":"[[&#39;ab&#39;, &#39;ba&#39;], [&#39;cd&#39;]]"}]'>def anagram_groups(words):
+    d = {}
+    # key = ''.join(sorted(w))，最后 sorted([sorted(g) for g in d.values()])
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="p4" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 合并重叠区间<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>merge_intervals(intervals)</code>：合并所有重叠或相接（<code>s &lt;= 上一段右端</code>）的区间，返回按起点升序排列的结果。空输入返回空列表，不要修改原输入。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>merge_intervals([[1,3],[2,6],[8,10],[15,18]]) → [[1, 6], [8, 10], [15, 18]]</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"merge_intervals([[1,3],[2,6],[8,10],[15,18]])","expect":"[[1, 6], [8, 10], [15, 18]]"},{"call":"merge_intervals([[1,4],[4,5]])","expect":"[[1, 5]]"},{"call":"merge_intervals([])","expect":"[]"},{"call":"merge_intervals([[1,2]])","expect":"[[1, 2]]"}]'>def merge_intervals(intervals):
+    if not intervals:
+        return []
+    # 先 sorted，再一趟扫：s &lt;= out[-1][1] 就合并
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ========== 11.3 省赛档 · DP 与贪心 ========== -->
+  <div class="sec" id="s3">
+    <div class="sec-h"><span class="n">11.3</span><h3>省赛档 · DP 与贪心</h3><span class="tag">省赛</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      第三档是省赛的分水岭。LIS（最长递增子序列）用 <code>dp[i] = 以 nums[i] 结尾的最长长度</code>，O(n²) 版本好写、n ≤ 10³ 够用；凑硬币是<strong>完全背包</strong>，容量要<strong>正序</strong>遍历（和 01 背包相反）。判断用 DP 还是贪心，看局部最优能不能推出全局最优——凑硬币在特殊面额下贪心会翻车，所以必须 DP。
+    </div>
+
+    <div class="sub-h">🎬 动画 · LIS：dp[i] 是以 nums[i] 结尾的最长长度</div>
+    <div id="vp113"></div>
+
+    <div class="sub-h">LIS / 完全背包 / DP 状态定义</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">oj_provincial.py</span><button class="run-btn">▶ 运行</button></div>
+<pre># LIS：O(n^2) 版，dp[i] 表示「以 nums[i] 结尾」的最长长度
+def lis(nums):
+    if not nums: return 0
+    dp = [1] * len(nums)
+    for i in range(len(nums)):
+        for j in range(i):
+            if nums[j] &lt; nums[i]: dp[i] = max(dp[i], dp[j] + 1)
+    return max(dp)
+print(lis([10,9,2,5,3,7,101,18]))      # 4
+
+# 凑硬币：完全背包，容量正序（每件可无限用）
+def coin(coins, amount):
+    INF = amount + 1
+    dp = [0] + [INF] * amount
+    for c in coins:
+        for x in range(c, amount + 1):     # ← 正序！
+            dp[x] = min(dp[x], dp[x - c] + 1)
+    return -1 if dp[amount] &gt;= INF else dp[amount]
+
+print(coin([1,2,5], 11))                 # 3（5+5+1）
+
+# DP 三问：状态表示什么 / 边界是什么 / 转移从哪来
+# 贪心能用的前提：局部最优可推全局最优，且无后效性（凑硬币一般不满足）</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q2">
+      <div class="quiz-q">3️⃣ O(n²) 版最长递增子序列（LIS）里，<code>dp[i]</code> 通常表示？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 以 nums[i] 结尾的最长递增子序列长度</button>
+        <button class="quiz-opt">B. 前 i 个元素的最长递增子序列长度</button>
+        <button class="quiz-opt">C. nums[i] 的值</button>
+        <button class="quiz-opt">D. 递增子序列的个数</button>
+      </div>
+      <div class="quiz-expl">状态定义为「必须以 i 结尾」，才能用 dp[i] = max(dp[j]+1) 转移；因此最终答案是 max(dp)，不是 dp[-1]。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p5" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 最长递增子序列<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>lis_length(nums)</code>：返回<strong>严格递增</strong>子序列的最长长度（不要求连续）。空数组返回 0。O(n²) 即可。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>lis_length([10,9,2,5,3,7,101,18]) → 4    lis_length([5,4,3,2,1]) → 1</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"lis_length([10,9,2,5,3,7,101,18])","expect":"4"},{"call":"lis_length([])","expect":"0"},{"call":"lis_length([1])","expect":"1"},{"call":"lis_length([5,4,3,2,1])","expect":"1"},{"call":"lis_length([1,2,3,4])","expect":"4"}]'>def lis_length(nums):
+    if not nums:
+        return 0
+    # dp[i] = 以 nums[i] 结尾的最长长度，最后 return max(dp)
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="p6" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 最少硬币数<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>min_coins(coins, amount)</code>：每种硬币<strong>无限量</strong>，凑出 amount 所需的最少硬币数；凑不出返回 <code>-1</code>。<code>amount=0</code> 返回 0。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>min_coins([1,2,5], 11) → 3    min_coins([2], 3) → -1    min_coins([1,3,4], 6) → 2</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"min_coins([1,2,5], 11)","expect":"3"},{"call":"min_coins([2], 3)","expect":"-1"},{"call":"min_coins([1], 0)","expect":"0"},{"call":"min_coins([1,3,4], 6)","expect":"2"}]'>def min_coins(coins, amount):
+    INF = amount + 1
+    dp = [0] + [INF] * amount
+    # 完全背包：外层硬币，内层容量正序
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ========== 11.4 国赛档 · 图论与综合 ========== -->
+  <div class="sec" id="s4">
+    <div class="sec-h"><span class="n">11.4</span><h3>国赛档 · 图论与综合</h3><span class="tag">国赛</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      最后一档考<strong>建模</strong>：无权图最短路用 BFS（第一次到达就是最短），带权图才换 Dijkstra + heapq。单词切分是「字符串 + DP」的混合题，<code>dp[i]</code> 表示前 i 个字符能否被切分，转移靠枚举切点 j。国赛题往往不是新算法，而是把两三个基础套路拼在一起——先认出零件，再组装。
+    </div>
+
+    <div class="sub-h">🎬 动画 · BFS 逐层扩散：第一次到达就是最短距离</div>
+    <div id="vp114"></div>
+
+    <div class="sub-h">BFS 模板 / 字符串 DP / 组合建模</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">oj_national.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>from collections import deque
+
+def bfs(n, edges, s):
+    g = [[] for _ in range(n)]
+    for u, v in edges:
+        g[u].append(v); g[v].append(u)
+    dist = [-1] * n; dist[s] = 0
+    q = deque([s])
+    while q:
+        u = q.popleft()
+        for v in g[u]:
+            if dist[v] == -1:
+                dist[v] = dist[u] + 1; q.append(v)
+    return dist
+
+print(bfs(4, [(0,1),(1,2),(2,3)], 0))   # [0, 1, 2, 3]
+
+# 单词切分：dp[i] = 前 i 个字符能否被切分
+def word_break(s, words):
+    ws = set(words); dp = [False] * (len(s) + 1); dp[0] = True
+    for i in range(1, len(s) + 1):
+        for j in range(i):
+            if dp[j] and s[j:i] in ws:
+                dp[i] = True; break
+    return dp[len(s)]
+print(word_break('leetcode', ['leet','code']))   # True
+
+# 组合建模三问：点是什么 / 边是什么 / 求的是层数还是路径</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="D" data-quiz-id="q3">
+      <div class="quiz-q">4️⃣ 无权无向图求两点最短距离，最合适的是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 并查集</button>
+        <button class="quiz-opt">B. 最小堆 Top-K</button>
+        <button class="quiz-opt">C. 二分答案</button>
+        <button class="quiz-opt">D. BFS（第一次到达即最短）</button>
+      </div>
+      <div class="quiz-expl">BFS 按层扩散，首次访问就是最短距离，O(V+E)。若边带权，则必须换 Dijkstra（heapq）——BFS 在带权图上不成立。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p7" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 无权最短路径<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>shortest_path(n, edges, s, t)</code>：n 个点 <code>0..n-1</code>、无向无权边列表，返回 s 到 t 的<strong>最少边数</strong>；不可达返回 <code>-1</code>；s 等于 t 返回 0。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>shortest_path(6, [(0,1),(0,2),(1,3),(2,3),(3,4),(4,5)], 0, 5) → 4    shortest_path(3, [], 0, 2) → -1</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"shortest_path(6, [(0,1),(0,2),(1,3),(2,3),(3,4),(4,5)], 0, 5)","expect":"4"},{"call":"shortest_path(3, [], 0, 2)","expect":"-1"},{"call":"shortest_path(3, [(0,1)], 0, 0)","expect":"0"},{"call":"shortest_path(4, [(0,1),(1,2),(2,3)], 0, 3)","expect":"3"}]'>from collections import deque
+
+def shortest_path(n, edges, s, t):
+    # 双向建邻接表 → BFS，dist 初始 -1
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="p8" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 单词切分<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>word_break(s, words)</code>：判断 s 能否被 <code>words</code> 里的词<strong>完全切分</strong>（词可重复使用），返回布尔值。空串返回 True。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>word_break("leetcode", ["leet","code"]) → True    word_break("x", ["a"]) → False</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"word_break(\"leetcode\", [\"leet\",\"code\"])","expect":"True"},{"call":"word_break(\"applepenapple\", [\"apple\",\"pen\"])","expect":"True"},{"call":"word_break(\"catsanddog\", [\"cats\",\"dog\",\"sand\",\"and\",\"cat\"])","expect":"True"},{"call":"word_break(\"x\", [\"a\"])","expect":"False"},{"call":"word_break(\"\", [\"a\"])","expect":"True"}]'>def word_break(s, words):
+    ws = set(words)
+    # dp[i] = 前 i 个字符能否切分，枚举切点 j 判断 s[j:i] in ws
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ========== BOSS 战 ========== -->
+<!-- Boss 三题 qid 写死为历史存档键：增删正文选择题不会让它们整体平移，
+     旧存档里的 quizDone 记录也不会失配 -->
+  <div class="boss" id="boss">
+    <div class="boss-t">⚔ BOSS 战 · 刷题场结业战
+      <span class="timer" id="bossTimer">30:00</span>
+    </div>
+    <p class="hint">规则：30 分钟内完成 3 道选择 + 2 道编程。编程题 <strong>2 道 AC</strong> 且选择全对即通关，+100 XP。最后两道是回溯与贪心的经典对照：N 皇后考「选 + 撤销」，股票题考「一次遍历维护历史最低点」。</p>
+    <button class="submit-btn" id="bossStart" style="margin-bottom:16px">🚀 开战（开始计时）</button>
+
+    <div class="quiz" data-right="B" data-quiz-id="q4" data-bossq="1">
+      <div class="quiz-q">B1. 提交后状态是 <strong>TLE</strong>，说明？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 答案错误</button>
+        <button class="quiz-opt">B. 运行超时（Time Limit Exceeded）</button>
+        <button class="quiz-opt">C. 编译失败</button>
+        <button class="quiz-opt">D. 内存超限</button>
+      </div>
+      <div class="quiz-expl">TLE 通常是复杂度太高或死循环。先估规模换算法（如 O(n²) 换 O(n log n)），再考虑常数优化。</div>
+    </div>
+
+    <div class="quiz" data-right="C" data-quiz-id="q5" data-bossq="2">
+      <div class="quiz-q">B2. 回溯法里 <code>path.pop()</code> 这一步的作用是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 输出答案</button>
+        <button class="quiz-opt">B. 排序路径</button>
+        <button class="quiz-opt">C. 撤销上一次选择，回到分叉点</button>
+        <button class="quiz-opt">D. 释放内存</button>
+      </div>
+      <div class="quiz-expl">回溯 = 选 → 递归 → 撤销。没有 pop，上一层的选择会污染兄弟分支，方案数会全错。</div>
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q6" data-bossq="3">
+      <div class="quiz-q">B3. 「只买卖一次股票的最大利润」，最优做法是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 一次遍历，边维护历史最低价边算当天卖出的利润</button>
+        <button class="quiz-opt">B. 枚举所有买卖组合 O(n²)</button>
+        <button class="quiz-opt">C. 先排序再取首尾差</button>
+        <button class="quiz-opt">D. 用 BFS 找最短路</button>
+      </div>
+      <div class="quiz-expl">贪心：到今天为止见过的最低价 low，今天卖能赚 p-low，取全局 max 即可，O(n) 时间 O(1) 空间。</div>
+    </div>
+
+    <div class="prog" data-prog-id="b1" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B4 · N 皇后方案数<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>n_queens_count(n)</code>：返回 n×n 棋盘上放 n 个互不攻击的皇后的<strong>方案总数</strong>（n ≤ 8）。用回溯 + 列/双对角线标记，别用全排列硬枚举。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>n_queens_count(4) → 2    n_queens_count(5) → 10    n_queens_count(6) → 4</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"n_queens_count(1)","expect":"1"},{"call":"n_queens_count(2)","expect":"0"},{"call":"n_queens_count(4)","expect":"2"},{"call":"n_queens_count(5)","expect":"10"},{"call":"n_queens_count(6)","expect":"4"}]'>def n_queens_count(n):
+    # cols / 两条对角线各开一个布尔数组，dfs(r) 逐行放、返回前撤销
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="b2" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B5 · 一次买卖最大利润<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>max_profit(prices)</code>：只能进行<strong>一次买入 + 一次卖出</strong>（必须先买后卖，可同一天），返回最大利润；无法盈利返回 0。空数组返回 0。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>max_profit([7,1,5,3,6,4]) → 5    max_profit([7,6,4,3,1]) → 0</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"max_profit([7,1,5,3,6,4])","expect":"5"},{"call":"max_profit([7,6,4,3,1])","expect":"0"},{"call":"max_profit([])","expect":"0"},{"call":"max_profit([3])","expect":"0"},{"call":"max_profit([1,2,3,4,5])","expect":"4"}]'>def max_profit(prices):
+    low = float('inf')
+    # 边走边更新历史最低价与 max(p - low)
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <button class="submit-btn" id="bossClaim" style="margin-top:14px">🏁 通关判定</button>
+    <div class="boss-unlock" id="bossUnlock">🏆 BOSS 战通关！M11 刷题场 <strong>12 关全部通关</strong>——<a href="index.html" style="color:inherit;text-decoration:underline">回地图 →</a> 看看整体进度</div>
+  </div>
+
+  <div class="box box-plus">
+    <div class="bt">M11 学完的标志</div>
+    能稳定 AC 入门到国赛四档题型：模拟、哈希分组与区间合并、LIS 与完全背包、BFS 与字符串 DP、回溯与贪心，并能说清每道题的状态定义与复杂度。
+    <div style="margin-top:12px">
+      <button class="reset-btn" data-reset-page="m11">🧹 重置本关进度</button>
+      <span style="font-size:11.5px;color:var(--muted);margin-left:8px">本关 XP 从总分里扣回，勾选/答题/AC/Boss 全部清零</span>
+    </div>
+  </div>
+</main>
+
+<!-- PAGENAV -->
+<nav class="page-nav" aria-label="关卡导航">
+  <a class="pn-item pn-prev" href="m10.html"><span class="pn-k">← 上一关</span><span class="pn-t">M10 · 竞赛实战</span></a>
+  <a class="pn-item pn-map" href="index.html"><span class="pn-k">🗺 关卡地图</span><span class="pn-t">返回首页</span></a>
+  <span class="pn-item pn-next pn-disabled"><span class="pn-k">下一关 →</span><span class="pn-t">12 关全部通关 🎉</span></span>
+</nav>
+<!-- /PAGENAV -->
+<script src="assets/engine.js"></script>
+<script src="assets/boss.js"></script>
+<script src="assets/judge.js"></script>
+<script src="assets/vp.js"></script>
+<script src="assets/highlight.js"></script>
+<script>VP.mount(document.getElementById("vp111"), {
+  "title": "FizzBuzz：3 的倍数、5 的倍数、还是两者都是",
+  "sub": "看点：必须先判 i % 15 == 0，否则 15 会被 3 的分支先截胡",
+  "code": [
+    "out = []",
+    "for i in range(1, 16):",
+    "    if i % 15 == 0:",
+    "        out.append('FizzBuzz')",
+    "    elif i % 3 == 0:",
+    "        out.append('Fizz')",
+    "    elif i % 5 == 0:",
+    "        out.append('Buzz')",
+    "    else:",
+    "        out.append(str(i))",
+    "print(out[:5])",
+    "print(len(out))"
+  ],
+  "steps": [
+    {
+      "line": 0,
+      "vars": {
+        "out": "[]"
+      },
+      "note": "准备结果列表。这题看着简单，但分支顺序写错是最经典的翻车点。",
+      "out": []
+    },
+    {
+      "line": 2,
+      "vars": {
+        "out": "['1', '2', 'Fizz', '4', 'Buzz']",
+        "i": "15"
+      },
+      "note": "第 2-10 行：<strong>先判 15</strong> 再判 3、5。若把 3 放前面，i=15 会输出 Fizz 而不是 FizzBuzz。",
+      "out": []
+    },
+    {
+      "line": 10,
+      "vars": {
+        "out": "前 15 项"
+      },
+      "note": "第 11 行：打印前 5 项，1、2、Fizz、4、Buzz 都对。",
+      "out": [
+        "['1', '2', 'Fizz', '4', 'Buzz']"
+      ]
+    },
+    {
+      "line": 11,
+      "vars": {
+        "out": "前 15 项"
+      },
+      "note": "第 12 行：一共 15 项。程序结束 ✔ 分支顺序 + 取模，是入门档最高频的考点。",
+      "out": [
+        "['1', '2', 'Fizz', '4', 'Buzz']",
+        "15"
+      ]
+    }
+  ]
+});
+
+VP.mount(document.getElementById("vp112"), {
+  "title": "合并重叠区间：为什么必须先排序",
+  "sub": "看点：按起点排好后，新区间的起点只可能和「当前最后一个」重叠",
+  "code": [
+    "intervals = [[1, 3], [2, 6], [8, 10], [15, 18]]",
+    "intervals.sort()",
+    "merged = []",
+    "for a, b in intervals:",
+    "    if merged and a <= merged[-1][1]:",
+    "        merged[-1][1] = max(merged[-1][1], b)",
+    "    else:",
+    "        merged.append([a, b])",
+    "print(merged)",
+    "print(len(merged))"
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "vars": {
+        "intervals": "[[1, 3], [2, 6], [8, 10], [15, 18]]"
+      },
+      "note": "第 2 行：先按起点排序。不排序就没法保证「只和最后一个比较」。",
+      "out": []
+    },
+    {
+      "line": 4,
+      "vars": {
+        "merged": "[[1, 6]]",
+        "a": "8",
+        "b": "10"
+      },
+      "note": "第 4-8 行：[1,3] 与 [2,6] 重叠 → 合并成 [1,6]；[8,10] 起点 8 > 6，另起一段。",
+      "out": []
+    },
+    {
+      "line": 8,
+      "vars": {
+        "merged": "[[1, 6], [8, 10], [15, 18]]"
+      },
+      "note": "第 9 行：打印合并结果，三段互不重叠。",
+      "out": [
+        "[[1, 6], [8, 10], [15, 18]]"
+      ]
+    },
+    {
+      "line": 9,
+      "vars": {
+        "merged": "[[1, 6], [8, 10], [15, 18]]"
+      },
+      "note": "第 10 行：共 3 段。程序结束 ✔ 复杂度 O(n log n)，瓶颈全在排序。",
+      "out": [
+        "[[1, 6], [8, 10], [15, 18]]",
+        "3"
+      ]
+    }
+  ]
+});
+
+VP.mount(document.getElementById("vp113"), {
+  "title": "最长递增子序列：每个位置回头看一遍",
+  "sub": "看点：dp[i] 不是「前 i 个的答案」，而是「必须以 i 结尾」——最后要取 max(dp)",
+  "code": [
+    "nums = [10, 9, 2, 5, 3, 7, 101, 18]",
+    "dp = [1] * len(nums)",
+    "for i in range(len(nums)):",
+    "    for j in range(i):",
+    "        if nums[j] < nums[i]:",
+    "            dp[i] = max(dp[i], dp[j] + 1)",
+    "print(dp)",
+    "print(max(dp))"
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "vars": {
+        "nums": "[10, 9, 2, 5, 3, 7, 101, 18]",
+        "dp": "[1, 1, 1, 1, 1, 1, 1, 1]"
+      },
+      "note": "每个元素自己就是一个长度为 1 的递增子序列，所以 dp 初始全 1。",
+      "out": []
+    },
+    {
+      "line": 5,
+      "vars": {
+        "dp": "[1, 1, 1, 2, 2, 3, 4, 4]",
+        "i": "7",
+        "j": "6"
+      },
+      "note": "第 3-6 行：对位置 i，回头找所有比它小的 j，能接上就 dp[i] = dp[j]+1。这是 <b>O(n²)</b>。",
+      "out": []
+    },
+    {
+      "line": 6,
+      "vars": {
+        "dp": "[1, 1, 1, 2, 2, 3, 4, 4]"
+      },
+      "note": "第 7 行：打印整张 dp 表。注意最后一项不一定是最大值。",
+      "out": [
+        "[1, 1, 1, 2, 2, 3, 4, 4]"
+      ]
+    },
+    {
+      "line": 7,
+      "vars": {
+        "dp": "[1, 1, 1, 2, 2, 3, 4, 4]"
+      },
+      "note": "第 8 行：<b>max(dp) = 4</b>（如 2,3,7,101）。程序结束 ✔ 别忘了取 max，直接返回 dp[-1] 是经典错解。",
+      "out": [
+        "[1, 1, 1, 2, 2, 3, 4, 4]",
+        "4"
+      ]
+    }
+  ]
+});
+
+VP.mount(document.getElementById("vp114"), {
+  "title": "BFS 无权最短路：层数就是距离",
+  "sub": "看点：队列保证按距离从小到大扩散，所以 dist[v] 第一次被赋值就是最短",
+  "code": [
+    "from collections import deque",
+    "n = 6",
+    "edges = [(0,1),(0,2),(1,3),(2,3),(3,4),(4,5)]",
+    "g = [[] for _ in range(n)]",
+    "for u, v in edges:",
+    "    g[u].append(v)",
+    "    g[v].append(u)",
+    "dist = [-1] * n",
+    "dist[0] = 0",
+    "q = deque([0])",
+    "while q:",
+    "    u = q.popleft()",
+    "    for v in g[u]:",
+    "        if dist[v] == -1:",
+    "            dist[v] = dist[u] + 1",
+    "            q.append(v)",
+    "print(dist)",
+    "print(dist[5])"
+  ],
+  "steps": [
+    {
+      "line": 5,
+      "vars": {
+        "n": "6",
+        "g": "邻接表",
+        "edges": "6 条边"
+      },
+      "note": "第 4-7 行：无向图要<strong>双向加边</strong>，漏一个方向是 BFS 最常见的 bug。",
+      "out": []
+    },
+    {
+      "line": 8,
+      "vars": {
+        "dist": "[0, -1, -1, -1, -1, -1]",
+        "q": "deque([0])"
+      },
+      "note": "第 8-10 行：dist 全部初始化为 -1 表示「还没到过」，起点置 0 入队。",
+      "out": []
+    },
+    {
+      "line": 15,
+      "vars": {
+        "dist": "[0, 1, 1, 2, 3, 4]",
+        "q": "deque([])",
+        "u": "4"
+      },
+      "note": "第 11-16 行：队列按层扩散，每个点第一次被访问时 dist = 上一层 + 1，天然就是最短。",
+      "out": []
+    },
+    {
+      "line": 16,
+      "vars": {
+        "dist": "[0, 1, 1, 2, 3, 4]"
+      },
+      "note": "第 17 行：打印每个点到 0 的最短距离，全是 -1 的就是不可达点。",
+      "out": [
+        "[0, 1, 1, 2, 3, 4]"
+      ]
+    },
+    {
+      "line": 17,
+      "vars": {
+        "dist": "[0, 1, 1, 2, 3, 4]"
+      },
+      "note": "第 18 行：0 到 5 的距离是 <b>4</b>。程序结束 ✔ 边带权时不能这么做，要换 Dijkstra。",
+      "out": [
+        "[0, 1, 1, 2, 3, 4]",
+        "4"
+      ]
+    }
+  ]
+});
+
+</script>
+</body>
+</html>

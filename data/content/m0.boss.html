@@ -1,0 +1,93 @@
+<!-- ========== BOSS 战 ========== -->
+<!-- Boss 三题 qid 写死为历史存档键：增删正文选择题不会让它们整体平移，
+     旧存档里的 quizDone 记录也不会失配 -->
+  <div class="boss" id="boss">
+    <div class="boss-t">⚔ BOSS 战 · 起步上路毕业试炼
+      <span class="timer" id="bossTimer">20:00</span>
+    </div>
+    <p class="hint">规则：20 分钟内完成 3 道选择 + 2 道编程。编程题 <strong>2 道 AC</strong> 且选择全对即通关，+100 XP 并解锁 M1《流程控制》。</p>
+    <button class="submit-btn" id="bossStart" style="margin-bottom:16px">🚀 开战（开始计时）</button>
+
+    <div class="quiz" data-right="B" data-bossq="1" data-quiz-id="q4">
+      <div class="quiz-q">B1. <code>x = 5</code> 之后执行 <code>x = x * 2 + 1</code>，x 变成？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 5</button>
+        <button class="quiz-opt">B. 11</button>
+        <button class="quiz-opt">C. 16</button>
+        <button class="quiz-opt">D. 报错</button>
+      </div>
+      <div class="quiz-expl">先算右边 5*2+1=11，再装回 x。右边用的还是旧值，装完才更新。</div>
+    </div>
+
+    <div class="quiz" data-right="A" data-bossq="2" data-quiz-id="q5">
+      <div class="quiz-q">B2. <code>type(3 / 1)</code> 是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. float</button>
+        <button class="quiz-opt">B. int</button>
+        <button class="quiz-opt">C. str</button>
+        <button class="quiz-opt">D. bool</button>
+      </div>
+      <div class="quiz-expl">真除法 / 的结果永远是 float——3/1 = 3.0，type 是 float。想要 int 用 //。</div>
+    </div>
+
+    <div class="quiz" data-right="D" data-bossq="3" data-quiz-id="q6">
+      <div class="quiz-q">B3. <code>123 % 10</code> 和 <code>123 // 10</code> 分别是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 3 和 3</button>
+        <button class="quiz-opt">B. 12 和 3</button>
+        <button class="quiz-opt">C. 3 和 12.3</button>
+        <button class="quiz-opt">D. 3 和 12</button>
+      </div>
+      <div class="quiz-expl">% 取余给个位 3；// 整除去掉个位剩 12。拆数字的左右手。</div>
+    </div>
+
+    <div class="prog" data-prog-id="b1" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B4 · 摄氏转华氏<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>celsius_to_f(c)</code>：返回华氏温度，公式 <code>c * 9 / 5 + 32</code>（先乘 9 再除 5，顺序别改）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>celsius_to_f(0)  → 32.0
+celsius_to_f(10) → 50.0
+celsius_to_f(25) → 77.0</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"celsius_to_f(0)","expect":"32.0"},{"call":"celsius_to_f(10)","expect":"50.0"},{"call":"celsius_to_f(25)","expect":"77.0"},{"call":"celsius_to_f(100)","expect":"212.0"}]'>def celsius_to_f(c):
+    # 你的代码
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="b2" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B5 · 末位数<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>last_digit(n)</code>：返回正整数 n 的<strong>个位数</strong>。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>last_digit(123)  → 3
+last_digit(1000) → 0</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"last_digit(123)","expect":"3"},{"call":"last_digit(1000)","expect":"0"},{"call":"last_digit(7)","expect":"7"}]'>def last_digit(n):
+    # 一行
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <button class="submit-btn" id="bossClaim" style="margin-top:14px">🏁 通关判定</button>
+    <div class="boss-unlock" id="bossUnlock">🏆 BOSS 战通关！M1《流程控制》已解锁 — <a href="m1.html" style="color:inherit;text-decoration:underline">进入下一关 →</a></div>
+  </div>
+
+  <div class="box box-plus">
+    <div class="bt">M0 学完的标志</div>
+    能不查资料说清：print 的 sep/end 参数、= 是赋值不是相等、四大类型怎么互相转、// 和 % 在正数负数下各是什么结果。
+    还卡的话就回去重做对应编程题——判题是匿名的，丢人不丢 XP。
+    <div style="margin-top:12px">
+      <button class="reset-btn" data-reset-page="m0">🧹 重置本关进度</button>
+      <span style="font-size:11.5px;color:var(--muted);margin-left:8px">本关 XP 从总分里扣回，勾选/答题/AC/Boss 全部清零</span>
+    </div>
+  </div>

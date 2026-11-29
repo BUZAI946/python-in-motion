@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "note": "Python 动起来 · 单一数据源。改标题/描述/主题色/脚本清单改这里；改课程内容改 data/content/；改全站骨架改 tools/page.template.html，然后 python tools/build.py --build",
+  "template": "tools/page.template.html",
+  "pages": {
+    "m0": {
+      "TITLE": "Python 第一行代码｜变量、类型与运算符 · M0 起步上路 — Python 动起来",
+      "DESC": "Python 第一行代码：print、注释、变量命名、四大数据类型与转换、运算符——零基础第一站。逐行看代码怎么跑，写完当场判题，不用装环境。",
+      "BODY_ATTR": " style=\"--acc:#F5A623; --acc-2:#FFC85C\"",
+      "H1": "M0 · 起步上路",
+      "SUB": "假设你一行代码都没写过。这一关只干三件事：让程序开口说话、把数据装进盒子、学会对数据做算术。地基里的地基。",
+      "scripts": [
+        "engine",
+        "boss",
+        "judge",
+        "vp",
+        "highlight"
+      ],
+      "CONTENT": "@file:content/m0.content.html",
+      "BOSS": "@file:content/m0.boss.html",
+      "INLINE": "@file:content/m0.inline.js"
+    },
+    "m1": {
+      "TITLE": "Python 字符串切片与 if/for 循环 · M1 流程控制 — Python 动起来",
+      "DESC": "字符串索引切片与方法、f-string 格式化、if 分支、for/while 循环——程序会转弯了。逐行看代码怎么跑，写完当场判题，不用装环境。",
+      "BODY_ATTR": " style=\"--acc:#FF8A5C; --acc-2:#FFB08A\"",
+      "H1": "M1 · 流程控制",
+      "SUB": "这一关让程序\"会转弯、会转圈\"：字符串怎么切、条件怎么分支、循环怎么转。学完你能写出有判断力、会重复干活的程序。",
+      "scripts": [
+        "engine",
+        "boss",
+        "judge",
+        "vp",
+        "highlight"
+      ],
+      "CONTENT": "@file:content/m1.content.html",
+      "BOSS": "@file:content/m1.boss.html",
+      "INLINE": "@file:content/m1.inline.js"
+    },
+    "m2": {
+      "TITLE": "Python 列表、元组、集合、字典 · M2 四大容器 — Python 动起来",
+      "DESC": "列表增删改查与排序、推导式、元组解包、集合运算、字典计数——装数据的四大盒子。逐行动画 + 在线判题，不用装环境。",
+      "BODY_ATTR": " style=\"--acc:#5CD39A; --acc-2:#8AE8BC\"",
+      "H1": "M2 · 四大容器",
+      "SUB": "单个变量是一格盒子，容器是\"一整套收纳系统\"。这一关吃透 Python 最常用的四种：列表、元组、集合、字典——竞赛里一半的题靠它们。",
+      "scripts": [
+        "engine",
+        "boss",
+        "judge",
+        "vp",
+        "sp",
+        "highlight"
+      ],
+      "CONTENT": "@file:content/m2.content.html",
+      "BOSS": "@file:content/m2.boss.html",
+      "INLINE": "@file:content/m2.inline.js"
+    },
+    "m3": {
+      "TITLE": "Python 函数、参数与 lambda · M3 函数 — Python 动起来",
+      "DESC": "函数定义与 return、四种参数、作用域、lambda、map/filter/zip/enumerate 内置三剑客。逐行看调用过程，写完当场判题。",
+      "BODY_ATTR": " style=\"--acc:#6EC1FF; --acc-2:#A0D8FF\"",
+      "H1": "M3 · 函数",
+      "SUB": "函数是\"写一次、用一辈子\"的菜谱。这一关学会把代码打包成零件，再配上 Python 自带的三剑客（map/filter/zip）——从此代码量砍半。",
+      "scripts": [
+        "engine",
+        "boss",
+        "judge",
+        "vp",
+        "highlight"
+      ],
+      "CONTENT": "@file:content/m3.content.html",
+      "BOSS": "@file:content/m3.boss.html",
+      "INLINE": "@file:content/m3.inline.js"
+    },
+    "m4": {
+      "TITLE": "Python 文件读写与异常处理 · M4 文件·异常·标准库 — Python 动起来",
+      "DESC": "文件读写三种姿势与 with、try/except 异常认脸、math/random/time/datetime 标准库四件套。逐行动画 + 在线判题。",
+      "BODY_ATTR": " style=\"--acc:#B58CFF; --acc-2:#D3B8FF\"",
+      "H1": "M4 · 文件 · 异常 · 标准库",
+      "SUB": "程序不能只活在内存里——这一关学会把数据写进文件、把崩溃接住、把 Python 自带的工具箱用起来。三个技能合起来，才算能写\"真程序\"。",
+      "scripts": [
+        "engine",
+        "boss",
+        "judge",
+        "vp",
+        "highlight"
+      ],
+      "CONTENT": "@file:content/m4.content.html",
+      "BOSS": "@file:content/m4.boss.html",
+      "INLINE": "@file:content/m4.inline.js"
+    },
+    "m5": {
+      "TITLE": "Python 生成器、闭包与装饰器 · M5 函数进阶 — Python 动起来",
+      "DESC": "迭代器与生成器、闭包与 LEGB 作用域、装饰器、自定义 with 上下文管理器——函数式深水区四件套。逐行看执行，写完当场判题。",
+      "BODY_ATTR": " style=\"--acc:#FF7EB6; --acc-2:#FFA8CE\"",
+      "H1": "M5 · 函数进阶 · 深水区",
+      "SUB": "在 Python 里，函数是<strong>值</strong>：能装进变量、能当参数传、能被返回、能记住自己出生的环境。这一关下潜四个深水技能——生成器、闭包、装饰器、自定义 with，全是面试和竞赛的双料高频。",
+      "scripts": [
+        "engine",
+        "boss",
+        "judge",
+        "vp",
+        "highlight"
+      ],
+      "CONTENT": "@file:content/m5.content.html",
+      "BOSS": "@file:content/m5.boss.html",
+      "INLINE": "@file:content/m5.inline.js"
+    },
+    "m6": {
+      "TITLE": "Python 类型注解与 itertools/lru_cache · M6 工具箱与类型 — Python 动起来",
+      "DESC": "类型注解与 dataclass、itertools 竞赛杀器、functools 的 lru_cache/partial/reduce、元类一瞥。零基础篇收官，逐行动画 + 在线判题。",
+      "BODY_ATTR": " style=\"--acc:#D9C33C; --acc-2:#E8D96F\"",
+      "H1": "M6 · 工具箱与类型",
+      "SUB": "零基础篇的最后一站。类型注解让代码自带说明书，dataclass 一行顶三十行，itertools/functools 是竞赛和面试的双料杀器——收完这套装备，就可以进军进阶实战篇 M7-M11 了。",
+      "scripts": [
+        "engine",
+        "boss",
+        "judge",
+        "vp",
+        "highlight"
+      ],
+      "CONTENT": "@file:content/m6.content.html",
+      "BOSS": "@file:content/m6.boss.html",
+      "INLINE": "@file:content/m6.inline.js"
+    },
+    "m7": {
+      "TITLE": "Python 栈、堆、并查集与 Trie · M7 数据结构 — Python 动起来",
+      "DESC": "Python 数据结构：栈与 deque、heapq 最小堆、并查集路径压缩、哈希表与 Trie 前缀树。逐行看代码怎么跑，写完当场判题，不用装环境。",
+      "BODY_ATTR": " style=\"--acc:#7FD4E8; --acc-2:#B4EAF4\"",
+      "H1": "M7 · 数据结构",
+      "SUB": "进阶实战篇开篇，装备升级。这一关把竞赛里最常用的四组结构一次装齐：栈与队列、最小堆、并查集、哈希与前缀树。标准库会调，核心结构能手写。",
+      "scripts": [
+        "engine",
+        "boss",
+        "judge",
+        "vp",
+        "highlight"
+      ],
+      "CONTENT": "@file:content/m7.content.html",
+      "BOSS": "@file:content/m7.boss.html",
+      "INLINE": "@file:content/m7.inline.js"
+    },
+    "m8": {
+      "TITLE": "Python 二分、滑动窗口、前缀和与 DP · M8 算法全家桶 — Python 动起来",
+      "DESC": "排序与二分查找、双指针与滑动窗口、前缀和与差分、回溯与动态规划——四大竞赛套路逐个拆。逐行看代码怎么跑，写完当场判题。",
+      "BODY_ATTR": " style=\"--acc:#9BB8D4; --acc-2:#C4D6EA\"",
+      "H1": "M8 · 算法全家桶",
+      "SUB": "这一关不教你背答案，教你认题型：看到「连续子数组最值」想到滑窗，看到「方案数」想到 DP，看到「有序查找」想到二分。每个套路都配可运行模板和当场判题。",
+      "scripts": [
+        "engine",
+        "boss",
+        "judge",
+        "vp",
+        "sp",
+        "highlight"
+      ],
+      "CONTENT": "@file:content/m8.content.html",
+      "BOSS": "@file:content/m8.boss.html",
+      "INLINE": "@file:content/m8.inline.js"
+    },
+    "m9": {
+      "TITLE": "Python 复杂度分析、快速幂与 lru_cache · M9 工程与性能 — Python 动起来",
+      "DESC": "时间空间复杂度分析、timeit 实测、快速幂与模幂、IO 加速与 Python 提速技巧、lru_cache 记忆化抢分。看一眼代码就知道会不会超时。",
+      "BODY_ATTR": " style=\"--acc:#C9B8D4; --acc-2:#E2D6EA\"",
+      "H1": "M9 · 工程与性能",
+      "SUB": "同样的答案，有的写法能过、有的直接超时。这一关专治「不知道为什么 TLE」：会估复杂度、会换算法、会快读快写、会用缓存把重复计算砍掉。",
+      "scripts": [
+        "engine",
+        "boss",
+        "judge",
+        "vp",
+        "highlight"
+      ],
+      "CONTENT": "@file:content/m9.content.html",
+      "BOSS": "@file:content/m9.boss.html",
+      "INLINE": "@file:content/m9.inline.js"
+    },
+    "m10": {
+      "TITLE": "Python 竞赛题型与代码模板库 · M10 竞赛实战 — Python 动起来",
+      "DESC": "结果填空与暴力枚举、字符串与网格模拟、数论与模幂模板、01 背包与限时模拟赛。按真实赛卷节奏还原，整卷实战抢分。",
+      "BODY_ATTR": " style=\"--acc:#E8B4A0; --acc-2:#F3D2C4\"",
+      "H1": "M10 · 竞赛实战",
+      "SUB": "把前面十关的零件装成一台能上场的机器：先扫卷排序、再按模板默写、最后限时模拟。这一关的 Boss 就是一次 30 分钟计时模拟赛。",
+      "scripts": [
+        "engine",
+        "boss",
+        "judge",
+        "vp",
+        "highlight"
+      ],
+      "CONTENT": "@file:content/m10.content.html",
+      "BOSS": "@file:content/m10.boss.html",
+      "INLINE": "@file:content/m10.inline.js"
+    },
+    "m11": {
+      "TITLE": "Python 刷题场 OJ · M11 入门到国赛分级刷题 — Python 动起来",
+      "DESC": "页面内真判题，按入门 / 基础 / 省赛 / 国赛四档分级刷：模拟字符串、容器区间、LIS 与完全背包、BFS 与字符串 DP，保持手感。",
+      "BODY_ATTR": " style=\"--acc:#A0D8A8; --acc-2:#C8ECCE\"",
+      "H1": "M11 · 刷题场 OJ",
+      "SUB": "最后一关以练代讲：四档难度、每档两道编程题，配大白话与动画复盘，全部页面内当场判分——把前面十一关学到的套路变成肌肉记忆。",
+      "scripts": [
+        "engine",
+        "boss",
+        "judge",
+        "vp",
+        "highlight"
+      ],
+      "CONTENT": "@file:content/m11.content.html",
+      "BOSS": "@file:content/m11.boss.html",
+      "INLINE": "@file:content/m11.inline.js"
+    }
+  }
+}

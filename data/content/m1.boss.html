@@ -1,0 +1,91 @@
+<!-- ========== BOSS 战 ========== -->
+<!-- Boss 三题 qid 写死为历史存档键：增删正文选择题不会让它们整体平移，
+     旧存档里的 quizDone 记录也不会失配 -->
+  <div class="boss" id="boss">
+    <div class="boss-t">⚔ BOSS 战 · 流程控制毕业试炼
+      <span class="timer" id="bossTimer">30:00</span>
+    </div>
+    <p class="hint">规则：30 分钟内完成 3 道选择 + 2 道编程。编程题 <strong>2 道 AC</strong> 且选择全对即通关，+100 XP 并解锁 M2《四大容器》。</p>
+    <button class="submit-btn" id="bossStart" style="margin-bottom:16px">🚀 开战（开始计时）</button>
+
+    <div class="quiz" data-right="C" data-bossq="1" data-quiz-id="q4">
+      <div class="quiz-q">B1. <code>"Python"[1:4]</code> 加 <code>"Python"[::-1]</code> 分别是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. &#39;ytho&#39; 和 &#39;nohtyP&#39;</button>
+        <button class="quiz-opt">B. &#39;yth&#39; 和 &#39;Pto&#39;</button>
+        <button class="quiz-opt">C. &#39;yth&#39; 和 &#39;nohtyP&#39;</button>
+        <button class="quiz-opt">D. 报错</button>
+      </div>
+      <div class="quiz-expl">[1:4] 取 1、2、3（不含 4）→ yth；步长 -1 倒序 → nohtyP。</div>
+    </div>
+
+    <div class="quiz" data-right="A" data-bossq="2" data-quiz-id="q5">
+      <div class="quiz-q">B2. <code>s = "abc"</code>，执行 <code>s.upper(); print(s)</code> 输出？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. abc（字符串不可变，返回值没接住）</button>
+        <button class="quiz-opt">B. ABC</button>
+        <button class="quiz-opt">C. None</button>
+        <button class="quiz-opt">D. 报错</button>
+      </div>
+      <div class="quiz-expl">upper 返回了新串 "ABC"，但没人接住，s 还是原串。要 s = s.upper()。</div>
+    </div>
+
+    <div class="quiz" data-right="D" data-bossq="3" data-quiz-id="q6">
+      <div class="quiz-q">B3. <code>for i in range(1, 10, 3)</code>，循环体执行几次？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 10 次</button>
+        <button class="quiz-opt">B. 4 次</button>
+        <button class="quiz-opt">C. 2 次</button>
+        <button class="quiz-opt">D. 3 次</button>
+      </div>
+      <div class="quiz-expl">i 依次是 1、4、7（下一个 10 越界停止）—— 3 次。</div>
+    </div>
+
+    <div class="prog" data-prog-id="b1" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B4 · FizzBuzz（经典面试题）<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>fizzbuzz(n)</code>：返回 1 到 n 的结果串（逗号分隔）：3 的倍数换成 <code>"Fizz"</code>，5 的倍数换成 <code>"Buzz"</code>，15 的倍数换成 <code>"FizzBuzz"</code>，其余用数字本身。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>fizzbuzz(5) → "1,2,Fizz,4,Buzz"</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"fizzbuzz(3)","expect":"&#39;1,2,Fizz&#39;"},{"call":"fizzbuzz(5)","expect":"&#39;1,2,Fizz,4,Buzz&#39;"},{"call":"fizzbuzz(15)","expect":"&#39;1,2,Fizz,4,Buzz,Fizz,7,8,Fizz,Buzz,11,Fizz,13,14,FizzBuzz&#39;"},{"call":"fizzbuzz(1)","expect":"&#39;1&#39;"}]'>def fizzbuzz(n):
+    # 提示：先判 15 的倍数，再判 3、再判 5（顺序错了 FizzBuzz 就出不来）
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="b2" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B5 · 回文判断<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>is_palindrome(s)</code>：判断小写字符串是否<strong>回文</strong>（正读反读一样），返回 True / False。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>is_palindrome("level")  → True
+is_palindrome("python") → False</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"is_palindrome(\"level\")","expect":"True"},{"call":"is_palindrome(\"python\")","expect":"False"},{"call":"is_palindrome(\"a\")","expect":"True"},{"call":"is_palindrome(\"abba\")","expect":"True"}]'>def is_palindrome(s):
+    # 提示：s == s[::-1]？
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <button class="submit-btn" id="bossClaim" style="margin-top:14px">🏁 通关判定</button>
+    <div class="boss-unlock" id="bossUnlock">🏆 BOSS 战通关！M2《四大容器》已解锁 — <a href="m2.html" style="color:inherit;text-decoration:underline">进入下一关 →</a></div>
+  </div>
+
+  <div class="box box-plus">
+    <div class="bt">M1 学完的标志</div>
+    能不查资料写出：任意切片（含倒序）、split/join 互转、f-string 三种格式、elif 多分支、for/while + break/continue 的组合。
+    还卡的话就回去重做对应编程题——判题是匿名的，丢人不丢 XP。
+    <div style="margin-top:12px">
+      <button class="reset-btn" data-reset-page="m1">🧹 重置本关进度</button>
+      <span style="font-size:11.5px;color:var(--muted);margin-left:8px">本关 XP 从总分里扣回，勾选/答题/AC/Boss 全部清零</span>
+    </div>
+  </div>

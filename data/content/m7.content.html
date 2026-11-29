@@ -1,0 +1,297 @@
+  <!-- ========== 7.1 栈与队列：一头进一头出 ========== -->
+  <div class="sec" id="s1">
+    <div class="sec-h"><span class="n">7.1</span><h3>栈与队列：一头进一头出</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      <strong>栈</strong>是后进先出（叠盘子，只能从顶上拿），<strong>队列</strong>是先进先出（排队，先来的先走）。Python 里用 <code>list.append()</code> / <code>list.pop()</code> 当栈是 O(1)；但 <code>list.pop(0)</code> 要把后面所有元素整体左移，是 O(n)——队列必须换 <code>collections.deque</code>，它的 <code>popleft()</code> 才是 O(1)。括号匹配、撤销、DFS 都用栈；BFS、任务排队用队列。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 括号匹配：栈怎么接住每一个右括号</div>
+    <div id="vp71"></div>
+
+    <div class="sub-h">deque 与栈：三组必会操作</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">stack_queue.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>from collections import deque
+
+# 栈：list 就够（尾部进出都是 O(1)）
+stack = []
+stack.append('A'); stack.append('B')
+print(stack.pop(), stack)        # B ['A'] —— 后进先出
+
+# 队列：一定要 deque，别用 list.pop(0)
+q = deque(['A', 'B'])
+q.append('C')                    # 队尾入
+print(q.popleft(), q)            # A deque(['B', 'C']) —— 先进先出
+
+# 双端队列：两头都能进出
+q.appendleft('Z'); print(q)      # deque(['Z', 'B', 'C'])
+
+# 括号匹配：栈的经典主场
+def ok(s):
+    pairs = {')': '(', ']': '[', '}': '{'}
+    st = []
+    for ch in s:
+        if ch in '([{': st.append(ch)
+        elif ch in pairs:
+            if not st or st[-1] != pairs[ch]: return False
+            st.pop()
+    return not st
+print(ok('([{}])'), ok('([)]'))  # True False</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="C" data-quiz-id="q0">
+      <div class="quiz-q">1️⃣ 关于 <code>list.pop(0)</code> 与 <code>deque.popleft()</code>，正确的是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 两者都是 O(1)，随便用</button>
+        <button class="quiz-opt">B. list.pop(0) 更快，因为列表是连续内存</button>
+        <button class="quiz-opt">C. list.pop(0) 是 O(n)，deque.popleft() 是 O(1)</button>
+        <button class="quiz-opt">D. deque 不能从左边弹出</button>
+      </div>
+      <div class="quiz-expl">list.pop(0) 要挪动后面所有元素 → O(n)；deque 是双向链表块，popleft 只动头指针 → O(1)。数据量大时差别是几十倍。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p1" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 括号匹配<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>bracket_match(s)</code>：判断字符串里的 <code>() [] {}</code> 是否完全正确配对，返回布尔值。空串算合法。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>bracket_match("()[]") → True    bracket_match("([)]") → False    bracket_match("(") → False</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"bracket_match(\"()[]\")","expect":"True"},{"call":"bracket_match(\"([)]\")","expect":"False"},{"call":"bracket_match(\"([{}])\")","expect":"True"},{"call":"bracket_match(\"(\")","expect":"False"},{"call":"bracket_match(\"\")","expect":"True"}]'>def bracket_match(s):
+    pairs = {')': '(', ']': '[', '}': '{'}
+    stack = []
+    # 左括号入栈；右括号和栈顶比对，配不上就 return False
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ========== 7.2 堆 heapq：永远先拿最小的 ========== -->
+  <div class="sec" id="s2">
+    <div class="sec-h"><span class="n">7.2</span><h3>堆 heapq：永远先拿最小的</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      <strong>堆</strong>是一棵「父节点永远不大于子节点」的完全二叉树，Python 的 <code>heapq</code> 是<strong>最小堆</strong>：<code>h[0]</code> 恒为最小值。插入 <code>heappush</code>、弹出最小 <code>heappop</code> 都是 O(log n)，比每次 <code>min(arr)</code> 再 <code>remove</code> 的 O(n) 快得多。Top-K、Dijkstra、合并 K 个有序序列都靠它。想要最大堆？把数值取负塞进去即可。
+    </div>
+
+    <div class="sub-h">🎬 动画 · heappush 之后，堆顶是谁</div>
+    <div id="vp72"></div>
+
+    <div class="sub-h">heapq 四件套与 Top-K 套路</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">heapq_box.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>import heapq
+
+h = [5, 2, 9, 1]
+heapq.heapify(h)              # 原地建堆 O(n)，比逐个 push 的 O(n log n) 快
+print(h[0])                   # 1 —— 堆顶恒为最小
+heapq.heappush(h, 0)
+print(heapq.heappop(h))       # 0 —— 弹出最小
+
+nums = [5, 3, 8, 1, 9, 2]
+print(heapq.nsmallest(3, nums))   # [1, 2, 3] —— 升序
+print(heapq.nlargest(3, nums))    # [9, 8, 5] —— 降序
+
+# 最大堆：取负数塞进去，取出时再取负
+maxh = [-x for x in nums]; heapq.heapify(maxh)
+print(-heapq.heappop(maxh))        # 9
+
+# 竞赛速记：Top-K 用 nlargest / nsmallest；只取一个最小用 h[0]</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="B" data-quiz-id="q1">
+      <div class="quiz-q">2️⃣ 关于 Python 的 <code>heapq</code>，正确的是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 默认是最大堆，h[0] 是最大值</button>
+        <button class="quiz-opt">B. 默认是最小堆，h[0] 恒为最小值</button>
+        <button class="quiz-opt">C. heapify 之后列表会变成升序</button>
+        <button class="quiz-opt">D. heappush 的时间复杂度是 O(1)</button>
+      </div>
+      <div class="quiz-expl">最小堆，h[0] 最小；heapify 只保证堆序不保证有序；heappush / heappop 都是 O(log n)。想要最大效果就存负数。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p2" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 最小的 k 个数<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>k_smallest(nums, k)</code>：返回列表中最小的 <strong>k 个数</strong>，按<strong>升序</strong>排列（用 <code>heapq.nsmallest</code>）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>k_smallest([5,3,8,1,2], 3) → [1, 2, 3]    k_smallest([1,2,3], 0) → []</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"k_smallest([5,3,8,1,2], 3)","expect":"[1, 2, 3]"},{"call":"k_smallest([9], 1)","expect":"[9]"},{"call":"k_smallest([4,4,1], 2)","expect":"[1, 4]"},{"call":"k_smallest([1,2,3], 0)","expect":"[]"}]'>import heapq
+
+def k_smallest(nums, k):
+    # heapq.nsmallest(k, nums) 已经按升序返回
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ========== 7.3 并查集：把「谁和谁一伙」记下来 ========== -->
+  <div class="sec" id="s3">
+    <div class="sec-h"><span class="n">7.3</span><h3>并查集：把「谁和谁一伙」记下来</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      <strong>并查集（Union-Find）</strong>专治「动态连通性」：一开始每个点各成一派，<code>union(a,b)</code> 把两派合并，<code>find(x)</code> 查 x 属于哪一派。两个关键优化：<strong>路径压缩</strong>（查的时候顺手把节点直接挂到根上）和<strong>按秩合并</strong>（小树挂大树），两者一上，单次操作近似 O(1)。连通分量数、检测环、最小生成树 Kruskal 都是它的主场。
+    </div>
+
+    <div class="sub-h">🎬 动画 · union 之后，find 指向同一个根</div>
+    <div id="vp73"></div>
+
+    <div class="sub-h">并查集模板（赛场默写版）</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">union_find.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>def build(n):
+    return list(range(n))              # parent[i] = i
+
+def find(parent, x):                  # 路径压缩：查一次顺手压平
+    while parent[x] != x:
+        parent[x] = parent[parent[x]]
+        x = parent[x]
+    return x
+
+def union(parent, a, b):
+    ra, rb = find(parent, a), find(parent, b)
+    if ra == rb: return False         # 本来就一伙 → 这条边会成环
+    parent[rb] = ra
+    return True
+
+p = build(5)
+union(p, 0, 1); union(p, 1, 2); union(p, 3, 4)
+print(len({find(p, i) for i in range(5)}))   # 2 个连通分量
+print(union(p, 0, 2))                        # False —— 已成环
+
+# 按秩合并进阶版：再开一个 size 数组，永远把小树挂到大树上</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q2">
+      <div class="quiz-q">3️⃣ 并查集里「路径压缩」主要解决什么？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 把查找链压平，让 find 接近 O(1)</button>
+        <button class="quiz-opt">B. 让堆顶保持最小</button>
+        <button class="quiz-opt">C. 把时间复杂度从 O(n) 降到 O(log n) 的排序</button>
+        <button class="quiz-opt">D. 减少数组占用的内存</button>
+      </div>
+      <div class="quiz-expl">路径压缩在 find 时把沿途节点直接挂到根上，树高几乎恒为 1；配合按秩合并，单次操作近似 O(α(n))，可视为常数。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p3" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 连通分量计数<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>count_components(n, edges)</code>：n 个点编号 <code>0..n-1</code>，<code>edges</code> 是无向边列表，返回<strong>连通分量个数</strong>。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>count_components(5, [(0,1),(1,2),(3,4)]) → 2    count_components(4, []) → 4</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"count_components(5, [(0,1),(1,2),(3,4)])","expect":"2"},{"call":"count_components(4, [])","expect":"4"},{"call":"count_components(3, [(0,1),(1,2)])","expect":"1"},{"call":"count_components(6, [(0,1),(2,3),(4,5)])","expect":"3"}]'>def count_components(n, edges):
+    parent = list(range(n))
+    # 写 find（带路径压缩）与 union，最后 len({find(i) for i in range(n)})
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ========== 7.4 哈希表与 Trie：查得快，还能查前缀 ========== -->
+  <div class="sec" id="s4">
+    <div class="sec-h"><span class="n">7.4</span><h3>哈希表与 Trie：查得快，还能查前缀</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      <code>dict</code> 平均 O(1) 查找，是竞赛里最高频的武器。<code>Counter</code> 一行计数、<code>defaultdict(list)</code> 免判空、<code>setdefault</code> 顺手建桶。<strong>Trie（前缀树）</strong>把单词按字符拆成树，专门解决「以某前缀开头的词有哪些」——字典树、自动补全、异或最大值都用它。注意 dict 的键必须可哈希，列表不能当键。
+    </div>
+
+    <div class="sub-h">🎬 动画 · Counter 一行数出每个字符出现几次</div>
+    <div id="vp74"></div>
+
+    <div class="sub-h">Counter / defaultdict / 手写 Trie</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">hash_trie.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>from collections import Counter, defaultdict
+
+c = Counter('abracadabra')
+print(c['a'], c.most_common(2))   # 5 [('a', 5), ('b', 2)]
+
+d = defaultdict(list)             # 不存在的键自动开一个空列表
+for word, tag in [('cat', 'n'), ('car', 'n'), ('run', 'v')]:
+    d[tag].append(word)
+print(dict(d))                    # {'n': ['cat', 'car'], 'v': ['run']}
+
+# Trie：insert / search / starts_with 三件套
+def make_trie(words):
+    root = {}
+    for w in words:
+        node = root
+        for ch in w:
+            node = node.setdefault(ch, {})
+        node['#'] = True           # 单词结束标记
+    return root
+
+def starts_with(root, prefix):
+    node = root
+    for ch in prefix:
+        if ch not in node: return []
+        node = node[ch]
+    return prefix + ' 前缀存在'
+
+t = make_trie(['cat', 'car', 'dog'])
+print(starts_with(t, 'ca'), starts_with(t, 'do'))</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="D" data-quiz-id="q3">
+      <div class="quiz-q">4️⃣ <code>d = defaultdict(list)</code> 之后访问 <code>d['nope']</code> 会？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 抛 KeyError</button>
+        <button class="quiz-opt">B. 返回 None</button>
+        <button class="quiz-opt">C. 返回 0</button>
+        <button class="quiz-opt">D. 自动创建并返回一个空列表</button>
+      </div>
+      <div class="quiz-expl">defaultdict 的工厂函数（这里是 list）会在键缺失时被调用，生成一个空列表并塞进去——所以 d['nope'].append(x) 可以直接写。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p4" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 第一个不重复字符<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>first_unique_char(s)</code>：返回字符串中<strong>第一个只出现一次</strong>的字符下标；若没有则返回 <code>-1</code>。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>first_unique_char("leetcode") → 0    first_unique_char("aabb") → -1    first_unique_char("loveleetcode") → 2</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"first_unique_char(\"leetcode\")","expect":"0"},{"call":"first_unique_char(\"aabb\")","expect":"-1"},{"call":"first_unique_char(\"loveleetcode\")","expect":"2"},{"call":"first_unique_char(\"\")","expect":"-1"}]'>from collections import Counter
+
+def first_unique_char(s):
+    # 先 Counter(s) 计数，再按原顺序扫第一个 c[ch] == 1 的下标
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+  </div>
+
+  

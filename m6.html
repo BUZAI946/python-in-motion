@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python 类型注解与 itertools/lru_cache · M6 工具箱与类型 — Python 动起来</title>
+<meta name="description" content="类型注解与 dataclass、itertools 竞赛杀器、functools 的 lru_cache/partial/reduce、元类一瞥。零基础篇收官，逐行动画 + 在线判题。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Python 动起来">
+<meta property="og:title" content="Python 类型注解与 itertools/lru_cache · M6 工具箱与类型 — Python 动起来">
+<meta property="og:description" content="类型注解与 dataclass、itertools 竞赛杀器、functools 的 lru_cache/partial/reduce、元类一瞥。零基础篇收官，逐行动画 + 在线判题。">
+<meta property="og:url" content="https://buzai946.github.io/python-in-motion/m6.html">
+<meta property="og:image" content="https://buzai946.github.io/python-in-motion/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Python 类型注解与 itertools/lru_cache · M6 工具箱与类型 — Python 动起来">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://buzai946.github.io/python-in-motion/assets/og-image.png">
+<meta name="twitter:image:alt" content="Python 类型注解与 itertools/lru_cache · M6 工具箱与类型 — Python 动起来">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body style="--acc:#D9C33C; --acc-2:#E8D96F">
+
+<header class="hud">
+  <a class="logo" href="index.html">Python 动起来<span class="sub">零基础闯关 · 代码可视化</span></a>
+  <span class="lvl-badge" data-hud="lvl">Lv0 见习</span>
+  <div class="xp-wrap">
+    <div class="xp-label"><span>经验</span><span data-hud="xptext">0 / 50 XP</span></div>
+    <div class="xp-bar"><div class="xp-fill" data-hud="xpfill"></div></div>
+  </div>
+  <span class="streak-chip" data-hud="streak">🔥 连击 0 天</span>
+  <span class="spacer"></span>
+  <button class="theme-btn">切换纸媒风</button>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title">M6 · 工具箱与类型</h1>
+  <p class="page-sub">零基础篇的最后一站。类型注解让代码自带说明书，dataclass 一行顶三十行，itertools/functools 是竞赛和面试的双料杀器——收完这套装备，就可以进军进阶实战篇 M7-M11 了。</p>
+
+  <!-- ========== 6.1 类型注解与 dataclass ========== -->
+  <div class="sec" id="s1">
+    <div class="sec-h"><span class="n">6.1</span><h3>类型注解与 dataclass</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      类型注解是<strong>给代码贴的说明书标签</strong>：<code>def f(x: int) -&#62; str</code> 就是"进整数、出字符串"。Python <strong>不强制检查</strong>（贴错了也不报错），但人和 IDE 都靠它看懂代码。<br>
+      <code>@dataclass</code> 是说明书的大成之作：字段声明一遍，<strong>构造、打印、比较全自动生成</strong>——写类的体力活全免。
+    </div>
+
+    <div class="sub-h">🎬 动画 · @dataclass 一行生三件套</div>
+    <div id="vp61"></div>
+
+    <div class="sub-h">注解：贴给人和工具看的标签</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">anno_basic.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>name: <span class="k" style="color:var(--acc-2)">str</span> = <span class="s">"小明"</span>              <span class="c"># 变量注解：登记在案，不强制</span>
+age: <span class="k" style="color:var(--acc-2)">int</span> = <span class="n">18</span>
+
+<span class="k">def</span> <span class="f">bmi</span>(weight: <span class="k" style="color:var(--acc-2)">float</span>, height: <span class="k" style="color:var(--acc-2)">float</span>) -&#62; <span class="k" style="color:var(--acc-2)">float</span>:   <span class="c"># 进什么、出什么，一眼看穿</span>
+    <span class="k">return</span> weight / height ** <span class="n">2</span>
+
+<span class="f">print</span>(<span class="f">round</span>(bmi(<span class="n">60</span>, <span class="n">1.75</span>), <span class="n">2</span>))      <span class="c"># 19.59</span>
+<span class="f">print</span>(bmi.__annotations__)        <span class="c"># {&#39;weight&#39;: &#60;class &#39;float&#39;&#62;, …} —— 只是登记，不是安检</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="sub-h">dataclass 实战（含可变默认的坑）</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">dataclass_basic.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="k">from</span> dataclasses <span class="k">import</span> dataclass
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span> <span class="f">Point</span>:
+    x: <span class="k" style="color:var(--acc-2)">int</span> = <span class="n">0</span>                <span class="c"># 字段：类型 + 默认值</span>
+    y: <span class="k" style="color:var(--acc-2)">int</span> = <span class="n">0</span>
+    <span class="k">def</span> <span class="f">norm2</span>(self):                 <span class="c"># 自己的方法照常写</span>
+        <span class="k">return</span> self.x ** <span class="n">2</span> + self.y ** <span class="n">2</span>
+
+p = Point(<span class="n">3</span>, <span class="n">4</span>)
+<span class="f">print</span>(p)                          <span class="c"># Point(x=3, y=4) —— __repr__ 白送</span>
+<span class="f">print</span>(p == Point(<span class="n">3</span>, <span class="n">4</span>))         <span class="c"># True —— __eq__ 白送（按字段比）</span>
+<span class="f">print</span>(p.norm2())                  <span class="c"># 25</span>
+
+<span class="c"># 坑：字段默认值想用列表/字典这种"可变家伙"——直接写 bag: list = [] 会报错：</span>
+<span class="c"># ValueError: mutable default —— Python 怕所有实例共享同一个列表（串包）。</span>
+<span class="c"># 正确姿势：default_factory，每个实例新开一个：</span>
+<span class="k">from</span> dataclasses <span class="k">import</span> dataclass, field
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span> <span class="f">Player</span>:
+    name: <span class="k" style="color:var(--acc-2)">str</span>
+    hp: <span class="k" style="color:var(--acc-2)">int</span> = <span class="n">100</span>
+    bag: <span class="k" style="color:var(--acc-2)">list</span> = field(default_factory=list)
+
+a = Player(<span class="s">"阿明"</span>)
+a.bag.append(<span class="s">"红药水"</span>)
+b = Player(<span class="s">"小红"</span>)
+<span class="f">print</span>(a.bag, b.bag)                <span class="c"># [&#39;红药水&#39;] [] —— 各玩各的，不串包</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="D" data-quiz-id="q0">
+      <div class="quiz-q">1️⃣ @dataclass 自动生成的三件套<strong>不包括</strong>？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. __init__（构造）</button>
+        <button class="quiz-opt">B. __repr__（打印）</button>
+        <button class="quiz-opt">C. __eq__（比较）</button>
+        <button class="quiz-opt">D. __len__（求长度）</button>
+      </div>
+      <div class="quiz-expl">三件套只有构造/打印/比较。__len__ 之类想都别想，还是自己写。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p1" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 带装备的点<span class="pts">+20 XP</span></div>
+      <div class="prog-d">用 @dataclass 定义 <code>Point</code>（字段 x、y，默认 0），并加方法 <code>norm2()</code> 返回 x² + y²。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>Point(3, 4).norm2() → 25    Point(0, 0).norm2() → 0</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"Point(3, 4).norm2()","expect":"25"},{"call":"Point(0, 0).norm2()","expect":"0"},{"call":"Point(1, 1).norm2()","expect":"2"},{"call":"Point(2, 3).norm2()","expect":"13"}]'>from dataclasses import dataclass
+
+@dataclass
+class Point:
+    # x: int = 0、y: int = 0，然后 def norm2(self)
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== 6.2 itertools ========== -->
+  <div class="sec" id="s2">
+    <div class="sec-h"><span class="n">6.2</span><h3>itertools：竞赛杀器</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      itertools 是<strong>循环流水线零件库</strong>：无限计数器（count）、无缝传送带（chain）、补齐到等长（zip_longest）、暴力枚举全家桶（product / permutations / combinations）。<br>
+      竞赛题"枚举所有情况"四个字，翻译成代码就是它仨。M2 那道组合 vs 排列的账，这里一次算清。
+    </div>
+
+    <div class="sub-h">无限流与拼接</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">it_infinite.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="k">from</span> itertools <span class="k">import</span> count, cycle, islice, chain, zip_longest
+
+<span class="f">print</span>(<span class="f">list</span>(islice(count(<span class="n">10</span>, <span class="n">5</span>), <span class="n">3</span>)))          <span class="c"># [10, 15, 20] —— 从 10 起步、步长 5 的无限计数器，切前 3 个</span>
+<span class="f">print</span>(<span class="f">list</span>(islice(cycle(<span class="s">"AB"</span>), <span class="n">5</span>)))          <span class="c"># [&#39;A&#39;, &#39;B&#39;, &#39;A&#39;, &#39;B&#39;, &#39;A&#39;] —— 无限轮播，切 5 个</span>
+<span class="f">print</span>(<span class="f">list</span>(chain([<span class="n">1</span>, <span class="n">2</span>], <span class="s">"ab"</span>)))                <span class="c"># [1, 2, &#39;a&#39;, &#39;b&#39;] —— 多条传送带接成一条</span>
+<span class="f">print</span>(<span class="f">list</span>(zip_longest(<span class="s">"ab"</span>, <span class="s">"xyz"</span>, fillvalue=<span class="s">"?"</span>))) <span class="c"># [(&#39;a&#39;,&#39;x&#39;), (&#39;b&#39;,&#39;y&#39;), (&#39;?&#39;,&#39;z&#39;)] —— 短的补 ?，不再遇短就停</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="sub-h">暴力枚举全家桶</div>
+    <div id="vp62"></div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">it_enumerate_all.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="k">from</span> itertools <span class="k">import</span> product, permutations, combinations
+
+<span class="f">print</span>(<span class="f">list</span>(product(<span class="s">"ab"</span>, repeat=<span class="n">2</span>)))       <span class="c"># 4 个 —— 可重复选：[(&#39;a&#39;,&#39;a&#39;), (&#39;a&#39;,&#39;b&#39;), (&#39;b&#39;,&#39;a&#39;), (&#39;b&#39;,&#39;b&#39;)]</span>
+<span class="f">print</span>(<span class="f">list</span>(permutations(<span class="s">"abc"</span>, <span class="n">2</span>)))      <span class="c"># 6 个 —— 有序不重复：ab≠ba</span>
+<span class="f">print</span>(<span class="f">list</span>(combinations(<span class="s">"abc"</span>, <span class="n">2</span>)))     <span class="c"># 3 个 —— 无序组合：ab=ba 只算一次</span>
+
+<span class="c"># 竞赛神姿势：product 遍历网格 / 多重循环压成一层</span>
+hits = []
+<span class="k">for</span> x, y <span class="k">in</span> product(<span class="f">range</span>(<span class="n">4</span>), <span class="f">range</span>(<span class="n">4</span>)):      <span class="c"># 等价双重 for，但可以装进推导式</span>
+    <span class="k">if</span> x + y == <span class="n">3</span>:
+        hits.append((x, y))
+<span class="f">print</span>(hits)                          <span class="c"># [(0, 3), (1, 2), (2, 1), (3, 0)]</span>
+
+<span class="c"># 数量公式：n 个里挑 k 个——组合 C(n,k)=n!/(k!(n-k)!)，排列 P(n,k)=n!/(n-k)!</span>
+<span class="c"># 组合数直接用 math.comb(5, 2) = 10，别手算</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q1">
+      <div class="quiz-q">2️⃣ <code>zip_longest("ab", "xyz")</code> 不指定 fillvalue，短的那边用什么补？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. None</button>
+        <button class="quiz-opt">B. 0</button>
+        <button class="quiz-opt">C. 空字符串</button>
+        <button class="quiz-opt">D. 不补，遇短就停</button>
+      </div>
+      <div class="quiz-expl">fillvalue 默认 None。遇短就停的是普通 zip——这两个是面试经典对比题。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p2" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 全部配对<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>all_pairs(xs)</code>：返回列表两两组合的所有配对（<strong>列表的列表</strong>，按原顺序，用 combinations）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>all_pairs([1,2,3]) → [[1, 2], [1, 3], [2, 3]]</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"all_pairs([1,2,3])","expect":"[[1, 2], [1, 3], [2, 3]]"},{"call":"all_pairs([5,7])","expect":"[[5, 7]]"},{"call":"all_pairs([9])","expect":"[]"}]'>from itertools import combinations
+
+def all_pairs(xs):
+    # [list(p) for p in combinations(xs, 2)]
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== 6.3 functools ========== -->
+  <div class="sec" id="s3">
+    <div class="sec-h"><span class="n">6.3</span><h3>functools：缓存与零件拼装</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      <code>@lru_cache</code> 是<strong>备忘贴纸</strong>：同一道题（同样参数）做过一遍，结果贴在墙上——再问直接撕，重算？不存在的。<br>
+      <code>partial</code> 是<strong>半成品打包</strong>：把函数的某几个参数先钉死，变成新函数随时用。<code>reduce</code> 是<strong>流水线滚压</strong>：一排值滚成一个。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 同样算 fib(4)：裸奔 vs 贴备忘贴</div>
+    <div id="vp63"></div>
+
+    <div class="sub-h">lru_cache / partial / reduce 三连</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">functools_box.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="k">from</span> functools <span class="k">import</span> lru_cache, partial, reduce
+
+<span class="nd">@lru_cache</span>(maxsize=<span class="k" style="color:var(--acc-2)">None</span>)             <span class="c"># None = 缓存无限大（竞赛够用）</span>
+<span class="k">def</span> <span class="f">fib</span>(n):
+    <span class="k">if</span> n &lt; <span class="n">2</span>:
+        <span class="k">return</span> n
+    <span class="k">return</span> fib(n - <span class="n">1</span>) + fib(n - <span class="n">2</span>)
+
+<span class="f">print</span>(fib(<span class="n">50</span>))                 <span class="c"># 12586269025 —— 瞬间出（裸递归这规模直接卡死）</span>
+<span class="f">print</span>(fib.cache_info())       <span class="c"># CacheInfo(hits=…, misses=…) —— 命中/未中账单</span>
+
+base2 = partial(<span class="f">int</span>, base=<span class="n">2</span>)          <span class="c"># 把 int 的 base 参数钉死成 2，造出新函数</span>
+<span class="f">print</span>(base2(<span class="s">"1010"</span>))                <span class="c"># 10 —— 等价 int("1010", base=2)</span>
+
+<span class="f">print</span>(reduce(<span class="k">lambda</span> a, b: a * b, <span class="f">range</span>(<span class="n">1</span>, <span class="n">6</span>), <span class="n">1</span>))   <span class="c"># 120 —— 阶乘：1×1×2×3×4×5 连滚</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="box box-key">
+      <div class="bt">🧠 竞赛速记</div>
+      ① 递归 + 重复子问题 → <code>@lru_cache(maxsize=None)</code> 一行起死回生（俗称记忆化）；<br>
+      ② 参数一大堆但每次只变一个 → partial 钉死其余；<br>
+      ③ reduce 滚压求和/求积/求最大：比 for 循环短，但可读性见仁见智——赛场求快用。
+    </div>
+
+    <div class="quiz" data-right="B" data-quiz-id="q2">
+      <div class="quiz-q">3️⃣ 函数被 <code>@lru_cache</code> 装饰后，用<strong>同样的参数</strong>再调用一次？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 重新完整计算</button>
+        <button class="quiz-opt">B. 直接返回缓存里的结果</button>
+        <button class="quiz-opt">C. 抛异常</button>
+        <button class="quiz-opt">D. 返回 None</button>
+      </div>
+      <div class="quiz-expl">参数是账，结果是货：同账同货，直接撕贴纸。注意只对可哈希参数生效（列表当参数会炸）。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p4" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 极速斐波那契<span class="pts">+20 XP</span></div>
+      <div class="prog-d">用 <code>@lru_cache</code> 实现递归 <code>fib(n)</code>：fib(0)=0、fib(1)=1，返回第 n 个斐波那契数。<strong>必须能扛住 fib(50)</strong>。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>fib(10) → 55    fib(50) → 12586269025</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"fib(10)","expect":"55"},{"call":"fib(50)","expect":"12586269025"},{"call":"fib(1)","expect":"1"},{"call":"fib(0)","expect":"0"}]'>from functools import lru_cache
+
+# @lru_cache(maxsize=None) 装饰递归 fib
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== 6.4 元类一瞥 ========== -->
+  <div class="sec" id="s4">
+    <div class="sec-h"><span class="n">6.4</span><h3>元类一瞥：类的娘是 type</h3><span class="tag">进阶</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      Python 里<strong>一切都是对象</strong>——包括类本身。<code>type(3)</code> 是 int（3 的娘），那 int 的娘是谁？<code>type(int)</code> → type。<strong>type 是"类的类"，就叫元类</strong>。<br>
+      平时不用写元类，但看懂它 = 看懂 class 这行代码到底发生了什么（面试装 X 神器 + ORM 框架的根基）。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 实例 ← 类 ← 元类，三层套娃</div>
+    <div id="vp64"></div>
+
+    <div class="code">
+      <div class="code-bar"><span class="fn">meta_glimpse.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="f">print</span>(<span class="f">type</span>(<span class="n">3</span>), <span class="f">type</span>(<span class="s">"a"</span>))         <span class="c"># &#60;class &#39;int&#39;&#62; &#60;class &#39;str&#39;&#62; —— 值的娘是类</span>
+<span class="f">print</span>(<span class="f">type</span>(<span class="f">int</span>))                <span class="c"># &#60;class &#39;type&#39;&#62; —— 类的娘是 type（类也是对象！）</span>
+
+<span class="c"># 手工造类：type(类名, 父类们, 属性字典) —— class 语句的真身</span>
+Dog = <span class="f">type</span>(<span class="s">"Dog"</span>, (), {<span class="s">"sound"</span>: <span class="s">"汪"</span>, <span class="s">"speak"</span>: <span class="k">lambda</span> self: self.sound + <span class="s">"！"</span>})
+d = Dog()
+<span class="f">print</span>(d.speak())                <span class="c"># 汪！</span>
+
+<span class="c"># 自定义元类：在类出生的一刻动手术</span>
+<span class="k">class</span> <span class="f">Meta</span>(<span class="f">type</span>):
+    <span class="k">def</span> <span class="f">__new__</span>(mcs, name, bases, ns):
+        ns[<span class="s">"class_id"</span>] = name.upper()      <span class="c"># 给每个用我的类盖章</span>
+        <span class="k">return</span> <span class="f">super</span>().__new__(mcs, name, bases, ns)
+
+<span class="k">class</span> <span class="f">Cat</span>(metaclass=Meta):
+    <span class="k">pass</span>
+
+<span class="f">print</span>(Cat.class_id)              <span class="c"># CAT —— 出生时已被元类盖章</span>
+<span class="f">print</span>(<span class="f">type</span>(Cat))                <span class="c"># &#60;class &#39;__main__.Meta&#39;&#62; —— Cat 的娘不再是 type 而是 Meta</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q3">
+      <div class="quiz-q">4️⃣ <code>type(3)</code> 返回？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. int 类（&#60;class &#39;int&#39;&#62;）</button>
+        <button class="quiz-opt">B. 字符串 "int"</button>
+        <button class="quiz-opt">C. 3</button>
+        <button class="quiz-opt">D. type 类</button>
+      </div>
+      <div class="quiz-expl">type(3) 是 int（值的娘）；要见"类的娘"得再套一层 type(int) → type。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p3" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 相邻配对和<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>pair_sum(nums)</code>：返回<strong>每对相邻元素之和</strong>的列表（用 zip + 切片一行搞定）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>pair_sum([1,2,3,4]) → [3, 5, 7]    pair_sum([5]) → []</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"pair_sum([1,2,3,4])","expect":"[3, 5, 7]"},{"call":"pair_sum([5])","expect":"[]"},{"call":"pair_sum([10, 20])","expect":"[30]"}]'>def pair_sum(nums):
+    # [a + b for a, b in zip(nums, nums[1:])]
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== BOSS 战 ========== -->
+<!-- Boss 三题 qid 写死为历史存档键：增删正文选择题不会让它们整体平移，
+     旧存档里的 quizDone 记录也不会失配 -->
+  <div class="boss" id="boss">
+    <div class="boss-t">⚔ BOSS 战 · 工具箱毕业试炼
+      <span class="timer" id="bossTimer">30:00</span>
+    </div>
+    <p class="hint">规则：30 分钟内完成 3 道选择 + 2 道编程。编程题 <strong>2 道 AC</strong> 且选择全对即通关，+100 XP。零基础篇到此<strong>全部通关</strong>，进阶实战篇 M7-M11 已开放。</p>
+    <button class="submit-btn" id="bossStart" style="margin-bottom:16px">🚀 开战（开始计时）</button>
+
+    <div class="quiz" data-right="C" data-bossq="1" data-quiz-id="q4">
+      <div class="quiz-q">B1. <code>combinations("abc", 2)</code> 一共产出几个配对？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 6</button>
+        <button class="quiz-opt">B. 2</button>
+        <button class="quiz-opt">C. 3</button>
+        <button class="quiz-opt">D. 9</button>
+      </div>
+      <div class="quiz-expl">无序组合：ab、ac、bc 共 3 个（= math.comb(3, 2)）。有序的 permutations 才是 6 个。</div>
+    </div>
+
+    <div class="quiz" data-right="A" data-bossq="2" data-quiz-id="q5">
+      <div class="quiz-q">B2. <code>reduce(lambda a, b: a * b, [1, 2, 3, 4], 1)</code> 的值？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 24</button>
+        <button class="quiz-opt">B. 10</button>
+        <button class="quiz-opt">C. [1, 2, 3, 4]</button>
+        <button class="quiz-opt">D. 1</button>
+      </div>
+      <div class="quiz-expl">连乘滚压：1×1=1，×2=2，×3=6，×4=24。这就是 4! 阶乘。</div>
+    </div>
+
+    <div class="quiz" data-right="A" data-bossq="3" data-quiz-id="q6">
+      <div class="quiz-q">B3. @dataclass 字段想用<strong>可变默认值</strong>（比如空列表），正确写法？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. bag: list = field(default_factory=list)</button>
+        <button class="quiz-opt">B. bag: list = []（直接写）</button>
+        <button class="quiz-opt">C. bag = list()</button>
+        <button class="quiz-opt">D. 不支持，只能用元组</button>
+      </div>
+      <div class="quiz-expl">直接写 [] 会报 ValueError：怕所有实例共享同一个列表。default_factory 给每个实例开新仓。</div>
+    </div>
+
+    <div class="prog" data-prog-id="b1" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B4 · 赛程解析器<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>parse_ranges(s)</code>：把形如 <code>"1-3,5"</code> 的赛程字符串解析成整数列表（含端点）：<code>[1, 2, 3, 5]</code>。单数字直接放入。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>parse_ranges("1-3,5") → [1, 2, 3, 5]</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"parse_ranges(\"1-3,5\")","expect":"[1, 2, 3, 5]"},{"call":"parse_ranges(\"2\")","expect":"[2]"},{"call":"parse_ranges(\"1-2,4-5\")","expect":"[1, 2, 4, 5]"},{"call":"parse_ranges(\"10-12\")","expect":"[10, 11, 12]"}]'>def parse_ranges(s):
+    # 按 , 切开；含 - 的拆成 a、b 后 extend(range(a, b+1))
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="b2" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B5 · 战力榜 Top K<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>top_k(nums, k)</code>：返回<strong>最大的 k 个数</strong>，按从大到小排（用 heapq.nlargest 或 sorted 切片都行）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>top_k([1,5,2,9,3], 2) → [9, 5]</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"top_k([1,5,2,9,3], 2)","expect":"[9, 5]"},{"call":"top_k([4,1,7], 3)","expect":"[7, 4, 1]"},{"call":"top_k([8], 1)","expect":"[8]"}]'>import heapq
+
+def top_k(nums, k):
+    # heapq.nlargest(k, nums)
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <button class="submit-btn" id="bossClaim" style="margin-top:14px">🏁 通关判定</button>
+    <div class="boss-unlock" id="bossUnlock">🏆 BOSS 战通关！零基础篇 M0-M6 <strong>全部制霸</strong>——进阶实战篇 M7-M11 已开放，<a href="m7.html" style="color:inherit;text-decoration:underline">进入 M7 →</a> · <a href="index.html" style="color:inherit;text-decoration:underline">回地图 →</a> 看看整体进度</div>
+  </div>
+
+  <div class="box box-plus">
+    <div class="bt">M6 学完的标志</div>
+    能不查资料写出：dataclass 类 + default_factory、combinations/product 枚举、lru_cache 记忆化递归、reduce 连乘、type(类) 三层关系。
+    还卡的话就回去重做对应编程题——判题是匿名的，丢人不丢 XP。
+    <div style="margin-top:12px">
+      <button class="reset-btn" data-reset-page="m6">🧹 重置本关进度</button>
+      <span style="font-size:11.5px;color:var(--muted);margin-left:8px">本关 XP 从总分里扣回，勾选/答题/AC/Boss 全部清零</span>
+    </div>
+  </div>
+</main>
+
+<!-- PAGENAV -->
+<nav class="page-nav" aria-label="关卡导航">
+  <a class="pn-item pn-prev" href="m5.html"><span class="pn-k">← 上一关</span><span class="pn-t">M5 · 函数进阶 · 深水区</span></a>
+  <a class="pn-item pn-map" href="index.html"><span class="pn-k">🗺 关卡地图</span><span class="pn-t">返回首页</span></a>
+  <a class="pn-item pn-next" href="m7.html"><span class="pn-k">下一关 →</span><span class="pn-t">M7 · 数据结构</span></a>
+</nav>
+<!-- /PAGENAV -->
+<script src="assets/engine.js"></script>
+<script src="assets/boss.js"></script>
+<script src="assets/judge.js"></script>
+<script src="assets/vp.js"></script>
+<script src="assets/highlight.js"></script>
+<script>
+/* ===== 6.1 执行动画：dataclass 三件套 ===== */
+VP.mount(document.getElementById("vp61"), {
+  title: "@dataclass：一行声明，三件套全白送",
+  sub: "看点：@dataclass 在类出生时自动补上 __init__ / __repr__ / __eq__——构造、打印、比较全免费",
+  code: [
+    'from dataclasses import dataclass',
+    '@dataclass',
+    'class Point:',
+    '    x: int = 0',
+    '    y: int = 0',
+    'p = Point(3, 4)',
+    'print(p)',
+    'print(p == Point(3, 4))'
+  ],
+  steps: [
+    { line: 1, vars: { Point: '类（正在出生登记）' }, out: [], note: '第 2 行 @dataclass 挂在类头上：Python 在为这个类"出生登记"时，<b>自动补三件套</b>（构造/打印/比较）。' },
+    { line: 2, vars: { Point: '类（已自动装备三件套）' }, out: [], note: '第 3 行执行完：<b>Point 类对象创建</b>。手写 __init__ / __repr__ / __eq__ 起码 15 行，现在一行 @dataclass 全免。' },
+    { line: 5, vars: { Point: '类', p: 'Point(x=3, y=4)' }, out: [], note: '第 6 行执行完：Point(3, 4) —— <b>__init__ 白送</b>，按字段顺序装货，直接构造出实例 p。' },
+    { line: 6, vars: { Point: '类', p: 'Point(x=3, y=4)' }, out: ['Point(x=3, y=4)'], note: '第 7 行执行完：print(p) → <b>Point(x=3, y=4)</b>——__repr__ 白送，调试时不用手拼字符串。' },
+    { line: 7, vars: { Point: '类', p: 'Point(x=3, y=4)' }, out: ['Point(x=3, y=4)', 'True'], note: '第 8 行执行完：p == Point(3, 4) → <b>True</b>——__eq__ 白送，<b>按字段值比较</b>（不是比内存地址）。程序结束 ✔ 数据类就该这么写。' }
+  ]
+});
+
+/* ===== 6.2 执行动画：枚举全家桶 ===== */
+VP.mount(document.getElementById("vp62"), {
+  title: "枚举全家桶：product（可重复）vs combinations（不重复）",
+  sub: "看点：两行代码枚举所有搭配；竞赛题「枚举所有情况」的标准解法",
+  code: [
+    'from itertools import product, combinations',
+    'print(list(product("ab", repeat=2)))',
+    'print(list(combinations("abc", 2)))'
+  ],
+  steps: [
+    { line: 0, vars: {}, out: [], note: '第 1 行执行完：导入枚举全家桶。先分清两个——product 选完可以再选自己，combinations 选过的不再选。' },
+    { line: 1, vars: {}, out: ["[('a', 'a'), ('a', 'b'), ('b', 'a'), ('b', 'b')]"], note: '第 2 行执行完：product("ab", repeat=2) —— <b>笛卡尔积</b>，每一位都能从 ab 里选，共 2×2 = 4 种，<b>aa 这种"重复选同一个"也算</b>。密码穷举、网格遍历就用它。' },
+    { line: 2, vars: {}, out: ["[('a', 'a'), ('a', 'b'), ('b', 'a'), ('b', 'b')]", "[('a', 'b'), ('a', 'c'), ('b', 'c')]"], note: '第 3 行执行完：combinations("abc", 2) —— <b>组合</b>，ab 和 ba 是同一对只算 1 种 → 共 3 种。程序结束 ✔ 想算数量不用手推：math.comb(3, 2) 一步到位。' }
+  ]
+});
+
+/* ===== 6.3 执行动画：lru_cache 备忘录 ===== */
+VP.mount(document.getElementById("vp63"), {
+  title: "lru_cache：算过的题贴墙上，再问直接撕",
+  sub: "看点：第一次 fib(4) 老实递归 5 次；第二次同参数调用——命中缓存，一次递归都没有",
+  code: [
+    'from functools import lru_cache',
+    '@lru_cache(maxsize=None)',
+    'def fib(n):',
+    '    if n < 2: return n',
+    '    return fib(n - 1) + fib(n - 2)',
+    'print(fib(4))',
+    'print(fib(4))',
+    'print(fib.cache_info())'
+  ],
+  steps: [
+    { line: 1, vars: {}, out: [], note: '第 2 行执行完：@lru_cache 给函数贴上<b>备忘贴</b>——同样的参数问过一次，答案自动存档。' },
+    { line: 5, vars: { 缓存表: '（空）' }, out: [], note: '第 6 行第一次调用 fib(4)：缓存表是空的，老老实实往下递归算（fib(3)、fib(2)、fib(1)、fib(0) 全算了一遍）。' },
+    { line: 5, vars: { 缓存表: '{2: 1, 3: 2, 4: 3}' }, out: ['3'], note: '第 6 行执行完：算出来的 fib(2)、fib(3)、fib(4) <b>全被贴到墙上</b>（缓存表），结果 3 输出。' },
+    { line: 6, vars: { 缓存表: '{2: 1, 3: 2, 4: 3}' }, out: ['3'], note: '第 7 行执行：第二次 fib(4) —— <b>同参数 → 直接撕贴纸</b>，一次递归都没发生，瞬间返回 3。' },
+    { line: 6, vars: { 缓存表: '{2: 1, 3: 2, 4: 3}' }, out: ['3', '3'], note: '第 7 行执行完：同样输出 3——但这次是"白捡"的（缓存命中）。' },
+    { line: 7, vars: { 缓存表: '{2: 1, 3: 2, 4: 3}' }, out: ['3', '3', 'CacheInfo(hits=3, misses=5, maxsize=None, currsize=5)'], note: '第 8 行执行完：cache_info() 报账——<b>hits=3</b>（命中 3 次不用算）、<b>misses=5</b>（实际算了 5 个值）。程序结束 ✔ 这就是竞赛里救命的"记忆化"，斐波那契、爬楼梯、背包全靠它。' }
+  ]
+});
+
+/* ===== 6.4 执行动画：三层套娃 ===== */
+VP.mount(document.getElementById("vp64"), {
+  title: "实例 ← 类 ← 元类：三层套娃",
+  sub: "看点：type(3) 是 int（值的娘）；type(int) 是 type（类的娘）——类本身也是对象",
+  code: [
+    'class Dog:',
+    '    sound = "汪"',
+    'print(type(Dog))',
+    'd = Dog()',
+    'print(type(d))',
+    'print(type(int))'
+  ],
+  steps: [
+    { line: 1, vars: { Dog: '类对象（也是对象！）' }, out: [], note: '第 2 行执行完：你写 class Dog 只是一行声明——但 Python 背地里执行的是 <b>Dog = type("Dog", (), {...})</b>：类名、爹们、属性包。它属性表里有 sound="汪"。' },
+    { line: 2, vars: { Dog: '类对象' }, out: ["<class 'type'>"], note: '第 3 行执行完：type(Dog) → <b>&lt;class &#39;type&#39;&gt;</b> —— 类的娘是 type！所以"类也是对象"这句话是真的。' },
+    { line: 3, vars: { Dog: '类对象', d: 'Dog 实例' }, out: ["<class 'type'>"], note: '第 4 行执行完：d = Dog() 造出实例。实例 ← 类 ← 元类，三层套娃成型。' },
+    { line: 4, vars: { Dog: '类对象', d: 'Dog 实例' }, out: ["<class 'type'>", "<class '__main__.Dog'>"], note: '第 5 行执行完：type(d) → <b>&lt;class &#39;__main__.Dog&#39;&gt;</b> —— 实例的娘是 Dog。' },
+    { line: 5, vars: { Dog: '类对象', d: 'Dog 实例' }, out: ["<class 'type'>", "<class '__main__.Dog'>", "<class 'type'>"], note: '第 6 行执行完：type(int) → <b>type</b> —— 连 int 这种内置类的娘也是 type。程序结束 ✔ 记住结论：<b>type 是"造类的机器"</b>，@dataclass、Django ORM 都是借它之手在类出生时动手术。' }
+  ]
+});
+
+</script>
+</body>
+</html>

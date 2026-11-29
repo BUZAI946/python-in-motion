@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>算法可视化 · 样片 — Python 动起来</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body style="--acc:#F5A623; --acc-2:#FFC85C">
+
+<header class="hud">
+  <a class="logo" href="index.html">Python 动起来<span class="sub">零基础闯关 · 代码可视化</span></a>
+  <span class="lvl-badge" data-hud="lvl">Lv0 见习</span>
+  <div class="xp-wrap">
+    <div class="xp-label"><span>经验</span><span data-hud="xptext">0 / 50 XP</span></div>
+    <div class="xp-bar"><div class="xp-fill" data-hud="xpfill"></div></div>
+  </div>
+  <span class="streak-chip" data-hud="streak">🔥 连击 0 天</span>
+  <span class="spacer"></span>
+  <button class="theme-btn">切换纸媒风</button>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title">🎬 算法可视化 · 样片</h1>
+  <p class="page-sub">气泡当主角 + 代码行联动，比视频多了：可暂停回退、调速、每步大白话解说、判断气泡直接告诉你"谁比谁大、要不要换"。本页用站内统一引擎（assets/sp.js）。</p>
+
+  <div id="demo1"></div>
+
+  <div class="box box-key" style="margin-top:18px">
+    <div class="bt">颜色看板</div>
+    <span style="color:#9CC7FF">蓝</span> = 还没排到的数字 ·
+    <span style="color:#FF9B8A">红</span> = 正在比较的两个 ·
+    <span style="color:#7FE8A8">绿</span> = 已就位（锁死不再动）。
+    步骤由真实冒泡算法跑出来，不是手摆的——所以「比较 10 次、交换 7 次」这些数字都经得起核对。
+  </div>
+</main>
+
+<script src="assets/engine.js"></script>
+<script src="assets/sp.js"></script>
+<script>
+SP.mount(document.getElementById("demo1"), {
+  title: "冒泡排序",
+  slogan: "相邻元素两两比较，大的数字一步步「冒」到后面",
+  algo: "bubble",
+  arr: [5, 3, 8, 4, 2],
+  code: [
+    'arr = [5, 3, 8, 4, 2]',
+    'n = len(arr)',
+    'for i in range(n - 1):',
+    '    for j in range(n - 1 - i):',
+    '        if arr[j] > arr[j + 1]:',
+    '            arr[j], arr[j + 1] = arr[j + 1], arr[j]',
+    'print(arr)'
+  ],
+  notes: { start: '▶ 初始数组 <b>[5, 3, 8, 4, 2]</b>，目标：从小到大。你天天写的 sorted(arr) / arr.sort()，内部干的就是这件事。' }
+});
+</script>
+</body>
+</html>

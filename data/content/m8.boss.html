@@ -1,0 +1,91 @@
+<!-- ========== BOSS 战 ========== -->
+<!-- Boss 三题 qid 写死为历史存档键：增删正文选择题不会让它们整体平移，
+     旧存档里的 quizDone 记录也不会失配 -->
+  <div class="boss" id="boss">
+    <div class="boss-t">⚔ BOSS 战 · 算法套路毕业试炼
+      <span class="timer" id="bossTimer">30:00</span>
+    </div>
+    <p class="hint">规则：30 分钟内完成 3 道选择 + 2 道编程。编程题 <strong>2 道 AC</strong> 且选择全对即通关，+100 XP。本关考四个套路：二分、滑窗、前缀和、DP。写模板不难，难的是一眼认出题型该用哪个。</p>
+    <button class="submit-btn" id="bossStart" style="margin-bottom:16px">🚀 开战（开始计时）</button>
+
+    <div class="quiz" data-right="B" data-quiz-id="q4" data-bossq="1">
+      <div class="quiz-q">B1. 在长度 n 的<strong>有序</strong>数组里二分查找，时间复杂度是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. O(1)</button>
+        <button class="quiz-opt">B. O(log n)</button>
+        <button class="quiz-opt">C. O(n)</button>
+        <button class="quiz-opt">D. O(n log n)</button>
+      </div>
+      <div class="quiz-expl">每次把范围砍一半，最多 log₂n 次。前提是数组有序——无序先排序就是 O(n log n) 了。</div>
+    </div>
+
+    <div class="quiz" data-right="C" data-quiz-id="q5" data-bossq="2">
+      <div class="quiz-q">B2. 「求连续子数组的最大和（长度固定为 k）」最贴切的套路是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 二分答案</button>
+        <button class="quiz-opt">B. 并查集</button>
+        <button class="quiz-opt">C. 定长滑动窗口</button>
+        <button class="quiz-opt">D. 最小堆</button>
+      </div>
+      <div class="quiz-expl">连续 + 定长 + 最值 → 定长滑窗，每步只做一进一出的增量更新，O(n)。</div>
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q6" data-bossq="3">
+      <div class="quiz-q">B3. 01 背包的 dp 数组为什么要<strong>倒序</strong>遍历容量？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 防止同一件物品被重复选入</button>
+        <button class="quiz-opt">B. 让结果自动升序</button>
+        <button class="quiz-opt">C. 倒序更快</button>
+        <button class="quiz-opt">D. 为了配合二分</button>
+      </div>
+      <div class="quiz-expl">正序遍历时 dp[c-w[i]] 可能已经被本轮更新过，等于把第 i 件用了两次；倒序保证它来自上一轮，每件只用一次。</div>
+    </div>
+
+    <div class="prog" data-prog-id="b1" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B4 · 有序数组两数之和<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>two_sum_sorted(nums, target)</code>：nums <strong>升序</strong>，返回和为 target 的两个元素的<strong>下标列表</strong> <code>[i, j]</code>（i &lt; j）；无解返回空列表。要求 O(n)。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>two_sum_sorted([1,2,4,6,8], 10) → [1, 4]</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"two_sum_sorted([1,2,4,6,8], 10)","expect":"[1, 4]"},{"call":"two_sum_sorted([1,3,5], 8)","expect":"[1, 2]"},{"call":"two_sum_sorted([1,2], 3)","expect":"[0, 1]"},{"call":"two_sum_sorted([1,2,3], 99)","expect":"[]"}]'>def two_sum_sorted(nums, target):
+    l, r = 0, len(nums) - 1
+    # 和太小 l += 1，太大 r -= 1
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="b2" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B5 · 最大子段和<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>max_subarray_sum(nums)</code>：返回<strong>连续子数组</strong>的最大和（子数组至少含一个元素，全负数时返回最大的那个负数）。要求 O(n)。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>max_subarray_sum([-2,1,-3,4,-1,2,1,-5,4]) → 6    max_subarray_sum([-5]) → -5</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"max_subarray_sum([-2,1,-3,4,-1,2,1,-5,4])","expect":"6"},{"call":"max_subarray_sum([1,2,3])","expect":"6"},{"call":"max_subarray_sum([-5])","expect":"-5"},{"call":"max_subarray_sum([-1,-2])","expect":"-1"}]'>def max_subarray_sum(nums):
+    cur = best = nums[0]
+    # cur = max(x, cur + x)：要么另起炉灶，要么接上前面
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <button class="submit-btn" id="bossClaim" style="margin-top:14px">🏁 通关判定</button>
+    <div class="boss-unlock" id="bossUnlock">🏆 BOSS 战通关！M8 算法全家桶 <strong>四大套路认得出也写得出</strong>——<a href="m9.html" style="color:inherit;text-decoration:underline">进入下一关 →</a> · <a href="index.html" style="color:inherit;text-decoration:underline">回地图 →</a> 看看整体进度</div>
+  </div>
+
+  <div class="box box-plus">
+    <div class="bt">M8 学完的标志</div>
+    能不查资料写出：lower_bound 二分模板、定长滑窗、前缀和区间查询、DP 爬楼梯与 01 背包，并说清各自复杂度与适用题型。
+    <div style="margin-top:12px">
+      <button class="reset-btn" data-reset-page="m8">🧹 重置本关进度</button>
+      <span style="font-size:11.5px;color:var(--muted);margin-left:8px">本关 XP 从总分里扣回，勾选/答题/AC/Boss 全部清零</span>
+    </div>
+  </div>

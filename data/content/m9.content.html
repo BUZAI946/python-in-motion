@@ -1,0 +1,302 @@
+  <!-- ========== 9.1 复杂度：看一眼代码就知道会不会超时 ========== -->
+  <div class="sec" id="s1">
+    <div class="sec-h"><span class="n">9.1</span><h3>复杂度：看一眼代码就知道会不会超时</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      大 O 描述的是<strong>数据规模 n 变大时，工作量怎么涨</strong>，不是精确毫秒数。数层数：单层循环 O(n)、嵌套两层 O(n²)、每次砍一半 O(log n)、排序 O(n log n)、穷举所有子集 O(2ⁿ)。赛场经验值：n ≤ 10⁴ 可 O(n²)，n ≤ 10⁵ 必须 O(n log n) 以内，n ≤ 10⁶ 基本只能 O(n)。空间复杂度同理，别只盯时间——开一个 n×n 的矩阵在 n=10⁴ 时就直接爆内存。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 同样是 n=8，双重循环和单循环差多少</div>
+    <div id="vp91"></div>
+
+    <div class="sub-h">常见复杂度对照与数循环层数</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">complexity.py</span><button class="run-btn">▶ 运行</button></div>
+<pre># 复杂度速查（n 为数据规模）
+# O(1)      取下标、dict 查找（平均）、堆顶 h[0]
+# O(log n)  二分、堆的 push/pop、快速幂
+# O(n)      单层循环、前缀和、滑窗
+# O(n log n) 排序 sorted / Timsort、堆排序
+# O(n^2)    双重循环、朴素冒泡、朴素两数和
+# O(2^n)    穷举所有子集（n &gt; 25 基本必炸）
+
+# 数层数：下面这段是 O(n^2) —— 内层随 n 变，不是固定次数
+def pairs_sum(nums):
+    total = 0
+    for x in nums:
+        for y in nums:
+            total += x + y
+    return total
+
+# 注意：循环次数不随 n 变，就是 O(1)，别被 for 骗了
+def first3(nums):
+    out = []
+    for i in range(3): out.append(nums[i])
+    return out
+
+# 空间也要算：[0]*n 是 O(n)，[[0]*n for _ in range(n)] 是 O(n^2)</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="C" data-quiz-id="q0">
+      <div class="quiz-q">1️⃣ 一段代码外层循环 n 次、内层循环也 n 次，时间复杂度是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. O(n)</button>
+        <button class="quiz-opt">B. O(log n)</button>
+        <button class="quiz-opt">C. O(n²)</button>
+        <button class="quiz-opt">D. O(2ⁿ)</button>
+      </div>
+      <div class="quiz-expl">嵌套层数相乘：n × n = n²。若内层是固定 3 次，则仍是 O(n)——关键是内层次数是否随 n 增长。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p1" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 保序去重（O(n) 版）<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>dedup_preserve_order(nums)</code>：去掉重复元素，但<strong>保留第一次出现的顺序</strong>。要求用 <code>set</code> 做到 O(n)，别用 <code>x in out</code> 的 O(n²) 写法。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>dedup_preserve_order([3,1,3,2,1]) → [3, 1, 2]    dedup_preserve_order([1,1,1]) → [1]</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"dedup_preserve_order([3,1,3,2,1])","expect":"[3, 1, 2]"},{"call":"dedup_preserve_order([])","expect":"[]"},{"call":"dedup_preserve_order([1,1,1])","expect":"[1]"},{"call":"dedup_preserve_order([5,4,3,5])","expect":"[5, 4, 3]"}]'>def dedup_preserve_order(nums):
+    seen = set()
+    # x not in seen 才 append，保证 O(n) 且保序
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ========== 9.2 实测与快速幂：把 O(n) 换成 O(log n) ========== -->
+  <div class="sec" id="s2">
+    <div class="sec-h"><span class="n">9.2</span><h3>实测与快速幂：把 O(n) 换成 O(log n)</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      <code>time.perf_counter()</code> 适合量一段代码的墙钟耗时，<code>timeit</code> 适合反复跑取稳定值——但真正抢分靠的是<strong>换算法</strong>，不是把常数抠掉。最典型的例子是幂运算：朴素连乘要 b 次乘法（O(b)），<strong>快速幂</strong>按二进制位把 b 拆开，每步平方，只要 O(log b) 次。b = 10⁹ 时，30 次 vs 10 亿次，差距不是优化能补的。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 快速幂：同一答案，两种乘法次数</div>
+    <div id="vp92"></div>
+
+    <div class="sub-h">perf_counter / timeit / 快速幂模板</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">timing_fastpow.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>import time
+from timeit import timeit
+
+t0 = time.perf_counter()
+s = sum(range(100000))
+print('耗时 %.6f 秒' % (time.perf_counter() - t0))
+
+# timeit：同一段代码重复跑多次取稳定值
+print(timeit(lambda: sum(range(1000)), number=1000))
+
+# 快速幂（含取模版）：O(log b)
+def mod_pow(a, b, mod):
+    r = 1
+    a %= mod
+    while b:
+        if b &amp; 1: r = r * a % mod
+        a = a * a % mod
+        b &gt;&gt;= 1
+    return r
+
+print(mod_pow(2, 10, 1000))       # 1024 % 1000 = 24
+print(pow(2, 10, 1000))          # 内置 pow 三参数就是模幂，赛场直接用
+
+# 计时装饰器：一行给任意函数套上耗时统计
+from functools import wraps
+def timed(fn):
+    @wraps(fn)
+    def wrapper(*args, **kw):
+        t = time.perf_counter(); v = fn(*args, **kw)
+        print(fn.__name__, time.perf_counter() - t); return v
+    return wrapper</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="B" data-quiz-id="q1">
+      <div class="quiz-q">2️⃣ 关于 <code>time.perf_counter()</code> / <code>timeit</code>，正确的是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 它们能降低算法的时间复杂度</button>
+        <button class="quiz-opt">B. perf_counter 适合量一段代码的墙钟耗时，timeit 适合重复多次取稳定值</button>
+        <button class="quiz-opt">C. timeit 只能测字符串长度</button>
+        <button class="quiz-opt">D. 两者测的都是 CPU 指令数</button>
+      </div>
+      <div class="quiz-expl">测量工具只负责「量」，不改变复杂度。真正提速靠换算法（如快速幂、前缀和），perf_counter 用来验证你换对了。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p2" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 快速幂<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>fast_power(base, exp)</code>：返回 <code>base ** exp</code>，<strong>不要用 <code>**</code> 或内置 <code>pow</code></strong>，用二进制拆分做到 O(log exp)。exp 为非负整数。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>fast_power(2, 10) → 1024    fast_power(3, 0) → 1    fast_power(5, 3) → 125</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"fast_power(2, 10)","expect":"1024"},{"call":"fast_power(3, 0)","expect":"1"},{"call":"fast_power(5, 3)","expect":"125"},{"call":"fast_power(2, 30)","expect":"1073741824"},{"call":"fast_power(7, 2)","expect":"49"}]'>def fast_power(base, exp):
+    r = 1
+    # while exp: 看最低位、底数平方、exp 右移
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ========== 9.3 输入输出与提速技巧：别在 IO 上丢分 ========== -->
+  <div class="sec" id="s3">
+    <div class="sec-h"><span class="n">9.3</span><h3>输入输出与提速技巧：别在 IO 上丢分</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      大数据量时，<code>input()</code> 一行行读会拖垮程序，改用 <code>sys.stdin.buffer.read().split()</code> 一次读全；输出用 <code>'\n'.join(list)</code> 一次打印，别在循环里反复 <code>print</code>。字符串拼接用 <code>''.join()</code> 而不是 <code>+=</code>（后者每次都新建字符串，总代价 O(n²)）；列表推导比 for + append 快，局部变量比全局变量查找快。这些都是常数优化，但叠起来常常就是过线与超时之差。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 列表推导和 append 循环，结果完全一致</div>
+    <div id="vp93"></div>
+
+    <div class="sub-h">读全输入 / join 输出 / 拼接陷阱</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">io_speed.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>import sys
+
+# 推荐：一次读全，按空白切好（竞赛标准读法）
+data = sys.stdin.buffer.read().split()
+nums = [int(x) for x in data]
+print(sum(nums))
+
+# 输出：攒进列表，最后一次 join
+lines = ['第%d行' % i for i in range(3)]
+sys.stdout.write('\n'.join(lines))
+
+# 拼接陷阱：+= 每次都复制整串 → 合计 O(n^2)
+parts = ['a'] * 1000
+s = ''.join(parts)              # ✔ 一次分配
+# bad = ''
+# for p in parts: bad += p     # ✘ 反复新建字符串
+
+# 其他实用提速
+# 1) 局部变量：把 len / append 绑到局部名字，少查全局表
+# 2) 生成器：数据量巨大且只用一次时，用 () 不建中间列表
+# 3) set 判存在：x in set 是 O(1)，x in list 是 O(n)
+# 4) 别在递归里反复算同样的东西 → 上 lru_cache</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q2">
+      <div class="quiz-q">3️⃣ 为什么 <code>''.join(parts)</code> 比循环里 <code>s += p</code> 快得多？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 字符串不可变，+= 每次都新建并复制整串，总代价 O(n²)</button>
+        <button class="quiz-opt">B. join 会自动开多线程</button>
+        <button class="quiz-opt">C. += 会把字符串转成列表</button>
+        <button class="quiz-opt">D. join 只能用于 ASCII</button>
+      </div>
+      <div class="quiz-expl">Python 字符串不可变，s += p 要分配新内存再拷贝旧内容，n 次下来是 1+2+…+n = O(n²)；join 一次算好总长度，只分配一次。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p3" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 解析整段输入<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>parse_ints(s)</code>：把一段用<strong>空白（空格 / 换行 / 制表符）</strong>分隔的整数文本解析成整数列表。空串返回空列表。这是竞赛读入的通用第一步。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>parse_ints("1 2 3") → [1, 2, 3]    parse_ints("  10\n-5  7 ") → [10, -5, 7]    parse_ints("") → []</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"parse_ints(\"1 2 3\")","expect":"[1, 2, 3]"},{"call":"parse_ints(\"  10\\n-5  7 \")","expect":"[10, -5, 7]"},{"call":"parse_ints(\"\")","expect":"[]"},{"call":"parse_ints(\"42\")","expect":"[42]"},{"call":"parse_ints(\"1\\t2\\n3\")","expect":"[1, 2, 3]"}]'>def parse_ints(s):
+    # [int(x) for x in s.split()]，split() 不带参数会自动按任意空白切
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ========== 9.4 lru_cache 抢分：算过的别再算 ========== -->
+  <div class="sec" id="s4">
+    <div class="sec-h"><span class="n">9.4</span><h3>lru_cache 抢分：算过的别再算</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      <code>@lru_cache(maxsize=None)</code> 是竞赛里性价比最高的一行：函数参数相同就直接返回缓存结果，把指数级的重复递归压成线性。适用条件是<strong>重叠子问题</strong>且<strong>参数可哈希</strong>（列表不能当参数，要转成元组）。不想依赖装饰器，也可以自己开一个 <code>memo = {}</code> 手动存取。注意递归深度：n 特别大时改写成迭代 DP，Python 默认递归上限约 1000。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 记忆化之后，fib(10) 到底调用了多少次</div>
+    <div id="vp94"></div>
+
+    <div class="sub-h">lru_cache / 手写 memo / 记忆化搜索</div>
+    <div class="code">
+      <div class="code-bar"><span class="fn">memoization.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def fib(n):
+    return n if n &lt; 2 else fib(n-1) + fib(n-2)
+print(fib(50))                       # 12586269025 瞬间出
+print(fib.cache_info())             # 命中 / 未中 账单
+
+# 手写 memo（不依赖装饰器，逻辑更透明）
+def fib2(n, memo={0: 0, 1: 1}):
+    if n not in memo:
+        memo[n] = fib2(n-1) + fib2(n-2)
+    return memo[n]
+
+# 记忆化搜索：网格路径数（只能向右 / 向下）
+@lru_cache(maxsize=None)
+def paths(i, j, m, n):
+    if i == m - 1 or j == n - 1: return 1
+    return paths(i+1, j, m, n) + paths(i, j+1, m, n)
+print(paths(0, 0, 3, 3))             # 6
+
+# 坑：列表不能当 lru_cache 的参数（不可哈希）→ 先 tuple(xs)
+# 坑：递归深度 &gt; 1000 时 sys.setrecursionlimit() 或改成迭代</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="D" data-quiz-id="q3">
+      <div class="quiz-q">4️⃣ 记忆化（lru_cache）能大幅提速的前提是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 函数返回值一定是整数</button>
+        <button class="quiz-opt">B. 参数里不能有字符串</button>
+        <button class="quiz-opt">C. 数据规模必须小于 100</button>
+        <button class="quiz-opt">D. 存在大量重复计算的相同参数（重叠子问题），且参数可哈希</button>
+      </div>
+      <div class="quiz-expl">没有重复子问题，缓存就永远命中不了；参数不可哈希（如 list）会直接抛 TypeError，要先转成 tuple。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p4" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 网格路径数<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>grid_paths(m, n)</code>：m 行 n 列的网格，从左上角走到右下角，每步只能<strong>向右或向下</strong>，求路径总数。用记忆化搜索，能扛住 <code>grid_paths(10, 10)</code>。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>grid_paths(2, 2) → 2    grid_paths(3, 3) → 6    grid_paths(10, 10) → 48620</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"grid_paths(1, 1)","expect":"1"},{"call":"grid_paths(2, 2)","expect":"2"},{"call":"grid_paths(3, 3)","expect":"6"},{"call":"grid_paths(2, 5)","expect":"5"},{"call":"grid_paths(10, 10)","expect":"48620"}]'>from functools import lru_cache
+
+def grid_paths(m, n):
+    @lru_cache(maxsize=None)
+    def go(i, j):
+        # 到最后一行或最后一列就只剩一条路
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+  </div>
+
+  

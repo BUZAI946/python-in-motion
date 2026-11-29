@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python 动起来｜不用装环境，12 关看懂代码怎么跑</title>
+<meta name="description" content="零基础学 Python 不必先装环境：网页里逐行看代码执行动画、写完当场跑真 Python 判题，12 关攒 XP 打 Boss 解锁下一关。计算机二级 / 蓝桥杯备考适用，进度自动存本地，双击 HTML 就能用。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Python 动起来">
+<meta property="og:title" content="Python 动起来｜不用装环境，12 关看懂代码怎么跑">
+<meta property="og:description" content="零基础学 Python 不必先装环境：网页里逐行看代码执行动画、写完当场跑真 Python 判题，12 关攒 XP 打 Boss 解锁下一关。计算机二级 / 蓝桥杯备考适用，进度自动存本地，双击 HTML 就能用。">
+<meta property="og:url" content="https://buzai946.github.io/python-in-motion/">
+<meta property="og:image" content="https://buzai946.github.io/python-in-motion/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Python 动起来：不用装环境，12 关把代码看明白">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://buzai946.github.io/python-in-motion/assets/og-image.png">
+<meta name="twitter:image:alt" content="Python 动起来：不用装环境，12 关把代码看明白">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+
+<header class="hud">
+  <a class="logo" href="index.html">Python 动起来<span class="sub">零基础闯关 · 代码可视化</span></a>
+  <span class="lvl-badge" data-hud="lvl">Lv0 见习</span>
+  <div class="xp-wrap">
+    <div class="xp-label"><span>经验</span><span data-hud="xptext">0 / 50 XP</span></div>
+    <div class="xp-bar"><div class="xp-fill" data-hud="xpfill"></div></div>
+  </div>
+  <span class="streak-chip" data-hud="streak">🔥 连击 0 天</span>
+  <span class="spacer"></span>
+  <button class="theme-btn">切换纸媒风</button>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title">零基础起步，12 关把 Python 真正跑明白</h1>
+  <p class="page-sub">学一节 → 看代码动起来 → 写题当场判 → 通关打 Boss；计算机二级 / 蓝桥杯 / 计算机能力挑战赛，都可以从这里起步</p>
+
+  <div class="hero">
+    <div class="hero-item"><div class="hero-k">当前等级</div><div class="hero-v" data-hero="lvl">Lv0 见习</div></div>
+    <div class="hero-item"><div class="hero-k">累计经验</div><div class="hero-v" data-hero="xp">0<small>XP</small></div></div>
+    <div class="hero-item"><div class="hero-k">已通关</div><div class="hero-v" data-hero="boss">0<small>/ 12 关</small></div></div>
+    <div class="hero-item"><div class="hero-k">编程题 AC</div><div class="hero-v" data-hero="ac">0<small>道</small></div></div>
+    <div class="hero-item"><div class="hero-k">连续学习</div><div class="hero-v" data-hero="streak">0<small>天</small></div></div>
+  </div>
+
+  <div class="box box-key">
+    <div class="bt">怎么用这个站</div>
+    按关卡地图推进（<strong>M0-M11 共 12 关已全部上线</strong>：零基础篇 M0-M6 + 进阶实战篇 M7-M11）：学一节 <strong>+15 XP</strong>，选择题答对 <strong>+5</strong>，编程题 AC <strong>+20</strong>，每关 Boss 战通关 <strong>+100</strong> 并解锁下一关。
+    XP 自动累计升级（见习 → 铜牌 → 银牌 → 金牌 → 省队…）。右上角可一键换回纸媒风。进度按关独立记账，哪关想重学就重置哪关。
+    <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button class="reset-btn" data-reset>🧹 重置全部进度</button>
+      <button class="reset-btn" data-export>⬇ 导出存档（JSON）</button>
+      <label class="reset-btn" style="cursor:pointer;display:inline-block">⬆ 导入存档
+        <input type="file" accept="application/json,.json" data-import style="display:none">
+      </label>
+      <span style="font-size:11.5px;color:var(--muted)">全部清零用「重置全部进度」；只想重学某一关 → 用关卡地图里各关的「重置本关」</span>
+    </div>
+  </div>
+
+  <h2 style="font-size:18px;margin:30px 0 12px;letter-spacing:1px">🗺 关卡地图 · 零基础篇（M0-M6）</h2>
+  <div class="map">
+    <a class="node" href="m0.html" id="node-m0" style="--gold:#F5A623">
+      <span class="no">0</span>
+      <div class="t">起步上路</div>
+      <div class="d">第一行代码 · 变量与命名 · 数据类型与转换 · 运算符（// % ** 短路）</div>
+      <div class="meta"><span>4 节</span><span>Boss 战</span><span>从零开始</span><span class="reset-page-btn" role="button" tabindex="0" data-reset-page="m0">🧹 重置本关</span></div>
+    </a>
+    <a class="node locked" aria-disabled="true" href="#" id="node-m1" style="--gold:#FF8A5C">
+      <span class="no">1</span><span class="lock">🔒 通关 M0 解锁</span>
+      <div class="t">流程控制</div>
+      <div class="d">字符串索引切片 · 常用方法与 f-string · 分支 if · 循环 for/while</div>
+      <div class="meta"><span>4 节</span><span>Boss 战</span><span>必学</span><span class="reset-page-btn" role="button" tabindex="0" data-reset-page="m1">🧹 重置本关</span></div>
+    </a>
+    <a class="node locked" aria-disabled="true" href="#" id="node-m2" style="--gold:#5CD39A">
+      <span class="no">2</span><span class="lock">🔒 通关 M1 解锁</span>
+      <div class="t">四大容器</div>
+      <div class="d">列表 CRUD · 排序与推导式 · 元组解包 · 集合运算 · 字典与计数</div>
+      <div class="meta"><span>5 节</span><span>Boss 战</span><span>必学</span><span class="reset-page-btn" role="button" tabindex="0" data-reset-page="m2">🧹 重置本关</span></div>
+    </a>
+    <a class="node locked" aria-disabled="true" href="#" id="node-m3" style="--gold:#6EC1FF">
+      <span class="no">3</span><span class="lock">🔒 通关 M2 解锁</span>
+      <div class="t">函数</div>
+      <div class="d">定义与 return · 参数四式 · 作用域与 lambda · map/filter/zip/enumerate</div>
+      <div class="meta"><span>4 节</span><span>Boss 战</span><span>必学</span><span class="reset-page-btn" role="button" tabindex="0" data-reset-page="m3">🧹 重置本关</span></div>
+    </a>
+    <a class="node locked" aria-disabled="true" href="#" id="node-m4" style="--gold:#B58CFF">
+      <span class="no">4</span><span class="lock">🔒 通关 M3 解锁</span>
+      <div class="t">文件 · 异常 · 标准库</div>
+      <div class="d">文件读写 with 三姿势 · try/except 认脸 · math/random/time/datetime</div>
+      <div class="meta"><span>3 节</span><span>Boss 战</span><span>必学</span><span class="reset-page-btn" role="button" tabindex="0" data-reset-page="m4">🧹 重置本关</span></div>
+    </a>
+    <a class="node locked" aria-disabled="true" href="#" id="node-m5" style="--gold:#FF7EB6">
+      <span class="no">5</span><span class="lock">🔒 通关 M4 解锁</span>
+      <div class="t">函数进阶 · 深水区</div>
+      <div class="d">迭代器与生成器 · 闭包与 LEGB · 装饰器 · 自定义 with 上下文</div>
+      <div class="meta"><span>4 节</span><span>Boss 战</span><span>面试高频</span><span class="reset-page-btn" role="button" tabindex="0" data-reset-page="m5">🧹 重置本关</span></div>
+    </a>
+    <a class="node locked" aria-disabled="true" href="#" id="node-m6" style="--gold:#D9C33C">
+      <span class="no">6</span><span class="lock">🔒 通关 M5 解锁</span>
+      <div class="t">工具箱与类型</div>
+      <div class="d">类型注解与 dataclass · itertools · functools（lru_cache）· 元类一瞥</div>
+      <div class="meta"><span>4 节</span><span>Boss 战</span><span>零基础篇收官</span><span class="reset-page-btn" role="button" tabindex="0" data-reset-page="m6">🧹 重置本关</span></div>
+    </a>
+  </div>
+
+  <h2 style="font-size:18px;margin:26px 0 12px;letter-spacing:1px">🚀 进阶实战篇（M7-M11）</h2>
+  <div class="map">
+    <a class="node locked" aria-disabled="true" href="#" id="node-m7" style="--gold:#7FD4E8">
+      <span class="no">7</span><span class="lock">🔒 通关 M6 解锁</span>
+      <div class="t">数据结构</div>
+      <div class="d">栈与 deque · heapq 最小堆 · 并查集路径压缩 · 哈希表与 Trie 前缀树</div>
+      <div class="meta"><span>4 节</span><span>Boss 战</span><span>竞赛地基</span><span class="reset-page-btn" role="button" tabindex="0" data-reset-page="m7">🧹 重置本关</span></div>
+    </a>
+    <a class="node locked" aria-disabled="true" href="#" id="node-m8" style="--gold:#9BB8D4">
+      <span class="no">8</span><span class="lock">🔒 通关 M7 解锁</span>
+      <div class="t">算法全家桶</div>
+      <div class="d">排序与二分 · 双指针滑窗 · 前缀和差分 · 回溯与 DP</div>
+      <div class="meta"><span>4 节</span><span>Boss 战</span><span>省赛核心</span><span class="reset-page-btn" role="button" tabindex="0" data-reset-page="m8">🧹 重置本关</span></div>
+    </a>
+    <a class="node locked" aria-disabled="true" href="#" id="node-m9" style="--gold:#C9B8D4">
+      <span class="no">9</span><span class="lock">🔒 通关 M8 解锁</span>
+      <div class="t">工程与性能</div>
+      <div class="d">复杂度分析 · 实测与快速幂 · IO 加速与提速技巧 · lru_cache 抢分</div>
+      <div class="meta"><span>4 节</span><span>Boss 战</span><span>抢分关键</span><span class="reset-page-btn" role="button" tabindex="0" data-reset-page="m9">🧹 重置本关</span></div>
+    </a>
+    <a class="node locked" aria-disabled="true" href="#" id="node-m10" style="--gold:#E8B4A0">
+      <span class="no">10</span><span class="lock">🔒 通关 M9 解锁</span>
+      <div class="t">竞赛实战</div>
+      <div class="d">填空与枚举 · 字符串模拟 · 数论模板 · 限时模拟赛与模板库</div>
+      <div class="meta"><span>4 节</span><span>Boss 战</span><span>整卷实战</span><span class="reset-page-btn" role="button" tabindex="0" data-reset-page="m10">🧹 重置本关</span></div>
+    </a>
+    <a class="node locked" aria-disabled="true" href="#" id="node-m11" style="--gold:#A0D8A8">
+      <span class="no">11</span><span class="lock">🔒 通关 M10 解锁</span>
+      <div class="t">刷题场 OJ</div>
+      <div class="d">页面内判题按难度分级：入门 → 基础 → 省赛 → 国赛，保持手感</div>
+      <div class="meta"><span>4 节</span><span>Boss 战</span><span>持续保温</span><span class="reset-page-btn" role="button" tabindex="0" data-reset-page="m11">🧹 重置本关</span></div>
+    </a>
+  </div>
+
+  <h2 style="font-size:18px;margin:34px 0 12px;letter-spacing:1px">📚 知识体系总览</h2>
+  <div class="route-wrap">
+  <table class="route">
+    <thead><tr><th>关卡</th><th>知识点明细</th><th>学到什么程度</th><th>属性</th></tr></thead>
+    <tbody>
+      <tr><td>M0 · 起步上路</td><td>print/注释/报错三段读法 · 变量与命名规则 · int/float/str/bool 与转换 · 算术（// % ** 负数地板除）/比较/逻辑（短路求值）/成员运算符</td><td>不查资料能写：四则运算、类型转换、取余判断奇偶</td><td class="must">必学</td></tr>
+      <tr><td>M1 · 流程控制</td><td>字符串索引/切片（正负下标）· upper/strip/split/join 等常用方法 · f-string 格式化 · if/elif/else · for/range/while/break/continue</td><td>不查资料能写：切片反转、条件分支、循环累加</td><td class="must">必学</td></tr>
+      <tr><td>M2 · 四大容器</td><td>列表增删改查与排序（key/ reverse）· 推导式 · 元组解包与打包 · 集合交并差 · 字典 CRUD/get/items 与计数套路</td><td>不查资料能写：字典计数、去重、按规则排序</td><td class="must">必学</td></tr>
+      <tr><td>M3 · 函数</td><td>定义/调用/return 三要点 · 位置/默认/*args/**kwargs 四式参数 · global 与作用域 · lambda · map/filter/zip/enumerate</td><td>不查资料能写：带默认参数的函数、lambda 排序 key</td><td class="must">必学</td></tr>
+      <tr><td>M4 · 文件·异常·标准库</td><td>open 三模式（w/r/a）与 with · read/readline/readlines 游标 · try/except/else/finally · 常见异常认脸 · raise · math/random(time seed)/datetime</td><td>不查资料能写：文件写读往返、安全除法、随机可复现</td><td class="must">必学</td></tr>
+      <tr><td>M5 · 函数进阶</td><td>迭代器协议 next/StopIteration · 生成器 yield · 闭包与 LEGB 洋葱 · global/nonlocal · 装饰器 wrapper 模板 · __enter__/__exit__ 与 @contextmanager</td><td>能写出：记忆化生成器、闭包工厂、计时装饰器</td><td class="must">必学</td></tr>
+      <tr><td>M6 · 工具箱与类型</td><td>类型注解 · @dataclass 三件套与 default_factory · itertools（count/chain/zip_longest/product/permutations/combinations）· functools（lru_cache/partial/reduce）· 元类一瞥</td><td>能写出：dataclass 类、lru_cache 记忆化递归、Top-K</td><td class="must">必学</td></tr>
+      <tr><td>M7 · 数据结构</td><td>栈与 deque · heapq 最小堆 · 并查集路径压缩 · 哈希表与 Trie 前缀树</td><td>标准库会调；核心结构（堆/并查集/Trie）能手写</td><td class="must">必学</td></tr>
+      <tr><td>M8 · 算法全家桶</td><td>排序与二分 · 双指针与滑动窗口 · 前缀和与差分 · 回溯与动态规划</td><td>每个套路认得出题型、写得出模板</td><td class="must">必学</td></tr>
+      <tr><td>M9 · 工程与性能</td><td>时间/空间复杂度分析 · timeit 实测 · Python 提速技巧 · 输入输出加速 · lru_cache 竞赛用法</td><td>看一眼代码就知道会不会超时</td><td class="must">必学</td></tr>
+      <tr><td>M10 · 竞赛实战</td><td>蓝桥杯/挑战赛真题还原（按题型分类精讲）· 代码模板库（现场默写版）· 限时模拟赛</td><td>整卷限时能做完、能拿分</td><td class="must">必学</td></tr>
+      <tr><td>M11 · 刷题场 OJ</td><td>页面内判题按难度分级刷：入门 → 基础 → 省赛 → 国赛，保持手感</td><td>持续保温</td><td class="must">必学</td></tr>
+      <tr><td>选修进阶</td><td>状压 DP · 树形 DP · 高级图论（拓扑排序/最小生成树）· 字符串算法（KMP）</td><td>冲国赛再学</td><td class="opt">选修</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 style="font-size:18px;margin:34px 0 12px;letter-spacing:1px">🏅 徽章墙</h2>
+  <div class="badges" data-hud="badges"></div>
+
+  <div class="box box-plus" style="margin-top:26px">
+    <div class="bt">关于代码运行</div>
+    「运行代码」与「提交判题」使用 Pyodide 在你的浏览器里跑真 Python（首次需联网加载约 10MB，之后缓存离线可用）。
+    加载失败时学习和看动画完全不受影响，联网后刷新即可。动画播放器支持键盘：点一下动画区，按 <strong>← →</strong> 切步、<strong>空格</strong> 播放/暂停、<strong>R</strong> 重置。
+  </div>
+  <div class="box box-warn">
+    <div class="bt">存档说明</div>
+    进度存在浏览器 localStorage（本机 + 本浏览器有效）。清缓存 / 换浏览器会丢档，别用无痕模式学。
+    <strong>建议定期用上方「导出存档」备份成 JSON 文件</strong>，换设备时用「导入存档」恢复。导入只接受本站导出的文件、会二次确认，并自动备份当前存档。
+  </div>
+  <p style="margin:22px 0 4px;font-size:11.5px;color:var(--muted);line-height:1.7">
+    许可：本站代码采用 <a href="LICENSE" style="color:inherit;text-decoration:underline">MIT</a>；讲解文字与课程内容采用 <a href="LICENSE-CONTENT.md" style="color:inherit;text-decoration:underline">CC BY-NC-SA 4.0</a>（署名 · 禁止商用 · 相同方式共享），详见仓库根目录的许可文件。
+  </p>
+</main>
+
+<script src="assets/engine.js"></script>
+<script>
+/* 根据通关状态解锁地图节点 */
+(function () {
+  function refreshMap() {
+    var s = window.PyQuest.state;
+    [["m0", "m1"], ["m1", "m2"], ["m2", "m3"], ["m3", "m4"], ["m4", "m5"], ["m5", "m6"],
+     ["m6", "m7"], ["m7", "m8"], ["m8", "m9"], ["m9", "m10"], ["m10", "m11"]].forEach(function (pair) {
+      var cleared = !!s.boss[pair[0]];
+      var node = document.getElementById("node-" + pair[1]);
+      if (!node) return;
+      if (cleared) {
+        node.classList.remove("locked");
+        /* 视觉与功能已解锁，辅助技术也必须同步：否则仍被宣布为「禁用」 */
+        node.removeAttribute("aria-disabled");
+        var lock = node.querySelector(".lock");
+        if (lock) lock.remove();
+        if (node.getAttribute("href") === "#") node.setAttribute("href", pair[1] + ".html");
+      }
+    });
+    ["m0", "m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10", "m11"].forEach(function (m) {
+      var node = document.getElementById("node-" + m);
+      if (node && s.boss[m]) node.classList.add("done-mark");
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", refreshMap);
+  else refreshMap();
+})();
+
+/* 数据看板：把当前进度摊在第一屏 */
+(function () {
+  function fill() {
+    var s = window.PyQuest.state, P = window.PyQuest;
+    var lv = P.lvInfo(s.xp || 0);
+    function set(k, val, unit) {
+      var el = document.querySelector('[data-hero="' + k + '"]');
+      if (!el) return;
+      el.textContent = String(val);
+      if (unit) {
+        var sm = document.createElement("small");
+        sm.textContent = unit;
+        el.appendChild(sm);
+      }
+    }
+    var boss = Object.keys(s.boss || {}).filter(function (k) { return s.boss[k]; }).length;
+    /* 只数编程题 AC，防御性过滤旧存档里混入的选择题键 */
+    var ac = Object.keys(s.acProgs || {}).filter(function (k) {
+      return s.acProgs[k] && !/:q\d+$/.test(k);
+    }).length;
+    set("lvl", "Lv" + lv.lv + " " + lv.name);
+    set("xp", s.xp || 0, "XP");
+    set("boss", boss, "/ 12 关");
+    set("ac", ac, "道");
+    set("streak", s.streak || 0, "天");
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fill);
+  else fill();
+})();
+
+/* 未解锁节点：aria-disabled 且不产生跳转 / URL 里的 # */
+(function () {
+  function bindLocked() {
+    document.querySelectorAll('.node.locked[aria-disabled="true"][href="#"]').forEach(function (a) {
+      a.addEventListener("click", function (ev) { ev.preventDefault(); });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindLocked);
+  else bindLocked();
+})();
+</script>
+</body>
+</html>

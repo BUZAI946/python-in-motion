@@ -1,0 +1,90 @@
+<!-- ========== BOSS 战 ========== -->
+<!-- Boss 三题 qid 写死为历史存档键：增删正文选择题不会让它们整体平移，
+     旧存档里的 quizDone 记录也不会失配 -->
+  <div class="boss" id="boss">
+    <div class="boss-t">⚔ BOSS 战 · 函数毕业试炼
+      <span class="timer" id="bossTimer">30:00</span>
+    </div>
+    <p class="hint">规则：30 分钟内完成 3 道选择 + 2 道编程。编程题 <strong>2 道 AC</strong> 且选择全对即通关，+100 XP 并解锁 M4《文件·异常·标准库》。</p>
+    <button class="submit-btn" id="bossStart" style="margin-bottom:16px">🚀 开战（开始计时）</button>
+
+    <div class="quiz" data-right="C" data-bossq="1" data-quiz-id="q4">
+      <div class="quiz-q">B1. <code>list(map(str, [1, 2, 3]))</code> 得到？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. [1, 2, 3]</button>
+        <button class="quiz-opt">B. 报错</button>
+        <button class="quiz-opt">C. [&#39;1&#39;, &#39;2&#39;, &#39;3&#39;]</button>
+        <button class="quiz-opt">D. "123"</button>
+      </div>
+      <div class="quiz-expl">map 把 str 应用到每个元素上：每个数字都变成字符串。数字转字符串批量处理的标准姿势。</div>
+    </div>
+
+    <div class="quiz" data-right="A" data-bossq="2" data-quiz-id="q5">
+      <div class="quiz-q">B2. <code>sorted(pairs, key=lambda p: p[1])</code>，pairs 是元组列表，按什么排？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 每个元组的第 2 个元素</button>
+        <button class="quiz-opt">B. 每个元组的第 1 个元素</button>
+        <button class="quiz-opt">C. 元组本身整体</button>
+        <button class="quiz-opt">D. 报错</button>
+      </div>
+      <div class="quiz-expl">p[1] 是元组的二号位（下标从 0 起）。lambda 取哪位，就按哪位排。</div>
+    </div>
+
+    <div class="quiz" data-right="D" data-bossq="3" data-quiz-id="q6">
+      <div class="quiz-q">B3. <code>for i, v in enumerate("ab")</code>，循环里 i、v 分别是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 字符和 0</button>
+        <button class="quiz-opt">B. 1 和 &#39;a&#39;，2 和 &#39;b&#39;</button>
+        <button class="quiz-opt">C. &#39;a&#39; 和 &#39;b&#39;</button>
+        <button class="quiz-opt">D. 0 和 &#39;a&#39;，1 和 &#39;b&#39;</button>
+      </div>
+      <div class="quiz-expl">enumerate = 下标 + 元素，下标从 0 起。想从 1 起：enumerate(xs, 1)。</div>
+    </div>
+
+    <div class="prog" data-prog-id="b1" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B4 · 键值之最<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>best_key(**kwargs)</code>：接收任意关键字参数（值都是数字），返回<strong>值最大的那个键</strong>。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>best_key(a=3, b=9, c=1) → "b"</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"best_key(a=3, b=9, c=1)","expect":"&#39;b&#39;"},{"call":"best_key(x=1)","expect":"&#39;x&#39;"},{"call":"best_key(p=5, q=5)","expect":"&#39;p&#39;"}]'>def best_key(**kwargs):
+    # 提示：max(kwargs, key=kwargs.get)
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="b2" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B5 · 双倍函数<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>twice(f)</code>：接收一个单参数函数，返回一个<strong>新函数</strong>——调用新函数等于把 f 应用<strong>两次</strong>（即 f(f(x))）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>twice(lambda x: x+3)(10) → 16</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"twice(lambda x: x+3)(10)","expect":"16"},{"call":"twice(lambda x: x*2)(5)","expect":"20"},{"call":"twice(lambda s: s.upper())(\"ab\")","expect":"&#39;AB&#39;"}]'>def twice(f):
+    # 提示：里面 def 一个新函数返回它
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <button class="submit-btn" id="bossClaim" style="margin-top:14px">🏁 通关判定</button>
+    <div class="boss-unlock" id="bossUnlock">🏆 BOSS 战通关！M4《文件·异常·标准库》已解锁 — <a href="m4.html" style="color:inherit;text-decoration:underline">进入下一关 →</a></div>
+  </div>
+
+  <div class="box box-plus">
+    <div class="bt">M3 学完的标志</div>
+    能不查资料写出：带默认参数和 *args 的函数、global 声明、lambda 排序 key、map/filter/zip/enumerate 组合拳。
+    还卡的话就回去重做对应编程题——判题是匿名的，丢人不丢 XP。
+    <div style="margin-top:12px">
+      <button class="reset-btn" data-reset-page="m3">🧹 重置本关进度</button>
+      <span style="font-size:11.5px;color:var(--muted);margin-left:8px">本关 XP 从总分里扣回，勾选/答题/AC/Boss 全部清零</span>
+    </div>
+  </div>

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python 函数、参数与 lambda · M3 函数 — Python 动起来</title>
+<meta name="description" content="函数定义与 return、四种参数、作用域、lambda、map/filter/zip/enumerate 内置三剑客。逐行看调用过程，写完当场判题。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Python 动起来">
+<meta property="og:title" content="Python 函数、参数与 lambda · M3 函数 — Python 动起来">
+<meta property="og:description" content="函数定义与 return、四种参数、作用域、lambda、map/filter/zip/enumerate 内置三剑客。逐行看调用过程，写完当场判题。">
+<meta property="og:url" content="https://buzai946.github.io/python-in-motion/m3.html">
+<meta property="og:image" content="https://buzai946.github.io/python-in-motion/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Python 函数、参数与 lambda · M3 函数 — Python 动起来">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://buzai946.github.io/python-in-motion/assets/og-image.png">
+<meta name="twitter:image:alt" content="Python 函数、参数与 lambda · M3 函数 — Python 动起来">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body style="--acc:#6EC1FF; --acc-2:#A0D8FF">
+
+<header class="hud">
+  <a class="logo" href="index.html">Python 动起来<span class="sub">零基础闯关 · 代码可视化</span></a>
+  <span class="lvl-badge" data-hud="lvl">Lv0 见习</span>
+  <div class="xp-wrap">
+    <div class="xp-label"><span>经验</span><span data-hud="xptext">0 / 50 XP</span></div>
+    <div class="xp-bar"><div class="xp-fill" data-hud="xpfill"></div></div>
+  </div>
+  <span class="streak-chip" data-hud="streak">🔥 连击 0 天</span>
+  <span class="spacer"></span>
+  <button class="theme-btn">切换纸媒风</button>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title">M3 · 函数</h1>
+  <p class="page-sub">函数是"写一次、用一辈子"的菜谱。这一关学会把代码打包成零件，再配上 Python 自带的三剑客（map/filter/zip）——从此代码量砍半。</p>
+
+  <!-- ========== 3.1 定义与 return ========== -->
+  <div class="sec" id="s1">
+    <div class="sec-h"><span class="n">3.1</span><h3>定义、调用与 return</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      函数是<strong>菜谱</strong>：把"怎么做一道菜"的步骤写下来，起个名字；以后想做这道菜，<strong>报菜名</strong>就行，不用重写步骤。<br>
+      <strong>参数</strong>是"食材"（做菜前先备好），<strong>返回值</strong>是"端出来的菜"（return 端出来才能接着用）。<br>
+      <code>print</code> 和 <code>return</code> 的区别是新手第一大坑：print 是"端给顾客看一眼"，return 是"真正递到顾客手里能接着用"。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 函数机器：调用一次的完整旅程</div>
+    <div id="vp31"></div>
+
+    <div class="code">
+      <div class="code-bar"><span class="fn">func_basic.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="k">def</span> <span class="f">add</span>(a, b):             <span class="c"># 定义（此刻还没执行，只是登记菜谱）</span>
+    <span class="s">"""两数之和"""</span>         <span class="c"># 文档字符串（说明书）</span>
+    <span class="k">return</span> a + b          <span class="c"># return = 端出去，函数立刻结束</span>
+
+r = add(<span class="n">3</span>, <span class="n">5</span>)            <span class="c"># 调用（这才开始执行）</span>
+<span class="f">print</span>(r + <span class="n">1</span>)              <span class="c"># 9 —— return 的值能接着用</span>
+
+<span class="c"># return 三要点：</span>
+<span class="c"># ① 没写 return 的函数返回 None（不是 0 不是空串，是 None）</span>
+<span class="c"># ② return 一下函数就结束，后面的代码不执行</span>
+<span class="c"># ③ return a, b 其实返回元组，可用 a, b = f() 解包</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="B" data-quiz-id="q0">
+      <div class="quiz-q">1️⃣ 没写 return 的函数，调用后得到？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 0</button>
+        <button class="quiz-opt">B. None</button>
+        <button class="quiz-opt">C. 空字符串</button>
+        <button class="quiz-opt">D. 报错</button>
+      </div>
+      <div class="quiz-expl">Python 的规则：函数没 return（或 return 后面没东西）就返回 None。"打印了东西"不等于"返回了东西"。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p1" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 不定长求和<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>var_sum(*args)</code>：接收任意个数字参数，返回它们的和（没传参数返回 0）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>var_sum(1, 2, 3) → 6    var_sum() → 0</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"var_sum(1, 2, 3)","expect":"6"},{"call":"var_sum()","expect":"0"},{"call":"var_sum(5)","expect":"5"},{"call":"var_sum(-1, 1, 10)","expect":"10"}]'>def var_sum(*args):
+    # args 是元组，求和即可
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== 3.2 参数四式 ========== -->
+  <div class="sec" id="s2">
+    <div class="sec-h"><span class="n">3.2</span><h3>参数的四种写法</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      参数就是<strong>菜谱的食材栏</strong>：有的必填（位置参数），有的有默认值（缺了就用备用食材），有的"来多少收多少"（*args 打包成袋），有的"报名字领料"（**kwargs 打包成册）。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 参数四式怎么装货</div>
+    <div id="vp32"></div>
+
+    <div class="code">
+      <div class="code-bar"><span class="fn">func_args.py</span><button class="run-btn">▶ 运行</button></div>
+<pre><span class="k">def</span> <span class="f">f1</span>(x, y=<span class="n">10</span>):            <span class="c"># y 是默认参数：不传就用 10</span>
+    <span class="k">return</span> x + y
+<span class="f">print</span>(f1(<span class="n">1</span>), f1(<span class="n">1</span>, <span class="n">2</span>))       <span class="c"># 11 3</span>
+
+<span class="k">def</span> <span class="f">f2</span>(*args):                <span class="c"># 位置参数打包：来多少收多少（元组）</span>
+    <span class="k">return</span> <span class="f">sum</span>(args)
+<span class="f">print</span>(f2(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>))            <span class="c"># 6</span>
+
+<span class="k">def</span> <span class="f">f3</span>(**kwargs):              <span class="c"># 关键字参数打包（字典）</span>
+    <span class="k">return</span> kwargs
+<span class="f">print</span>(f3(a=<span class="n">1</span>, b=<span class="n">2</span>))            <span class="c"># {&#39;a&#39;: 1, &#39;b&#39;: 2}</span>
+
+<span class="c"># 调用时关键字参数要在位置参数后面：</span>
+<span class="f">print</span>(f1(y=<span class="n">100</span>, x=<span class="n">1</span>))         <span class="c"># 101 —— 关键字传参可乱序</span>
+
+<span class="c"># ⚠ 祖传大坑：默认参数别用可变对象</span>
+<span class="k">def</span> <span class="f">bad</span>(acc=[]):              <span class="c"># 默认列表只建一次，调用间共享！</span>
+    acc.append(<span class="n">1</span>)
+    <span class="k">return</span> acc
+<span class="f">print</span>(bad(), bad())            <span class="c"># [1, 1] [1, 1] —— 同一个列表被改了两次</span></pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="box box-warn">
+      <div class="bt">可变默认参数的修法</div>
+      默认值改 <code>None</code>，函数体里判断：<code>def good(acc=None): acc = [] if acc is None else acc</code>——这是标准姿势，面试笔试都考。
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q1">
+      <div class="quiz-q">1️⃣ <code>def bad(acc=[])</code> 连续调两次各 append 一个 1，第二次的结果是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. [1, 1]</button>
+        <button class="quiz-opt">B. [1]</button>
+        <button class="quiz-opt">C. []</button>
+        <button class="quiz-opt">D. 报错</button>
+      </div>
+      <div class="quiz-expl">默认列表在 def 时只创建一次，两次调用共享同一个列表 → 第二次看到 [1, 1]。所以默认参数永远用不可变对象。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p2" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 灵活调用<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>apply_op(f, x, y)</code>：把函数 f 应用到 x、y 上返回结果（f 是双参数函数）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>apply_op(lambda a,b: a+b, 3, 5) → 8</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"apply_op(lambda a,b: a+b, 3, 5)","expect":"8"},{"call":"apply_op(lambda a,b: a*b, 3, 5)","expect":"15"},{"call":"apply_op(lambda a,b: a-b, 10, 4)","expect":"6"}]'>def apply_op(f, x, y):
+    # 函数也是"值"，可以直接调用
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== 3.3 作用域与 lambda ========== -->
+  <div class="sec" id="s3">
+    <div class="sec-h"><span class="n">3.3</span><h3>作用域与 lambda</h3><span class="tag">必学</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      <strong>作用域</strong>是"名字的有效范围"：函数里的盒子（局部变量）出了函数就销毁；模块顶层的盒子（全局变量）全程都在。<br>
+      <strong>lambda</strong> 是"一次性的迷你菜谱"：不配拥有名字、只写一行、自动 return——最常见的岗位是当排序的 key。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 全局盒子 vs 局部盒子</div>
+    <div id="vp33"></div>
+
+    <div class="code">
+      <div class="code-bar"><span class="fn">scope_lambda.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>x = <span class="n">10</span>                  <span class="c"># 全局：全程都在</span>
+
+<span class="k">def</span> <span class="f">f</span>():
+    y = <span class="n">20</span>            <span class="c"># 局部：只活在函数里</span>
+    <span class="f">print</span>(x + y)        <span class="c"># 30 —— 函数里能"读"全局</span>
+
+f()
+<span class="f">print</span>(x)                 <span class="c"># 10 ✓</span>
+<span class="c"># print(y)              # 💥 NameError：y 已随函数销毁</span>
+
+<span class="c"># ⚠ 函数里想"改"全局要声明 global：</span>
+<span class="k">def</span> <span class="f">bump</span>():
+    <span class="k">global</span> x
+    x = x + <span class="n">1</span>          <span class="c"># 不声明 global，这行会新建一个"局部 x"</span>
+bump()
+<span class="f">print</span>(x)                 <span class="c"># 11</span>
+
+<span class="c"># ---- lambda：一行小函数 ----</span>
+square = <span class="k">lambda</span> x: x * x       <span class="c"># 参数: 表达式（自动 return）</span>
+<span class="f">print</span>(square(<span class="n">9</span>))
+
+pairs = [(<span class="n">1</span>, <span class="s">"b"</span>), (<span class="n">3</span>, <span class="s">"a"</span>), (<span class="n">2</span>, <span class="s">"c"</span>)]
+pairs.sort(key=<span class="k">lambda</span> p: p[<span class="n">1</span>])    <span class="c"># lambda 最常见岗位：当 key</span>
+<span class="f">print</span>(pairs)</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="quiz" data-right="B" data-quiz-id="q2">
+      <div class="quiz-q">1️⃣ 函数内想给<strong>模块顶层</strong>的变量 x 重新赋值，需要？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 什么都不用，直接赋值</button>
+        <button class="quiz-opt">B. 先声明 global x</button>
+        <button class="quiz-opt">C. 先声明 nonlocal x</button>
+        <button class="quiz-opt">D. 不可能做到</button>
+      </div>
+      <div class="quiz-expl">直接赋值只会创建局部变量。global 声明后才能改模块层；nonlocal 是改"外层函数层"（M5 细讲）。</div>
+    </div>
+  </div>
+
+  <!-- ========== 3.4 内置三剑客 ========== -->
+  <div class="sec" id="s4">
+    <div class="sec-h"><span class="n">3.4</span><h3>内置三剑客：map / filter / zip / enumerate</h3><span class="tag">必学 · 代码量砍半</span>
+      <label class="done-chk"><input type="checkbox"><span>掌握</span></label></div>
+
+    <div class="box box-plain">
+      <div class="bt">🗣 大白话</div>
+      这四个内置函数是<strong>循环的简写</strong>：<br>
+      <code>map</code> = "流水线逐个加工"；<code>filter</code> = "质检筛掉不合格的"；<code>zip</code> = "把两列拉链式配对"；<code>enumerate</code> = "点名时顺便报序号"。
+    </div>
+
+    <div class="sub-h">🎬 动画 · 三剑客流水线</div>
+    <div id="vp34"></div>
+
+    <div class="code">
+      <div class="code-bar"><span class="fn">builtin3.py</span><button class="run-btn">▶ 运行</button></div>
+<pre>xs = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>]
+
+<span class="c"># map：对每个元素做同一件事（省一个 for）</span>
+<span class="f">print</span>(<span class="f">list</span>(<span class="f">map</span>(<span class="k">lambda</span> x: x*x, xs)))       <span class="c"># [1, 4, 9, 16]</span>
+
+<span class="c"># filter：留下"判断为真"的元素</span>
+<span class="f">print</span>(<span class="f">list</span>(<span class="f">filter</span>(<span class="k">lambda</span> x: x % <span class="n">2</span> == <span class="n">0</span>, xs)))    <span class="c"># [2, 4]</span>
+
+<span class="c"># zip：两列拉链配对（短的说算，多余扔掉）</span>
+names = [<span class="s">"甲"</span>, <span class="s">"乙"</span>, <span class="s">"丙"</span>]
+scores = [<span class="n">90</span>, <span class="n">85</span>]
+<span class="f">print</span>(<span class="f">list</span>(<span class="f">zip</span>(names, scores)))             <span class="c"># [(甲,90), (乙,85)] —— 丙被扔了</span>
+
+<span class="c"># enumerate：下标和元素一起拿（告别 range(len(...))）</span>
+<span class="k">for</span> i, v <span class="k">in</span> <span class="f">enumerate</span>(names):
+    <span class="f">print</span>(i, v, end=<span class="s">"  "</span>)
+<span class="f">print</span>()
+
+<span class="c"># 🏆 组合拳：带序号的平方表</span>
+<span class="f">print</span>([(i, s) <span class="k">for</span> i, s <span class="k">in</span> <span class="f">enumerate</span>(<span class="f">map</span>(<span class="k">lambda</span> x: x*x, xs))])</pre>
+      <div class="code-out"></div>
+    </div>
+
+    <div class="box box-key">
+      <div class="bt">速记</div>
+      map/filter 返回的是<strong>迭代器</strong>（懒，要用 list() 装出来看）· zip 长度跟<strong>短的</strong>走 · enumerate 默认从 0 起，<code>enumerate(xs, 1)</code> 从 1 起。
+    </div>
+
+    <div class="quiz" data-right="A" data-quiz-id="q3">
+      <div class="quiz-q">1️⃣ <code>list(zip("AB", "XYZ"))</code> 的结果是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. [(&#39;A&#39;,&#39;X&#39;), (&#39;B&#39;,&#39;Y&#39;)]</button>
+        <button class="quiz-opt">B. [(&#39;A&#39;,&#39;X&#39;), (&#39;B&#39;,&#39;Y&#39;), (None,&#39;Z&#39;)]</button>
+        <button class="quiz-opt">C. [(&#39;A&#39;,&#39;X&#39;), (&#39;B&#39;,&#39;Y&#39;), (&#39;&#39;,&#39;Z&#39;)]</button>
+        <button class="quiz-opt">D. 报错</button>
+      </div>
+      <div class="quiz-expl">zip 遇短就停：AB 两对就停，Z 直接扔。想补齐到最长用 zip_longest（M6 讲）。</div>
+    </div>
+
+    <div class="prog" data-prog-id="p3" data-pts="20">
+      <div class="prog-t">⌨ 编程题 · 平方和<span class="pts">+20 XP</span></div>
+      <div class="prog-d">实现 <code>sum_of_squares(nums)</code>：返回列表中所有元素的<strong>平方和</strong>（一行可用 map + sum）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>sum_of_squares([1,2,3]) → 14   （1+4+9）</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"sum_of_squares([1,2,3])","expect":"14"},{"call":"sum_of_squares([])","expect":"0"},{"call":"sum_of_squares([-2, 2])","expect":"8"}]'>def sum_of_squares(nums):
+    # 提示：sum(map(lambda x: x*x, nums))
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== BOSS 战 ========== -->
+<!-- Boss 三题 qid 写死为历史存档键：增删正文选择题不会让它们整体平移，
+     旧存档里的 quizDone 记录也不会失配 -->
+  <div class="boss" id="boss">
+    <div class="boss-t">⚔ BOSS 战 · 函数毕业试炼
+      <span class="timer" id="bossTimer">30:00</span>
+    </div>
+    <p class="hint">规则：30 分钟内完成 3 道选择 + 2 道编程。编程题 <strong>2 道 AC</strong> 且选择全对即通关，+100 XP 并解锁 M4《文件·异常·标准库》。</p>
+    <button class="submit-btn" id="bossStart" style="margin-bottom:16px">🚀 开战（开始计时）</button>
+
+    <div class="quiz" data-right="C" data-bossq="1" data-quiz-id="q4">
+      <div class="quiz-q">B1. <code>list(map(str, [1, 2, 3]))</code> 得到？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. [1, 2, 3]</button>
+        <button class="quiz-opt">B. 报错</button>
+        <button class="quiz-opt">C. [&#39;1&#39;, &#39;2&#39;, &#39;3&#39;]</button>
+        <button class="quiz-opt">D. "123"</button>
+      </div>
+      <div class="quiz-expl">map 把 str 应用到每个元素上：每个数字都变成字符串。数字转字符串批量处理的标准姿势。</div>
+    </div>
+
+    <div class="quiz" data-right="A" data-bossq="2" data-quiz-id="q5">
+      <div class="quiz-q">B2. <code>sorted(pairs, key=lambda p: p[1])</code>，pairs 是元组列表，按什么排？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 每个元组的第 2 个元素</button>
+        <button class="quiz-opt">B. 每个元组的第 1 个元素</button>
+        <button class="quiz-opt">C. 元组本身整体</button>
+        <button class="quiz-opt">D. 报错</button>
+      </div>
+      <div class="quiz-expl">p[1] 是元组的二号位（下标从 0 起）。lambda 取哪位，就按哪位排。</div>
+    </div>
+
+    <div class="quiz" data-right="D" data-bossq="3" data-quiz-id="q6">
+      <div class="quiz-q">B3. <code>for i, v in enumerate("ab")</code>，循环里 i、v 分别是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 字符和 0</button>
+        <button class="quiz-opt">B. 1 和 &#39;a&#39;，2 和 &#39;b&#39;</button>
+        <button class="quiz-opt">C. &#39;a&#39; 和 &#39;b&#39;</button>
+        <button class="quiz-opt">D. 0 和 &#39;a&#39;，1 和 &#39;b&#39;</button>
+      </div>
+      <div class="quiz-expl">enumerate = 下标 + 元素，下标从 0 起。想从 1 起：enumerate(xs, 1)。</div>
+    </div>
+
+    <div class="prog" data-prog-id="b1" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B4 · 键值之最<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>best_key(**kwargs)</code>：接收任意关键字参数（值都是数字），返回<strong>值最大的那个键</strong>。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>best_key(a=3, b=9, c=1) → "b"</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"best_key(a=3, b=9, c=1)","expect":"&#39;b&#39;"},{"call":"best_key(x=1)","expect":"&#39;x&#39;"},{"call":"best_key(p=5, q=5)","expect":"&#39;p&#39;"}]'>def best_key(**kwargs):
+    # 提示：max(kwargs, key=kwargs.get)
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="b2" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B5 · 双倍函数<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>twice(f)</code>：接收一个单参数函数，返回一个<strong>新函数</strong>——调用新函数等于把 f 应用<strong>两次</strong>（即 f(f(x))）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>twice(lambda x: x+3)(10) → 16</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"twice(lambda x: x+3)(10)","expect":"16"},{"call":"twice(lambda x: x*2)(5)","expect":"20"},{"call":"twice(lambda s: s.upper())(\"ab\")","expect":"&#39;AB&#39;"}]'>def twice(f):
+    # 提示：里面 def 一个新函数返回它
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <button class="submit-btn" id="bossClaim" style="margin-top:14px">🏁 通关判定</button>
+    <div class="boss-unlock" id="bossUnlock">🏆 BOSS 战通关！M4《文件·异常·标准库》已解锁 — <a href="m4.html" style="color:inherit;text-decoration:underline">进入下一关 →</a></div>
+  </div>
+
+  <div class="box box-plus">
+    <div class="bt">M3 学完的标志</div>
+    能不查资料写出：带默认参数和 *args 的函数、global 声明、lambda 排序 key、map/filter/zip/enumerate 组合拳。
+    还卡的话就回去重做对应编程题——判题是匿名的，丢人不丢 XP。
+    <div style="margin-top:12px">
+      <button class="reset-btn" data-reset-page="m3">🧹 重置本关进度</button>
+      <span style="font-size:11.5px;color:var(--muted);margin-left:8px">本关 XP 从总分里扣回，勾选/答题/AC/Boss 全部清零</span>
+    </div>
+  </div>
+</main>
+
+<!-- PAGENAV -->
+<nav class="page-nav" aria-label="关卡导航">
+  <a class="pn-item pn-prev" href="m2.html"><span class="pn-k">← 上一关</span><span class="pn-t">M2 · 四大容器</span></a>
+  <a class="pn-item pn-map" href="index.html"><span class="pn-k">🗺 关卡地图</span><span class="pn-t">返回首页</span></a>
+  <a class="pn-item pn-next" href="m4.html"><span class="pn-k">下一关 →</span><span class="pn-t">M4 · 文件 · 异常 · 标准库</span></a>
+</nav>
+<!-- /PAGENAV -->
+<script src="assets/engine.js"></script>
+<script src="assets/boss.js"></script>
+<script src="assets/judge.js"></script>
+<script src="assets/vp.js"></script>
+<script src="assets/highlight.js"></script>
+<script>
+/* ===== 3.1 执行动画：函数机器 ===== */
+VP.mount(document.getElementById("vp31"), {
+  title: "函数机器：r = add(3, 5) 调用一次的完整旅程",
+  sub: "看点：定义≠执行；参数装进函数的临时盒子；return 端出去后局部盒子当场销毁",
+  code: [
+    'def add(a, b):',
+    '    return a + b',
+    'r = add(3, 5)',
+    'print(r + 1)'
+  ],
+  steps: [
+    { line: 0, vars: {}, out: [], note: '第 1 行执行完：<b>def 只是登记菜谱</b>——此刻函数体一行都没执行（记在本子上而已）。' },
+    { line: 2, vars: {}, out: [], note: '第 3 行执行：报菜名 <b>r = add(3, 5)</b>！程序<b>跳进函数</b>——外面先暂停等你。' },
+    { line: 1, vars: { a: '3', b: '5' }, out: [], note: '跳进第 2 行：备食材——3、5 装进函数<b>自己的临时盒子</b> a、b。这些盒子只活在函数执行期间。' },
+    { line: 1, vars: { a: '3', b: '5' }, out: [], note: '第 2 行执行完：return a + b → 算出 <b>8</b>。return 一出手，函数立刻结束。' },
+    { line: 2, vars: { r: '8' }, out: [], note: '回到第 3 行：8 放回调用处，<b>r 接住</b>。<b>a、b 盒子当场销毁</b>（变灰消失）——这就是局部变量。' },
+    { line: 3, vars: { r: '8' }, out: ['9'], note: '第 4 行执行完：print(r + 1) → <b>9</b>。return 的值能接着用——这就是 return 和 print 的区别。程序结束 ✔' }
+  ]
+});
+
+/* ===== 3.2 执行动画：参数四式 ===== */
+VP.mount(document.getElementById("vp32"), {
+  title: "参数四式：位置、默认、*args、**kwargs",
+  sub: "看点：y 不传就用备用值 10；多传的 3、4 被 *args 打包成元组",
+  code: [
+    'def f(x, y=10, *args):',
+    '    return x + y + sum(args)',
+    'print(f(1))',
+    'print(f(1, 2, 3, 4))'
+  ],
+  steps: [
+    { line: 0, vars: {}, out: [], note: '第 1 行执行完：<b>菜谱登记</b>——x 必填；y 有默认值 10；*args 来多少收多少。' },
+    { line: 2, vars: { x: '1', y: '10', args: '()' }, out: [], note: '第 3 行调用 f(1)：只传了 x=1 → <b>y 没传，用备用值 10</b>；args 没东西 → 空元组 ()。' },
+    { line: 1, vars: { x: '1', y: '10', args: '()' }, out: [], note: '跳进第 2 行执行完：return 1 + 10 + 0 = <b>11</b>。' },
+    { line: 2, vars: { x: '1', y: '10', args: '()' }, out: ['11'], note: '回到第 3 行：print 打出 <b>11</b>。' },
+    { line: 3, vars: { x: '1', y: '2', args: '(3, 4)' }, out: ['11'], note: '第 4 行调用 f(1, 2, 3, 4)：x=1；y 被传成 2；<b>多出来的 3、4 被 *args 打包成元组</b> (3, 4)。' },
+    { line: 1, vars: { x: '1', y: '2', args: '(3, 4)' }, out: ['11'], note: '跳进第 2 行执行完：return 1 + 2 + (3+4) = <b>10</b>。' },
+    { line: 3, vars: { x: '1', y: '2', args: '(3, 4)' }, out: ['11', '10'], note: '回到第 4 行：print 打出 <b>10</b>。程序结束 ✔ 四式各司其职：必填、备用、收尾、报名（**kwargs 同理变字典）。' }
+  ]
+});
+
+/* ===== 3.3 执行动画：作用域 ===== */
+VP.mount(document.getElementById("vp33"), {
+  title: "全局盒子 vs 局部盒子：函数里能读不能改",
+  sub: "看点：函数里读全局不用声明；想改必须 global；局部盒子函数一结束就销毁",
+  code: [
+    'count = 0',
+    'def bump():',
+    '    global count',
+    '    count += 1',
+    'bump()',
+    'bump()',
+    'print(count)'
+  ],
+  steps: [
+    { line: 0, vars: { count: '0' }, out: [], note: '第 1 行执行完：<b>count 全局盒子创建</b> = 0。规则：函数里<b>读</b>全局随便读；<b>改</b>全局必须先 global 声明。' },
+    { line: 3, vars: { count: '0' }, out: [], note: '调用 bump() → 跳进函数：看到 <b>global count</b> 声明「我要改的是全局那个盒子，不是新建局部盒子」。' },
+    { line: 3, vars: { count: '1' }, out: [], note: '第 4 行执行完：count += 1 → <b>全局盒子被改写成 1</b>（闪了一下）。没写 global 的话这里会炸 UnboundLocalError。' },
+    { line: 4, vars: { count: '1' }, out: [], note: '回到第 5 行，第一次 bump() 调用结束。' },
+    { line: 5, vars: { count: '2' }, out: [], note: '第 6 行第二次 bump() 执行完：1 + 1 = <b>2</b>。同一个全局盒子，一直攒。' },
+    { line: 6, vars: { count: '2' }, out: ['2'], note: '第 7 行执行完：print(count) → <b>2</b>。程序结束 ✔ 对比：函数里的局部变量（如参数 a、b）一 return 就销毁，全局盒子全程都在。' }
+  ]
+});
+
+/* ===== 3.4 执行动画：三剑客流水线 ===== */
+VP.mount(document.getElementById("vp34"), {
+  title: "三剑客流水线：map 加工、filter 挑货、zip 配对",
+  sub: "看点：map/filter 配 lambda 一行顶一个 for；zip 遇短就停",
+  code: [
+    'xs = [1, 2, 3, 4]',
+    'print(list(map(lambda v: v * 2, xs)))',
+    'print(list(filter(lambda v: v % 2 == 0, xs)))',
+    'print(list(zip("ab", xs)))'
+  ],
+  steps: [
+    { line: 0, vars: { xs: '[1, 2, 3, 4]' }, out: [], note: '第 1 行执行完：<b>xs 盒子创建</b>，[1, 2, 3, 4] 送上传送带。' },
+    { line: 1, vars: { xs: '[1, 2, 3, 4]' }, out: ['[2, 4, 6, 8]'], note: '第 2 行执行完：<b>map + lambda</b> —— 对每个 v 做 v*2 → [2, 4, 6, 8]。map 只加工不挑货（省一个 for 循环）。' },
+    { line: 2, vars: { xs: '[1, 2, 3, 4]' }, out: ['[2, 4, 6, 8]', '[2, 4]'], note: '第 3 行执行完：<b>filter + lambda</b> —— 留下判断为真的 → 只有偶数 [2, 4]。' },
+    { line: 3, vars: { xs: '[1, 2, 3, 4]' }, out: ['[2, 4, 6, 8]', '[2, 4]', "[('a', 1), ('b', 2)]"], note: '第 4 行执行完：<b>zip 拉链配对</b> —— "ab" 和 xs 按位配 → [(a,1), (b,2)]。注意 <b>3、4 被扔了</b>——zip 遇短就停。程序结束 ✔' }
+  ]
+});
+
+</script>
+</body>
+</html>

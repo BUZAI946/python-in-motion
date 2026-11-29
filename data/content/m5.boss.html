@@ -1,0 +1,96 @@
+<!-- ========== BOSS 战 ========== -->
+<!-- Boss 三题 qid 写死为历史存档键：增删正文选择题不会让它们整体平移，
+     旧存档里的 quizDone 记录也不会失配 -->
+  <div class="boss" id="boss">
+    <div class="boss-t">⚔ BOSS 战 · 深水区毕业试炼
+      <span class="timer" id="bossTimer">30:00</span>
+    </div>
+    <p class="hint">规则：30 分钟内完成 3 道选择 + 2 道编程。编程题 <strong>2 道 AC</strong> 且选择全对即通关，+100 XP 并解锁 M6《工具箱与类型》。</p>
+    <button class="submit-btn" id="bossStart" style="margin-bottom:16px">🚀 开战（开始计时）</button>
+
+    <div class="quiz" data-right="B" data-bossq="1" data-quiz-id="q4">
+      <div class="quiz-q">B1. 生成器 yield 产出后，函数的状态是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 直接销毁，下次从头执行</button>
+        <button class="quiz-opt">B. 冻结挂起，下次 next 从暂停处继续</button>
+        <button class="quiz-opt">C. 回到函数第一行</button>
+        <button class="quiz-opt">D. 自动变成列表</button>
+      </div>
+      <div class="quiz-expl">yield = 传送带暂停键：局部变量原地封存，下次解冻从 yield 的下一行继续——这是生成器省内存的根基。</div>
+    </div>
+
+    <div class="quiz" data-right="C" data-bossq="2" data-quiz-id="q5">
+      <div class="quiz-q">B2. <pre style="display:inline;margin:0;padding:0 4px;background:var(--bg-3);border-radius:4px">def f():
+    x = 1
+    def g():
+        nonlocal x
+        x += 1
+    g(); g()
+    return x</pre> f() 返回？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 1</button>
+        <button class="quiz-opt">B. 2</button>
+        <button class="quiz-opt">C. 3</button>
+        <button class="quiz-opt">D. 报 UnboundLocalError</button>
+      </div>
+      <div class="quiz-expl">nonlocal 声明后，g 里改的就是外层那个 x：两次 +1 → 3。没声明的话才炸 UnboundLocalError。</div>
+    </div>
+
+    <div class="quiz" data-right="B" data-bossq="3" data-quiz-id="q6">
+      <div class="quiz-q">B3. 生成器 g 被 <code>list(g)</code> 完整收割后，再 <code>list(g)</code> 得到？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">A. 同样的列表</button>
+        <button class="quiz-opt">B. 空列表（传送带已到头）</button>
+        <button class="quiz-opt">C. 抛 StopIteration</button>
+        <button class="quiz-opt">D. 无限循环</button>
+      </div>
+      <div class="quiz-expl">生成器单向不回头：耗尽就是耗尽，再要 list 只能拿到 []。想要重复用就重新造一个。</div>
+    </div>
+
+    <div class="prog" data-prog-id="b1" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B4 · 闭包计数器<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现 <code>make_counter()</code>：返回一个函数，每调用一次返回值加一（第一次 1、第二次 2……用闭包 + nonlocal）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>c = make_counter(); c() → 1; 再 c() → 2</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"make_counter()()","expect":"1"},{"call":"(lambda c: (c(), c(), c()))(make_counter())","expect":"(1, 2, 3)"},{"call":"(lambda c: (c(), c(), c(), c(), c()))(make_counter())","expect":"(1, 2, 3, 4, 5)"}]'>def make_counter():
+    # n = 0；里面 nonlocal n 计数；返回内函数
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <div class="prog" data-prog-id="b2" data-pts="0" data-bossprog="1">
+      <div class="prog-t">B5 · 幂次传送带<span class="pts">Boss 题</span></div>
+      <div class="prog-d">实现生成器 <code>pow2_gen(n)</code>：依次 yield 2 的 0 到 n-1 次幂（1、2、4、8…共 n 个）。</div>
+      <div class="prog-io">
+        <div class="io-t">示例</div>
+        <pre>list(pow2_gen(4)) → [1, 2, 4, 8]</pre>
+      </div>
+      <textarea class="code-editor" data-tests='[{"call":"list(pow2_gen(4))","expect":"[1, 2, 4, 8]"},{"call":"list(pow2_gen(1))","expect":"[1]"},{"call":"list(pow2_gen(0))","expect":"[]"}]'>def pow2_gen(n):
+    # for i in range(n): yield 2 ** i
+</textarea>
+      <div class="judge-bar">
+        <button class="submit-btn" data-judge>提交判题</button>
+        <span class="judge-status"></span>
+      </div>
+      <div class="test-grid"></div>
+    </div>
+
+    <button class="submit-btn" id="bossClaim" style="margin-top:14px">🏁 通关判定</button>
+    <div class="boss-unlock" id="bossUnlock">🏆 BOSS 战通关！M6《工具箱与类型》已解锁 — <a href="m6.html" style="color:inherit;text-decoration:underline">进入下一关 →</a></div>
+  </div>
+
+  <div class="box box-plus">
+    <div class="bt">M5 学完的标志</div>
+    能不查资料写出：yield 生成器、闭包工厂函数、nonlocal 改装、@ 装饰器 wrapper 模板、@contextmanager 计时器。
+    还卡的话就回去重做对应编程题——判题是匿名的，丢人不丢 XP。
+    <div style="margin-top:12px">
+      <button class="reset-btn" data-reset-page="m5">🧹 重置本关进度</button>
+      <span style="font-size:11.5px;color:var(--muted);margin-left:8px">本关 XP 从总分里扣回，勾选/答题/AC/Boss 全部清零</span>
+    </div>
+  </div>
