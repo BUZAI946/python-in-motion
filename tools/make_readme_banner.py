@@ -46,7 +46,8 @@ MONO = "Consolas,'Cascadia Mono',monospace"
 BRAND = "Python 动起来"
 SUB = "不用装环境，12 关把 Python 跑明白"
 SUB2 = "逐行看代码执行 · 写完当场判题 · 攒 XP 打 Boss"
-REPO = "github.com/BUZAI946/python-in-motion"
+REPO_GH = "github.com/BUZAI946/python-in-motion"
+REPO_GC = "gitcode.com/SUXI946/python-in-motion"
 
 # 12 关：前 6 关零基础篇，后 6 关进阶篇
 LV = ["M0", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11"]
@@ -87,8 +88,11 @@ def build_svg():
       % (L, SANS, C["text2"], SUB))
     a('<text x="%d" y="296" font-family="%s" font-size="17" fill="%s">%s</text>'
       % (L, SANS, C["muted"], SUB2))
-    a('<text x="%d" y="342" font-family="%s" font-size="14" fill="%s">%s</text>'
-      % (L, MONO, "#5C6884", REPO))
+    # 双平台地址：GitHub 主站 + GitCode 国内镜像，两行并列便于国内读者复制
+    a('<text x="%d" y="330" font-family="%s" font-size="13" fill="%s">'
+      'GH  %s</text>' % (L, MONO, "#5C6884", REPO_GH))
+    a('<text x="%d" y="352" font-family="%s" font-size="13" fill="%s">'
+      'GC  %s</text>' % (L, MONO, "#5C6884", REPO_GC))
 
     # ---------- 右侧：12 关进度条 ----------
     rx = 700
